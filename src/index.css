@@ -2,41 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* PhietRec Design System - Red, Black, White minimalist palette */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Brand Colors */
+    --brand-red: 353 89% 47%;         /* #D21F26 */
+    --brand-black: 0 0% 0%;           /* #000000 */
+    --brand-white: 0 0% 100%;         /* #ffffff */
+    
+    /* Base colors */
+    --background: 0 0% 100%;          /* white background */
+    --foreground: 0 0% 0%;            /* black text */
 
+    /* UI Elements */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 0%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 0%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary = Brand Red */
+    --primary: 353 89% 47%;           /* PhietRec red */
+    --primary-foreground: 0 0% 100%;  /* white on red */
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary = Light gray for subtle backgrounds */
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted elements */
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent = Brand Red variant */
+    --accent: 353 89% 47%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Destructive stays red-based */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders and inputs - subtle gray */
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 353 89% 47%;              /* red focus ring */
 
-    --radius: 0.5rem;
+    /* Design tokens */
+    --radius: 0.375rem;               /* slightly smaller radius for minimalism */
+    
+    /* Custom gradients and shadows */
+    --gradient-red: linear-gradient(135deg, hsl(var(--brand-red)), hsl(353 89% 35%));
+    --shadow-elegant: 0 4px 20px -4px hsl(var(--brand-black) / 0.1);
+    --shadow-red: 0 4px 20px -4px hsl(var(--brand-red) / 0.2);
 
     --sidebar-background: 0 0% 98%;
 
@@ -56,41 +73,34 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark variant maintaining PhietRec colors */
+    --background: 0 0% 5%;            /* near black background */
+    --foreground: 0 0% 100%;          /* white text */
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 353 89% 47%;           /* same red */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 353 89% 47%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 353 89% 47%;
   }
 }
 
@@ -100,6 +110,72 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Hero section with background image */
+  .hero-section {
+    @apply bg-gradient-to-br from-background to-secondary min-h-screen flex items-center relative overflow-hidden;
+  }
+
+  /* Service cards */
+  .service-card {
+    @apply bg-card border border-border rounded-md p-6 transition-all duration-300 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1;
+  }
+
+  /* Price tiles */
+  .price-tile {
+    @apply bg-card border-2 border-border rounded-lg p-8 text-center transition-all duration-300 hover:border-primary hover:shadow-[var(--shadow-red)];
+  }
+
+  /* CTA buttons */
+  .cta-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-md font-semibold transition-all duration-200 shadow-[var(--shadow-red)];
+  }
+
+  .cta-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 rounded-md font-semibold transition-all duration-200;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 px-4 md:px-8 lg:px-16;
+  }
+
+  /* Grid layouts */
+  .grid-services {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .grid-pricing {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+
+  /* Typography */
+  .heading-xl {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight;
+  }
+
+  .heading-lg {
+    @apply text-3xl md:text-4xl font-bold text-foreground mb-4;
+  }
+
+  .heading-md {
+    @apply text-2xl md:text-3xl font-semibold text-foreground mb-3;
+  }
+
+  .text-lead {
+    @apply text-lg md:text-xl text-muted-foreground leading-relaxed;
+  }
+
+  /* Animations */
+  .animate-fade-up {
+    @apply opacity-0 translate-y-4 transition-all duration-500;
+  }
+
+  .animate-fade-up.in-view {
+    @apply opacity-100 translate-y-0;
   }
 }
