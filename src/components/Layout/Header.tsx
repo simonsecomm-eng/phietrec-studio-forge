@@ -28,8 +28,12 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-primary">PhietRec</span>
+          <Link to="/" className="flex items-center space-x-2 hover-scale">
+            <img 
+              src="/src/assets/phietrec-logo.jpg" 
+              alt="PhietRec Studio" 
+              className="h-12 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}

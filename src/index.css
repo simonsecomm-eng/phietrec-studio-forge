@@ -170,12 +170,61 @@
     @apply text-lg md:text-xl text-muted-foreground leading-relaxed;
   }
 
-  /* Animations */
+  /* Advanced Animations */
   .animate-fade-up {
     @apply opacity-0 translate-y-4 transition-all duration-500;
   }
 
   .animate-fade-up.in-view {
     @apply opacity-100 translate-y-0;
+  }
+
+  .animate-slide-in-left {
+    @apply opacity-0 -translate-x-8 transition-all duration-700;
+  }
+
+  .animate-slide-in-left.in-view {
+    @apply opacity-100 translate-x-0;
+  }
+
+  .animate-slide-in-right {
+    @apply opacity-0 translate-x-8 transition-all duration-700;
+  }
+
+  .animate-slide-in-right.in-view {
+    @apply opacity-100 translate-x-0;
+  }
+
+  .animate-scale-in {
+    @apply opacity-0 scale-95 transition-all duration-500;
+  }
+
+  .animate-scale-in.in-view {
+    @apply opacity-100 scale-100;
+  }
+
+  /* Interactive Elements */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-[var(--shadow-red)];
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  .stagger-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-delay-3 {
+    animation-delay: 0.3s;
+  }
+
+  .stagger-delay-4 {
+    animation-delay: 0.4s;
   }
 }

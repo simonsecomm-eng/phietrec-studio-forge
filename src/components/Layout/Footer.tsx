@@ -19,8 +19,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Logo and Description */}
           <div>
-            <Link to="/" className="flex items-center space-x-2 mb-4">
-              <span className="text-2xl font-bold text-primary">PhietRec</span>
+            <Link to="/" className="flex items-center space-x-2 mb-4 hover-scale">
+              <img 
+                src="/src/assets/phietrec-logo.jpg" 
+                alt="PhietRec Studio" 
+                className="h-10 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm text-muted-foreground mb-4">
               Studio nagraniowe w Venlo. Realizacja od A do Z. Prowadzimy twórców od pierwszej próby do finalnego pliku.

@@ -2,7 +2,28 @@ import PriceTile from "@/components/Cards/PriceTile";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
+import { useInView } from "@/hooks/useInView";
+import { useEffect } from "react";
+
 const Cennik = () => {
+  const [heroRef, heroInView] = useInView();
+  const [sessionsRef, sessionsInView] = useInView();
+  const [packagesRef, packagesInView] = useInView();
+
+  useEffect(() => {
+    const animateElements = (selector: string, inView: boolean) => {
+      const elements = document.querySelectorAll(selector);
+      elements.forEach((el) => {
+        if (inView) {
+          el.classList.add('in-view');
+        }
+      });
+    };
+
+    if (heroInView) animateElements('.animate-fade-up', true);
+    if (sessionsInView) animateElements('.animate-scale-in', true);
+    if (packagesInView) animateElements('.animate-slide-in-left, .animate-slide-in-right', true);
+  }, [heroInView, sessionsInView, packagesInView]);
   const sessionPrices = [
     {
       name: "Sesja z realizatorem", 
@@ -130,29 +151,29 @@ const Cennik = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding bg-background">
+      <section ref={heroRef} className="section-padding bg-background overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="heading-xl mb-6">Cennik</h1>
-          <p className="text-lead mb-8">
+          <h1 className="heading-xl mb-6 animate-fade-up">Cennik</h1>
+          <p className="text-lead mb-8 animate-fade-up stagger-delay-1">
             Przejrzyste ceny bez ukrytych kosztów. Wszystkie kwoty w euro brutto.
           </p>
         </div>
       </section>
 
       {/* Session Prices */}
-      <section className="section-padding bg-secondary">
+      <section ref={sessionsRef} className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Sesje nagraniowe</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Sesje nagraniowe</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sessionPrices.map((item, index) => (
-              <div key={index} className="bg-card p-6 rounded-lg border border-border">
+              <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
                 <h3 className="text-xl font-semibold text-foreground mb-2">{item.name}</h3>
                 <div className="text-2xl font-bold text-primary mb-3">{item.price}</div>
                 <p className="text-sm text-muted-foreground">{item.description}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8 p-4 bg-muted rounded-lg">
+          <div className="mt-8 p-4 bg-muted rounded-lg animate-fade-up stagger-delay-4">
             <p className="text-sm text-muted-foreground text-center">
               <strong>Ważne:</strong> Miks i master dostępne wyłącznie dla nagrań zrealizowanych w PhietRec
             </p>
@@ -161,54 +182,56 @@ const Cennik = () => {
       </section>
 
       {/* Packages */}
-      <section className="section-padding bg-background">
+      <section ref={packagesRef} className="section-padding bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Pakiety</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Pakiety</h2>
           <div className="grid-pricing">
             {packages.map((pkg, index) => (
-              <PriceTile
-                key={index}
-                title={pkg.title}
-                price={pkg.price}
-                description={pkg.description}
-                features={pkg.features}
-                isPopular={pkg.isPopular}
-                ctaText="Wybierz pakiet"
-                onCtaClick={() => window.location.href = '/kontakt'}
-              />
+              <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
+                <PriceTile
+                  title={pkg.title}
+                  price={pkg.price}
+                  description={pkg.description}
+                  features={pkg.features}
+                  isPopular={pkg.isPopular}
+                  ctaText="Wybierz pakiet"
+                  onCtaClick={() => window.location.href = '/kontakt'}
+                />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Subscriptions */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Abonamenty</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Abonamenty</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {subscriptions.map((sub, index) => (
-              <PriceTile
-                key={index}
-                title={sub.title}
-                price={sub.price}
-                description={sub.description}
-                features={sub.features}
-                isPopular={sub.isPopular}
-                ctaText="Wybierz abonament"
-                onCtaClick={() => window.location.href = '/kontakt'}
-              />
+              <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
+                <PriceTile
+                  title={sub.title}
+                  price={sub.price}
+                  description={sub.description}
+                  features={sub.features}
+                  isPopular={sub.isPopular}
+                  ctaText="Wybierz abonament"
+                  onCtaClick={() => window.location.href = '/kontakt'}
+                />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Additional Services */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-background overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Usługi dodatkowe</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Usługi dodatkowe</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {additionalServices.map((service, index) => (
-              <div key={index} className="bg-card p-6 rounded-lg border border-border">
+              <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-semibold text-foreground">{service.service}</h3>
                   <span className="text-xl font-bold text-primary">{service.price}</span>
@@ -221,17 +244,17 @@ const Cennik = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6">Masz pytania o cennik?</h2>
-          <p className="text-lead mb-8">
+          <h2 className="heading-md mb-6 animate-fade-up">Masz pytania o cennik?</h2>
+          <p className="text-lead mb-8 animate-fade-up stagger-delay-1">
             Skontaktuj się z nami, aby omówić indywidualne potrzeby i dopasować ofertę do Twojego budżetu.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild variant="default" className="cta-primary">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up stagger-delay-2">
+            <Button asChild variant="default" className="cta-primary hover-scale">
               <Link to="/kontakt">Skontaktuj się</Link>
             </Button>
-            <Button asChild variant="outline" className="cta-outline">
+            <Button asChild variant="outline" className="cta-outline hover-scale">
               <Link to="/oferta">Zobacz ofertę</Link>
             </Button>
           </div>
