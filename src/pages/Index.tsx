@@ -4,36 +4,37 @@ import { Mic, Users, Headphones, Video, Clock, CheckCircle, Star, Phone, Mail, M
 import ServiceCard from "@/components/Cards/ServiceCard";
 import PriceTile from "@/components/Cards/PriceTile";
 import heroImage from "@/assets/hero-studio.jpg";
+import studioMain from "@/assets/studio-main.jpg";
 
 const Index = () => {
   const services = [
     {
       title: "Raperzy i wokaliści",
-      description: "Sesje z realizatorem, prowadzenie techniczne, wskazówki ustawienia i interpretacji.",
+      description: "Wiem, jak ważne są pierwsze sesje. Pokażę Ci, jak stanąć do mikrofonu, jak kontrolować oddech i jak wydobyć z siebie to, co najlepsze. Nie zostawiam nikogo samego przed mikrofonem.",
       icon: Mic,
     },
     {
       title: "Podcasty", 
-      description: "Czysty dźwięk, prowadzenie merytoryczne pod strukturę odcinka, przygotowanie plików do publikacji.",
+      description: "Pomagam stworzyć podcast, który naprawdę brzmi profesjonalnie. Od struktury odcinka po finalne pliki gotowe do publikacji. Dbam o każdy detal dźwiękowy.",
       icon: Headphones,
     },
     {
       title: "Lektorzy i audiobooki",
-      description: "Spójny poziom głośności i barwy, pliki finalne w wymaganych formatach.",
+      description: "Współpracuję z lektorami, aby ich głos brzmiał spójnie przez całe godziny nagrania. Wiem, jak zachować naturalność przy długich sesjach.",
       icon: Users,
     },
     {
       title: "Wywiady w audio i wideo",
-      description: "Dostosowanie pomieszczenia pod wywiady, opcja nagrania audio z referencją wideo.",
+      description: "Czy to wywiad radiowy czy materiał wideo - dopasowuję studio pod Twoje potrzeby. Masz czyste audio niezależnie od formatu końcowego.",
       icon: Video,
     },
   ];
 
   const whyUs = [
-    "Realizacja od A do Z. Zawsze kończymy projekty gotowym materiałem",
-    "Prowadzenie początkujących. Pokazujemy jak stanąć do mikrofonu i jak nagrać lepiej",
-    "Profesjonalna akustyka i sprzęt",
-    "Kompleksowa obsługa łącznie z okładką i przygotowaniem do tłoczni"
+    "Kończę to, co zaczynam. Sam pamiętam frustrację niedokończonych projektów. W PhietRec każda sesja ma konkretny cel i kończy się gotowym materiałem.",
+    "Pamiętam swoje początki. Wiem, jak to jest stać pierwszy raz przed mikrofonem. Dlatego cierpliwie pokazuję, jak nagrywać i wydobywać z siebie to, co najlepsze.",
+    "Zainwestowałem w sprzęt. Studio to moja pasja. Każdy element jest przemyślany, żeby Twój głos brzmiał najlepiej jak to możliwe.",
+    "Robię wszystko w jednym miejscu. Nagranie, miks, master, okładka, przygotowanie do tłoczni. Nie musisz szukać kilku różnych miejsc."
   ];
 
   const packages = [
@@ -91,7 +92,7 @@ const Index = () => {
             Od pomysłu do gotowego materiału.
           </h1>
           <p className="text-lead mb-8 max-w-2xl mx-auto">
-            Nagrywamy rap, wokale, podcasty i lektorów. Prowadzimy od pierwszej próby do finalnego pliku.
+            Cześć, jestem Piotr. Prowadzę PhietRec - miejsce, gdzie Twój pomysł staje się profesjonalnym nagraniem. Pomagam raperowi, wokalistom i podcasterom przejść całą drogę od pierwszej próby do gotowego pliku.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button asChild variant="default" size="lg" className="cta-primary">
@@ -130,7 +131,7 @@ const Index = () => {
       {/* Why Us Section */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Dlaczego my</h2>
+          <h2 className="heading-lg text-center mb-12">Dlaczego zaczynałem PhietRec</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {whyUs.map((point, index) => (
               <div key={index} className="flex items-start space-x-4">
@@ -248,10 +249,11 @@ const Index = () => {
             </div>
             
             <div className="bg-muted p-4 rounded-lg">
-              {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
-              <div className="w-full h-48 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600">
-                Mapa lokalizacji studia
-              </div>
+              <img 
+                src={studioMain}
+                alt="Wnętrze studia PhietRec w Venlo"
+                className="w-full h-48 object-cover rounded-lg"
+              />
             </div>
           </div>
           

@@ -1,6 +1,9 @@
 import { Shield, Headphones, Mic, Monitor, Settings, HardDrive } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import studioMain from "@/assets/studio-main.jpg";
+import studioControl from "@/assets/studio-control.jpg";
+import studioWide from "@/assets/studio-wide.jpg";
 
 const Studio = () => {
   const acousticsFeatures = [
@@ -80,7 +83,7 @@ const Studio = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="heading-xl mb-6">Studio i sprzęt</h1>
           <p className="text-lead mb-8">
-            Profesjonalne wyposażenie i akustycznie przygotowane pomieszczenie zapewniają najwyższą jakość nagrań.
+            To tu powstają Twoje nagrania. Każdy element studia - od mikrofonów po akustykę - wybrałem z myślą o tym, żeby Twój głos brzmiał najlepiej jak to możliwe. Przygotowałem przestrzeń, w której czujesz się swobodnie i możesz skupić się na tym, co najważniejsze - na muzyce.
           </p>
         </div>
       </section>
@@ -98,21 +101,23 @@ const Studio = () => {
             ))}
           </div>
           
-          {/* Studio Images Placeholder */}
+          {/* Studio Images */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-muted rounded-lg p-8 text-center">
-              {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
-              <div className="w-full h-64 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4">
-                Stanowisko nagraniowe
-              </div>
-              <p className="text-sm text-muted-foreground">Profesjonalne stanowisko z mikrofonem AKG C314</p>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioControl}
+                alt="Stanowisko realizatora z interfejsem Apollo i monitorami KRK"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Stanowisko z interfejsem Apollo i monitorami KRK</p>
             </div>
-            <div className="bg-muted rounded-lg p-8 text-center">
-              {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
-              <div className="w-full h-64 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4">
-                Kabina nagraniowa
-              </div>
-              <p className="text-sm text-muted-foreground">Akustycznie przygotowana kabina z pełną izolacją</p>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioWide}
+                alt="Widok na mikrofon i stanowisko nagraniowe w PhietRec"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Obszar nagraniowy z mikrofonem AKG C314 i panelami akustycznymi</p>
             </div>
           </div>
         </div>
@@ -195,7 +200,7 @@ const Studio = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="heading-md mb-6">Gotowy na profesjonalne nagranie?</h2>
           <p className="text-lead mb-8">
-            Zarezerwuj sesję i przekonaj się o jakości naszego studia i sprzętu.
+            Przyjedź, posłuchaj jak brzmi studio i przekonaj się, że to miejsce, gdzie Twój pomysł stanie się rzeczywistością. Zarezerwuj sesję i zacznijmy tworzyć.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="default" className="cta-primary">

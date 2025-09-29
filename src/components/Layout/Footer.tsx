@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import phietrecLogo from "@/assets/phietrec-logo.jpg";
 
 const Footer = () => {
   const navigationLinks = [
@@ -21,7 +22,7 @@ const Footer = () => {
           <div>
             <Link to="/" className="flex items-center space-x-2 mb-4 hover-scale">
               <img 
-                src="/src/assets/phietrec-logo.jpg" 
+                src={phietrecLogo} 
                 alt="PhietRec Studio" 
                 className="h-10 w-auto object-contain"
               />

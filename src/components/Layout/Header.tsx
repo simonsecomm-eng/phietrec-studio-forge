@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import phietrecLogo from "@/assets/phietrec-logo.jpg";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -30,7 +31,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 hover-scale">
             <img 
-              src="/src/assets/phietrec-logo.jpg" 
+              src={phietrecLogo} 
               alt="PhietRec Studio" 
               className="h-12 w-auto object-contain"
             />
