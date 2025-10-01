@@ -1,8 +1,15 @@
 import { Award, Clock, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
+import { useInView } from "@/hooks/useInView";
+import studioMain from "@/assets/studio-main.jpg";
 
 const ONas = () => {
+  const [heroRef, heroInView] = useInView({ threshold: 0.1 });
+  const [statsRef, statsInView] = useInView({ threshold: 0.1 });
+  const [stepsRef, stepsInView] = useInView({ threshold: 0.1 });
+
   const sessionSteps = [
     {
       step: "Ustawienie do mikrofonu",
@@ -52,37 +59,40 @@ const ONas = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding bg-background">
-        <div className="max-w-6xl mx-auto">
+      <section ref={heroRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="heading-xl mb-6">PhietRec</h1>
-              <p className="text-lead mb-8">
-                Studio stworzone przez praktyka. Piotr zaczynał jak wielu początkujących. 
-                Dziś prowadzi twórców przez nagranie i finalizację.
+            <div className={`transition-all duration-1000 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+              <h1 className="heading-xl mb-6">Cześć, jestem Piotr</h1>
+              <p className="text-lead mb-6">
+                Prowadzę PhietRec, bo sam przechodziłem tę samą drogę co Ty teraz. 
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Pamiętam swoje pierwsze nagrania - stres, niepewność, poczucie, że coś robię nie tak. Pamiętam realizatorów, którzy nie mieli czasu ani cierpliwości, żeby pokazać jak to robić dobrze. I pamiętam frustrację niedokończonych projektów, które gdzieś zaginęły.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                Założyłem PhietRec z myślą o artystach, którzy - tak jak ja kiedyś - szukają 
-                nie tylko profesjonalnego studia, ale też wsparcia w procesie twórczym. 
-                Wiem, jak ważne jest odpowiednie prowadzenie, szczególnie dla osób, 
-                które dopiero zaczynają swoją przygodę z nagraniami.
+                Założyłem PhietRec właśnie dlatego - żeby żaden artysta nie musiał przechodzić przez to samo. Chciałem stworzyć miejsce, gdzie dostaniesz nie tylko profesjonalne nagranie, ale też wsparcie, wiedzę i pewność, że Twój projekt zostanie dokończony tak, jak sobie wymarzyłeś.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button asChild variant="default" className="cta-primary">
-                  <Link to="/kontakt">Skontaktuj się</Link>
+                  <Link to="/kontakt">Porozmawiajmy o Twoim projekcie</Link>
                 </Button>
                 <Button asChild variant="outline" className="cta-outline">
                   <Link to="/realizacje">Zobacz realizacje</Link>
                 </Button>
               </div>
             </div>
-            <div className="bg-muted rounded-lg p-8 text-center">
-              {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
-              <div className="w-full h-80 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4">
-                Portret realizatora Piotra Szymczaka
+            <div className={`transition-all duration-1000 delay-300 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+              <div className="bg-muted rounded-lg overflow-hidden shadow-elegant">
+                <img 
+                  src={studioMain}
+                  alt="Piotr Szymczak w studiu PhietRec"
+                  className="w-full h-[500px] object-cover"
+                />
               </div>
-              <p className="text-sm text-muted-foreground">
-                Piotr Szymczak - właściciel i główny realizator PhietRec
+              <p className="text-sm text-muted-foreground text-center mt-4">
+                Piotr Szymczak - założyciel i realizator dźwięku w PhietRec
               </p>
             </div>
           </div>
@@ -90,12 +100,17 @@ const ONas = () => {
       </section>
 
       {/* Stats */}
-      <section className="section-padding bg-secondary">
-        <div className="max-w-6xl mx-auto">
+      <section ref={statsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4">
+              <div 
+                key={index} 
+                className={`text-center transition-all duration-700 ${statsInView ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
+                <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-4 shadow-red">
                   <stat.icon className="h-8 w-8" />
                 </div>
                 <div className="text-3xl font-bold text-foreground mb-2">{stat.number}</div>
@@ -107,13 +122,23 @@ const ONas = () => {
       </section>
 
       {/* How We Conduct Sessions */}
-      <section className="section-padding bg-background">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Jak prowadzimy sesję</h2>
-          <div className="space-y-8">
+      <section ref={stepsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${stepsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Jak prowadzę sesje nagraniowe
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${stepsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Każda sesja jest prowadzona z myślą o Twoim komforcie i najlepszym możliwym rezultacie
+          </p>
+          <div className="space-y-6">
             {sessionSteps.map((step, index) => (
-              <div key={index} className="flex items-start space-x-6">
-                <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center flex-shrink-0 text-lg font-bold">
+              <div 
+                key={index} 
+                className={`flex items-start space-x-6 service-card transition-all duration-700 ${stepsInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="w-12 h-12 bg-primary text-primary-foreground rounded-full flex items-center justify-center flex-shrink-0 text-lg font-bold shadow-red">
                   {index + 1}
                 </div>
                 <div>

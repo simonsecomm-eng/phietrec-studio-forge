@@ -227,4 +227,127 @@
   .stagger-delay-4 {
     animation-delay: 0.4s;
   }
+
+  /* Background Graphic Elements - Sound Wave Theme */
+  .sound-wave-1 {
+    @apply absolute rounded-full blur-3xl;
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    right: -100px;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  .sound-wave-2 {
+    @apply absolute rounded-full blur-3xl;
+    width: 400px;
+    height: 400px;
+    bottom: -100px;
+    left: -50px;
+    animation: float 15s ease-in-out infinite reverse;
+  }
+
+  .sound-wave-3 {
+    @apply absolute rounded-full blur-3xl;
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-slow 10s ease-in-out infinite;
+  }
+
+  .geometric-circle-1 {
+    @apply absolute rounded-full border-2;
+    width: 500px;
+    height: 500px;
+    top: 10%;
+    left: -100px;
+    animation: rotate-slow 30s linear infinite;
+  }
+
+  .geometric-circle-2 {
+    @apply absolute rounded-full border;
+    width: 300px;
+    height: 300px;
+    bottom: 20%;
+    right: -50px;
+    animation: rotate-slow 25s linear infinite reverse;
+  }
+
+  /* Waveform bars animation */
+  .waveform-bar {
+    @apply bg-primary/20 rounded-full;
+    animation: waveform 1.5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(-30px) translateX(20px);
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes rotate-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes waveform {
+    0%, 100% {
+      height: 20px;
+    }
+    50% {
+      height: 60px;
+    }
+  }
+
+  /* Image reveal on scroll */
+  .reveal-image {
+    @apply relative overflow-hidden;
+  }
+
+  .reveal-image::after {
+    content: '';
+    @apply absolute inset-0 bg-primary;
+    transform: translateX(0);
+    animation: reveal 1s ease-out forwards;
+  }
+
+  @keyframes reveal {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Better contrast fixes */
+  .text-contrast-light {
+    @apply text-white drop-shadow-lg;
+  }
+
+  .text-contrast-dark {
+    @apply text-foreground;
+  }
+
+  /* Section backgrounds with graphics */
+  .section-with-graphics {
+    @apply relative;
+  }
 }

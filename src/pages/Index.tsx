@@ -3,10 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Mic, Users, Headphones, Video, Clock, CheckCircle, Star, Phone, Mail, MapPin } from "lucide-react";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import PriceTile from "@/components/Cards/PriceTile";
+import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import heroImage from "@/assets/hero-studio.jpg";
 import studioMain from "@/assets/studio-main.jpg";
+import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
+  const [heroRef, heroInView] = useInView({ threshold: 0.1 });
+  const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
+  const [whyUsRef, whyUsInView] = useInView({ threshold: 0.1 });
+  const [packagesRef, packagesInView] = useInView({ threshold: 0.1 });
+
   const services = [
     {
       title: "Raperzy i wokaliści",
@@ -31,10 +38,22 @@ const Index = () => {
   ];
 
   const whyUs = [
-    "Kończę to, co zaczynam. Sam pamiętam frustrację niedokończonych projektów. W PhietRec każda sesja ma konkretny cel i kończy się gotowym materiałem.",
-    "Pamiętam swoje początki. Wiem, jak to jest stać pierwszy raz przed mikrofonem. Dlatego cierpliwie pokazuję, jak nagrywać i wydobywać z siebie to, co najlepsze.",
-    "Zainwestowałem w sprzęt. Studio to moja pasja. Każdy element jest przemyślany, żeby Twój głos brzmiał najlepiej jak to możliwe.",
-    "Robię wszystko w jednym miejscu. Nagranie, miks, master, okładka, przygotowanie do tłoczni. Nie musisz szukać kilku różnych miejsc."
+    {
+      title: "Kończę to, co zaczynam",
+      text: "Sam pamiętam frustrację niedokończonych projektów z początków mojej drogi. Dlatego w PhietRec każda sesja ma konkretny cel i nie oddaję materiału, dopóki nie jestem z niego w pełni zadowolony."
+    },
+    {
+      title: "Pamiętam swoje początki",
+      text: "Wiem dokładnie, jak to jest stać pierwszy raz przed mikrofonem - stres, niepewność, pytania. Dlatego cierpliwie prowadzę Cię przez każdy krok, pokazuję techniki i pomagam wydobyć z siebie to, co najlepsze."
+    },
+    {
+      title: "Inwestuję w jakość",
+      text: "Studio to nie tylko miejsce pracy - to moja pasja. Każdy mikrofon, każdy panel akustyczny, każda wtyczka są przemyślane po to, żeby Twój głos brzmiał dokładnie tak, jak powinien."
+    },
+    {
+      title: "Wszystko w jednym miejscu",
+      text: "Od nagrania przez miks i master, aż po okładkę i przygotowanie do publikacji. Nie musisz szukać pięciu różnych osób i miejsc - ja zajmuję się całym procesem od początku do końca."
+    }
   ];
 
   const packages = [
@@ -83,62 +102,88 @@ const Index = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section 
-        className="hero-section"
-        style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+        ref={heroRef as React.RefObject<HTMLElement>}
+        className="hero-section section-with-graphics"
+        style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white relative z-10">
-          <h1 className="heading-xl mb-6">
+        <BackgroundWaves variant="prominent" color="red" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h1 className={`heading-xl mb-6 text-white drop-shadow-2xl transition-all duration-1000 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Studio nagraniowe w Venlo.<br />
             Od pomysłu do gotowego materiału.
           </h1>
-          <p className="text-lead mb-8 max-w-2xl mx-auto">
-            Cześć, jestem Piotr. Prowadzę PhietRec - miejsce, gdzie Twój pomysł staje się profesjonalnym nagraniem. Pomagam raperowi, wokalistom i podcasterom przejść całą drogę od pierwszej próby do gotowego pliku.
+          <p className={`text-lead mb-8 max-w-2xl mx-auto text-white/90 drop-shadow-lg transition-all duration-1000 delay-200 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Cześć, jestem Piotr. Prowadzę PhietRec - miejsce, gdzie Twój pomysł staje się profesjonalnym nagraniem. Od pierwszego razu przed mikrofonem do momentu, gdy trzymasz w ręku gotowy plik - jestem z Tobą na każdym kroku tej drogi.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button asChild variant="default" size="lg" className="cta-primary">
+          <div className={`flex flex-col sm:flex-row gap-4 justify-center mb-12 transition-all duration-1000 delay-400 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="default" size="lg" className="cta-primary shadow-2xl">
               <Link to="/kontakt">Zarezerwuj termin</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="cta-outline">
+            <Button asChild variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-foreground">
               <Link to="/oferta">Zobacz ofertę</Link>
             </Button>
           </div>
           
           {/* Hours Info Banner */}
-          <div className="bg-black/30 backdrop-blur-sm rounded-lg px-6 py-3 inline-flex items-center space-x-3">
+          <div className={`bg-black/40 backdrop-blur-md rounded-lg px-6 py-3 inline-flex items-center space-x-3 border border-white/20 transition-all duration-1000 delay-600 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <Clock className="h-5 w-5 text-primary" />
-            <span className="text-sm">pn–pt 18:00–23:00, weekendy na życzenie</span>
+            <span className="text-sm text-white">pn–pt 18:00–23:00, weekendy na życzenie</span>
           </div>
         </div>
       </section>
 
       {/* For Who Section */}
-      <section className="section-padding bg-background">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Dla kogo</h2>
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Dla kogo jest PhietRec
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Niezależnie czy dopiero zaczynasz, czy masz już doświadczenie - pomagam każdemu zrealizować swój projekt na najwyższym poziomie
+          </p>
           <div className="grid-services">
             {services.map((service, index) => (
-              <ServiceCard
+              <div 
                 key={index}
-                title={service.title}
-                description={service.description}
-                icon={service.icon}
-              />
+                className={`transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <ServiceCard
+                  title={service.title}
+                  description={service.description}
+                  icon={service.icon}
+                />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Why Us Section */}
-      <section className="section-padding bg-secondary">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Dlaczego zaczynałem PhietRec</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Dlaczego założyłem PhietRec
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Każda z tych wartości wynika z mojego własnego doświadczenia - z błędów, których sam dokonałem i z frustracji, których doświadczyłem
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {whyUs.map((point, index) => (
-              <div key={index} className="flex items-start space-x-4">
-                <div className="p-2 bg-primary rounded-full">
-                  <CheckCircle className="h-5 w-5 text-white" />
+              <div 
+                key={index} 
+                className={`service-card flex flex-col space-y-3 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="p-2 bg-primary rounded-full flex-shrink-0">
+                    <CheckCircle className="h-5 w-5 text-white" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-foreground">{point.title}</h3>
                 </div>
-                <p className="text-foreground leading-relaxed">{point}</p>
+                <p className="text-muted-foreground leading-relaxed pl-11">{point.text}</p>
               </div>
             ))}
           </div>
@@ -146,27 +191,37 @@ const Index = () => {
       </section>
 
       {/* Popular Packages */}
-      <section className="section-padding bg-background">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-4">Najpopularniejsze pakiety</h2>
-          <p className="text-center text-muted-foreground mb-12">Wybierz pakiet dostosowany do Twoich potrzeb</p>
+      <section ref={packagesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${packagesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Najpopularniejsze pakiety
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 transition-all duration-700 delay-100 ${packagesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Wybierz pakiet, który najlepiej odpowiada Twoim potrzebom - każdy można dopasować indywidualnie
+          </p>
           <div className="grid-pricing">
             {packages.map((pkg, index) => (
-              <PriceTile
+              <div 
                 key={index}
-                title={pkg.title}
-                price={pkg.price}
-                description={pkg.description}
-                features={pkg.features}
-                isPopular={pkg.isPopular}
-                ctaText="Zarezerwuj sesję"
-                onCtaClick={() => window.location.href = '/kontakt'}
-              />
+                className={`transition-all duration-700 ${packagesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 150}ms` }}
+              >
+                <PriceTile
+                  title={pkg.title}
+                  price={pkg.price}
+                  description={pkg.description}
+                  features={pkg.features}
+                  isPopular={pkg.isPopular}
+                  ctaText="Zarezerwuj sesję"
+                  onCtaClick={() => window.location.href = '/kontakt'}
+                />
+              </div>
             ))}
           </div>
-          <div className="text-center mt-12">
+          <div className={`text-center mt-12 transition-all duration-700 delay-500 ${packagesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <Button asChild variant="outline" className="cta-outline">
-              <Link to="/cennik">Zobacz pełny cennik</Link>
+              <Link to="/cennik">Zobacz pełny cennik i wszystkie opcje</Link>
             </Button>
           </div>
         </div>
