@@ -1,17 +1,26 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Mic, Users, Headphones, Video, Clock, CheckCircle, Star, Phone, Mail, MapPin } from "lucide-react";
+import { Mic, Users, Headphones, Video, Clock, CheckCircle, Star, Phone, Mail, MapPin, Play, ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import PriceTile from "@/components/Cards/PriceTile";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
+import SectionShape from "@/components/Graphics/SectionShape";
+import ImageGallery from "@/components/Gallery/ImageGallery";
 import heroImage from "@/assets/hero-studio.jpg";
 import studioMain from "@/assets/studio-main.jpg";
+import studioControl from "@/assets/studio-control.jpg";
+import studioWide from "@/assets/studio-wide.jpg";
+import studioBooth from "@/assets/studio-booth.jpg";
+import studioOverview from "@/assets/studio-overview.jpg";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
   const [heroRef, heroInView] = useInView({ threshold: 0.1 });
   const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
   const [whyUsRef, whyUsInView] = useInView({ threshold: 0.1 });
+  const [realizationsRef, realizationsInView] = useInView({ threshold: 0.1 });
+  const [galleryRef, galleryInView] = useInView({ threshold: 0.1 });
   const [packagesRef, packagesInView] = useInView({ threshold: 0.1 });
 
   const services = [
@@ -80,6 +89,39 @@ const Index = () => {
     }
   ];
 
+  const recentProjects = [
+    {
+      title: "Singiel 'Miasto Snów'",
+      artist: "MC Krzysiek",
+      type: "Rap",
+      description: "Pełna produkcja singla - od nagrania po mastering i okładkę.",
+      year: 2024,
+    },
+    {
+      title: "Podcast 'Tech Talks PL'",
+      artist: "Marcin Tech",
+      type: "Podcast",
+      description: "12 odcinków podcastu technologicznego z profesjonalną obróbką.",
+      year: 2024,
+    },
+    {
+      title: "EP 'Nowe Początki'",
+      artist: "Anna Kowalska",
+      type: "Wokal",
+      description: "Trzypiosenkowy EP z wokalami pop - kompletna produkcja.",
+      year: 2024,
+    },
+  ];
+
+  const galleryImages = [
+    { src: studioMain, alt: "Główne stanowisko nagraniowe PhietRec", title: "Stanowisko nagraniowe" },
+    { src: studioControl, alt: "Stanowisko realizatora z interfejsem Apollo", title: "Stanowisko realizatora" },
+    { src: studioWide, alt: "Panorama studia PhietRec w Venlo", title: "Panorama studia" },
+    { src: studioBooth, alt: "Kabina nagraniowa z mikrofonem", title: "Kabina nagraniowa" },
+    { src: studioOverview, alt: "Widok ogólny studia nagraniowego", title: "Przestrzeń studia" },
+    { src: studioMain, alt: "Detale akustyki pomieszczenia", title: "Akustyka" },
+  ];
+
   const testimonials = [
     {
       name: "Marcin K.",
@@ -133,7 +175,8 @@ const Index = () => {
       </section>
 
       {/* For Who Section */}
-      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative">
+        <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -161,7 +204,8 @@ const Index = () => {
       </section>
 
       {/* Why Us Section */}
-      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">
+      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative">
+        <SectionShape position="bottom" variant="curve" color="background" />
         <BackgroundWaves variant="subtle" color="red" />
         <div className="max-w-6xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -190,8 +234,80 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Recent Projects Section */}
+      <section ref={realizationsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative">
+        <SectionShape position="top" variant="diagonal" color="secondary" flip />
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${realizationsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Ostatnie realizacje
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${realizationsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Zobacz co ostatnio powstało w PhietRec - od rapowych tracków po podcasty
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {recentProjects.map((project, index) => (
+              <div 
+                key={index}
+                className={`project-card transition-all duration-700 ${realizationsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="project-card-image">
+                  <div className="w-full h-full bg-gradient-to-br from-muted to-muted-foreground/20 flex items-center justify-center">
+                    <Play className="h-16 w-16 text-muted-foreground/30" />
+                  </div>
+                  <div className="project-card-overlay flex flex-col justify-end p-6">
+                    <Badge variant="secondary" className="w-fit mb-3">{project.type}</Badge>
+                    <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
+                    <p className="text-sm text-white/80 mb-1">{project.artist}</p>
+                    <p className="text-sm text-white/60">{project.description}</p>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline">{project.year}</Badge>
+                    <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
+                      <span className="text-sm">Zobacz więcej</span>
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={`text-center transition-all duration-700 delay-500 ${realizationsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="outline" className="cta-outline">
+              <Link to="/realizacje">Zobacz wszystkie realizacje</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section ref={galleryRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative">
+        <SectionShape position="bottom" variant="wave" color="background" flip />
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Zaglądnij do studia
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Zobacz jak wygląda przestrzeń, w której powstają nagrania. Każdy element jest przemyślany z myślą o najlepszym brzmieniu.
+          </p>
+          <div className={`transition-all duration-700 delay-200 ${galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <ImageGallery images={galleryImages} columns={3} />
+          </div>
+          <div className={`text-center mt-12 transition-all duration-700 delay-400 ${galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="outline" className="cta-outline">
+              <Link to="/studio">Poznaj sprzęt i akustykę</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Popular Packages */}
-      <section ref={packagesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+      <section ref={packagesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative">
+        <SectionShape position="top" variant="triangle" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${packagesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>

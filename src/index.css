@@ -350,4 +350,53 @@
   .section-with-graphics {
     @apply relative;
   }
+
+  /* Section with shaped edges */
+  .section-shaped {
+    @apply relative;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .section-shaped-top {
+    padding-top: 6rem;
+  }
+
+  .section-shaped-bottom {
+    padding-bottom: 6rem;
+  }
+
+  /* Project card hover effect */
+  .project-card {
+    @apply relative overflow-hidden rounded-lg bg-card border border-border transition-all duration-300;
+  }
+
+  .project-card:hover {
+    @apply shadow-red border-primary transform -translate-y-2;
+  }
+
+  .project-card-image {
+    @apply relative overflow-hidden aspect-square bg-muted;
+  }
+
+  .project-card-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .project-card:hover .project-card-overlay {
+    @apply opacity-100;
+  }
+
+  /* Gallery styles */
+  .gallery-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+  }
+
+  .gallery-item {
+    @apply relative overflow-hidden rounded-lg cursor-pointer group aspect-square bg-muted;
+  }
+
+  .gallery-item img {
+    @apply w-full h-full object-cover transition-transform duration-500 group-hover:scale-110;
+  }
 }
