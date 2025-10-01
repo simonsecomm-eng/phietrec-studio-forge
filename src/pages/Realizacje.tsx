@@ -3,9 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Play, Filter } from "lucide-react";
 import { Link } from "react-router-dom";
+import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
+import { useInView } from "@/hooks/useInView";
 
 const Realizacje = () => {
   const [selectedFilter, setSelectedFilter] = useState("Wszystkie");
+  const [gridRef, gridInView] = useInView({ threshold: 0.1 });
 
   const filters = ["Wszystkie", "Rap", "Wokal", "Podcast", "Lektor", "Wywiad"];
 
@@ -73,11 +76,12 @@ const Realizacje = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding bg-background">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="heading-xl mb-6">Realizacje</h1>
+      <section className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <h1 className="heading-xl mb-6">Co już zrobiliśmy</h1>
           <p className="text-lead mb-8">
-            Przykłady naszych prac - od pojedynczych nagrań po kompletne produkcje albumów.
+            Każdy projekt to historia. Każdy artysta miał swoje wyzwanie, swój cel, swoją wizję. Tutaj kilka przykładów tego, co udało nam się wspólnie stworzyć - od pojedynczych tracków po kompletne albumy.
           </p>
         </div>
       </section>
@@ -103,11 +107,16 @@ const Realizacje = () => {
       </section>
 
       {/* Projects Grid */}
-      <section className="section-padding bg-background">
-        <div className="max-w-7xl mx-auto">
+      <section ref={gridRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project, index) => (
-              <div key={index} className="service-card">
+              <div 
+                key={index} 
+                className={`service-card transition-all duration-700 ${gridInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${index * 100}ms` }}
+              >
                 {/* Project Image Placeholder */}
                 <div className="w-full h-48 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4 relative group">
                   {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
@@ -165,7 +174,7 @@ const Realizacje = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="heading-md mb-6">Twój projekt może być następny</h2>
           <p className="text-lead mb-8">
-            Skontaktuj się z nami, aby omówić Twój projekt i dołączyć do grona zadowolonych klientów.
+            Każda z tych realizacji zaczynała się od rozmowy. Może czas na Twoją? Skontaktuj się, opowiedz mi o swoim pomyśle - zobaczmy co możemy razem stworzyć.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="default" className="cta-primary">
