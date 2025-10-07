@@ -56,9 +56,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Anton', 'Impact', 'sans-serif'],
-        heading: ['Teko', 'Arial', 'sans-serif'],
-        body: ['Montserrat', 'sans-serif'],
+        display: ['Permanent Marker', 'cursive'],
+        heading: ['Bebas Neue', 'Impact', 'sans-serif'],
+        body: ['Oswald', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-red': 'var(--gradient-red)',

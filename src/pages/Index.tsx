@@ -4,6 +4,7 @@ import { Mic, Users, Headphones, Video, Clock, Star, Phone, Mail, MapPin, ArrowR
 import ServiceCard from "@/components/Cards/ServiceCard";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import SectionShape from "@/components/Graphics/SectionShape";
+import StreetGraphics from "@/components/Graphics/StreetGraphics";
 import BookingCalendar from "@/components/Forms/BookingCalendar";
 import ContactForm from "@/components/Forms/ContactForm";
 import studioMain from "@/assets/studio-main.jpg";
@@ -80,17 +81,20 @@ const Index = () => {
       {/* Hero Section */}
       <section 
         ref={heroRef as React.RefObject<HTMLElement>}
-        className="hero-section section-with-graphics relative"
+        className="hero-section section-with-graphics relative distressed"
         style={{ backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url(${heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         <BackgroundWaves variant="prominent" color="red" />
+        <StreetGraphics variant="palm" position="top-left" />
+        <StreetGraphics variant="spray" position="bottom-right" />
+        <StreetGraphics variant="tape" position="top-right" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left side - Hero content */}
             <div className="text-left lg:pr-8">
               <h1 className={`heading-xl mb-6 text-white drop-shadow-2xl transition-all duration-1000 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                PHIETREC<br />STUDIO VENLO
+                PhietRec<br />Studio Venlo
               </h1>
               <p className={`text-lead mb-8 text-white/90 drop-shadow-lg transition-all duration-1000 delay-200 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 Profesjonalne nagrania, miks i mastering. Rap, wokale, podcasty, lektorzy. Kompleksowa realizacja od A do Z.
@@ -121,12 +125,13 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative">
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
+        <StreetGraphics variant="sticker" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            USŁUGI
+            USŁUGI //
           </h2>
           <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Kompleksowa realizacja audio - od surowego nagrania po gotowy materiał
@@ -158,12 +163,14 @@ const Index = () => {
       </section>
 
       {/* Why Choose Us Section */}
-      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative">
+      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
         <SectionShape position="bottom" variant="diagonal" color="background" flip />
         <BackgroundWaves variant="subtle" color="red" />
+        <StreetGraphics variant="palm" position="bottom-left" />
+        <StreetGraphics variant="spray" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            DLACZEGO PHIETREC
+            // DLACZEGO PHIETREC
           </h2>
           <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Studio nagraniowe w Venlo z profesjonalnym podejściem
@@ -197,13 +204,14 @@ const Index = () => {
       </section>
 
       {/* Studio Equipment Teaser */}
-      <section className="section-padding bg-background section-with-graphics section-shaped relative">
+      <section className="section-padding bg-background section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="curve" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
+        <StreetGraphics variant="tape" position="bottom-right" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="heading-lg mb-6">PROFESJONALNY SPRZĘT</h2>
+              <h2 className="heading-lg mb-6">// SPRZĘT</h2>
               <p className="text-lead mb-6">
                 Universal Audio Apollo, mikrofony Neumann i Shure, monitory KRK - każdy element studia został wybrany z myślą o najwyższej jakości nagrań.
               </p>
@@ -218,17 +226,19 @@ const Index = () => {
               <img 
                 src={studioMain} 
                 alt="Sprzęt w studio PhietRec" 
-                className="w-full h-full object-cover rounded-lg shadow-elegant"
+                className="w-full h-full object-cover rounded-lg shadow-elegant graffiti-border"
               />
+              <StreetGraphics variant="sticker" position="top-right" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding bg-secondary">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">OPINIE KLIENTÓW</h2>
+      <section className="section-padding bg-secondary distressed relative">
+        <StreetGraphics variant="palm" position="top-right" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <h2 className="heading-lg text-center mb-12">// OPINIE</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
               <div key={index} className="bg-card p-6 rounded-lg shadow-elegant">
@@ -261,10 +271,12 @@ const Index = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section ref={contactRef as React.RefObject<HTMLElement>} className="section-padding bg-background">
-        <div className="max-w-4xl mx-auto">
+      <section ref={contactRef as React.RefObject<HTMLElement>} className="section-padding bg-background distressed relative">
+        <StreetGraphics variant="spray" position="top-left" />
+        <StreetGraphics variant="tape" position="bottom-right" />
+        <div className="max-w-4xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${contactInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            SKONTAKTUJ SIĘ
+            // KONTAKT
           </h2>
           <p className={`text-center text-muted-foreground mb-12 transition-all duration-700 delay-100 ${contactInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Masz pytania? Wypełnij formularz lub zadzwoń
