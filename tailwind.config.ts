@@ -56,8 +56,9 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Bebas Neue', 'Arial', 'sans-serif'],
-        heading: ['Barlow Condensed', 'sans-serif'],
+        display: ['Anton', 'Impact', 'sans-serif'],
+        heading: ['Teko', 'Arial', 'sans-serif'],
+        body: ['Montserrat', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-red': 'var(--gradient-red)',

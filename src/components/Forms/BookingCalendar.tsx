@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Clock, Calendar as CalendarIcon, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const BookingCalendar = () => {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+  const availableTimes = [
+    "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"
+  ];
+
+  const handleBooking = () => {
+    if (date && selectedTime) {
+      window.location.href = `/kontakt?date=${date.toISOString()}&time=${selectedTime}`;
+    }
+  };
+
+  return (
+    <Card className="p-6 bg-black/60 backdrop-blur-md border-white/20">
+      <div className="flex items-center space-x-2 mb-4">
+        <CalendarIcon className="h-5 w-5 text-primary" />
+        <h3 className="text-xl font-heading font-semibold text-white">Zarezerwuj sesję</h3>
+      </div>
+      
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelect={setDate}
+        disabled={(date) => date < new Date() || date.getDay() === 0 || date.getDay() === 6}
+        className={cn("rounded-md border border-white/10 p-3 pointer-events-auto bg-black/40")}
+        classNames={{
+          months: "text-white",
+          month: "space-y-4",
+          caption: "text-white",
+          caption_label: "text-sm font-medium text-white",
+          nav_button: "h-7 w-7 bg-transparent hover:bg-white/10 text-white",
+          table: "w-full border-collapse",
+          head_row: "flex",
+          head_cell: "text-white/70 rounded-md w-9 font-normal text-[0.8rem]",
+          row: "flex w-full mt-2",
+          cell: "text-center text-sm p-0 relative",
+          day: cn(
+            "h-9 w-9 p-0 font-normal text-white hover:bg-primary hover:text-white rounded-md transition-colors",
+            "aria-selected:bg-primary aria-selected:text-white"
+          ),
+          day_selected: "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white",
+          day_today: "bg-white/10 text-white",
+          day_disabled: "text-white/30 opacity-50",
+        }}
+      />
+
+      {date && (
+        <div className="mt-4">
+          <div className="flex items-center space-x-2 mb-3">
+            <Clock className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium text-white">Wybierz godzinę</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto">
+            {availableTimes.map((time) => (
+              <Button
+                key={time}
+                variant={selectedTime === time ? "default" : "outline"}
+                size="sm"
+                className={cn(
+                  "text-xs",
+                  selectedTime === time 
+                    ? "bg-primary text-white" 
+                    : "bg-black/40 text-white border-white/20 hover:bg-primary/80 hover:text-white hover:border-primary"
+                )}
+                onClick={() => setSelectedTime(time)}
+              >
+                {time}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {date && selectedTime && (
+        <Button 
+          onClick={handleBooking}
+          className="w-full mt-4 bg-primary hover:bg-primary/90 text-white font-semibold"
+        >
+          Potwierdź rezerwację
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+      )}
+    </Card>
+  );
+};
+
+export default BookingCalendar;
