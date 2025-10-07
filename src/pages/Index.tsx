@@ -362,19 +362,20 @@ const Index = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding bg-secondary distressed relative">
+      <section className="section-padding distressed relative" style={{ background: 'var(--gradient-dark)' }}>
         <StreetGraphics variant="palm" position="top-right" />
+        <BackgroundWaves variant="subtle" color="black" />
         <div className="max-w-6xl mx-auto relative z-10">
-          <h2 className="heading-lg text-center mb-12">// OPINIE</h2>
+          <h2 className="heading-lg text-center mb-12 text-white">// OPINIE</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-card p-6 rounded-lg shadow-elegant">
+              <div key={index} className="bg-white p-6 rounded-lg shadow-elegant border border-white/10">
                 <div className="flex items-center space-x-4 mb-4">
                   <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                     <span className="text-white font-semibold">{testimonial.avatar}</span>
                   </div>
                   <div>
-                    <div className="font-semibold text-foreground">{testimonial.name}</div>
+                    <div className="font-semibold text-black">{testimonial.name}</div>
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-primary text-primary" />
@@ -382,12 +383,12 @@ const Index = () => {
                     </div>
                   </div>
                 </div>
-                <p className="text-muted-foreground italic">"{testimonial.text}"</p>
+                <p className="text-gray-700 italic">"{testimonial.text}"</p>
               </div>
             ))}
           </div>
           <div className="text-center mt-12">
-            <Button asChild variant="outline" className="cta-outline">
+            <Button asChild variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-black">
               <Link to="/realizacje">
                 Zobacz nasze realizacje
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -398,12 +399,12 @@ const Index = () => {
       </section>
 
       {/* Blog Posts Section */}
-      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
-        <SectionShape position="top" variant="wave" color="background" />
+      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
+        <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="red" />
         <StreetGraphics variant="sticker" position="bottom-left" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-foreground transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             // WIEDZA
           </h2>
           <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
@@ -441,7 +442,7 @@ const Index = () => {
             ))}
           </div>
           <div className={`text-center mt-12 transition-all duration-700 delay-600 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <Button asChild variant="outline" className="cta-outline">
+            <Button asChild variant="outline" className="border-2 border-primary text-primary hover:bg-primary hover:text-white">
               <Link to="/blog">
                 Wszystkie artykuły
                 <ArrowRight className="ml-2 h-4 w-4" />
