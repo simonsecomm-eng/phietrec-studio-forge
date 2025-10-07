@@ -26,15 +26,12 @@
     --primary: 353 89% 47%;           /* PhietRec red */
     --primary-foreground: 0 0% 100%;  /* white on red */
 
-    /* Secondary = Light gray with slight warmth */
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 0%;
+    /* Secondary = Dark gray with red accent */
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 100%;
     
     /* Red gradient background for dark sections */
     --gradient-dark: linear-gradient(135deg, hsl(0 0% 5%), hsl(353 30% 8%));
-    
-    /* Accent backgrounds */
-    --accent-light: 353 89% 97%;  /* Very light red tint */
 
     /* Muted elements */
     --muted: 0 0% 95%;

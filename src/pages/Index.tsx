@@ -190,15 +190,15 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics section-shaped relative distressed" style={{ background: 'var(--gradient-dark)' }}>
         <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <StreetGraphics variant="sticker" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             USŁUGI //
           </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-white/70 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Kompleksowa realizacja audio - od surowego nagrania po gotowy materiał
           </p>
           <div className="grid-services">
@@ -230,7 +230,7 @@ const Index = () => {
       </section>
 
       {/* Why Choose Us Section */}
-      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
         <SectionShape position="bottom" variant="diagonal" color="background" flip />
         <BackgroundWaves variant="subtle" color="red" />
         <StreetGraphics variant="palm" position="bottom-left" />
@@ -362,7 +362,7 @@ const Index = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding bg-background distressed relative">
+      <section className="section-padding bg-secondary distressed relative">
         <StreetGraphics variant="palm" position="top-right" />
         <div className="max-w-6xl mx-auto relative z-10">
           <h2 className="heading-lg text-center mb-12">// OPINIE</h2>
@@ -398,15 +398,15 @@ const Index = () => {
       </section>
 
       {/* Blog Posts Section */}
-      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics section-shaped relative distressed" style={{ background: 'var(--gradient-dark)' }}>
+      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="wave" color="background" />
         <BackgroundWaves variant="subtle" color="red" />
         <StreetGraphics variant="sticker" position="bottom-left" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             // WIEDZA
           </h2>
-          <p className={`text-center text-white/70 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Praktyczne porady i wiedza o produkcji muzycznej
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -452,7 +452,7 @@ const Index = () => {
       </section>
 
       {/* Contact Form Section */}
-      <section ref={contactRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary distressed relative">
+      <section ref={contactRef as React.RefObject<HTMLElement>} className="section-padding bg-background distressed relative">
         <StreetGraphics variant="spray" position="top-left" />
         <StreetGraphics variant="tape" position="bottom-right" />
         <div className="max-w-4xl mx-auto relative z-10">
