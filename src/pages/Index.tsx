@@ -190,15 +190,15 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics section-shaped relative distressed" style={{ background: 'var(--gradient-dark)' }}>
         <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <StreetGraphics variant="sticker" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             USŁUGI //
           </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-white/70 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Kompleksowa realizacja audio - od surowego nagrania po gotowy materiał
           </p>
           <div className="grid-services">
@@ -271,15 +271,15 @@ const Index = () => {
       </section>
 
       {/* Recent Projects Section */}
-      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics section-shaped relative distressed" style={{ background: 'var(--gradient-dark)' }}>
         <SectionShape position="top" variant="curve" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <StreetGraphics variant="palm" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             // OSTATNIE REALIZACJE
           </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-white/70 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Zobacz co ostatnio powstało w PhietRec
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
