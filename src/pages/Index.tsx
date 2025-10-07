@@ -260,60 +260,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Blog Posts Section */}
-      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
-        <SectionShape position="top" variant="wave" color="background" />
-        <BackgroundWaves variant="subtle" color="red" />
-        <StreetGraphics variant="sticker" position="bottom-left" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            // WIEDZA
-          </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            Praktyczne porady i wiedza o produkcji muzycznej
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogPosts.map((post, index) => (
-              <article 
-                key={index}
-                className={`service-card overflow-hidden transition-all duration-700 hover:-translate-y-2 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img 
-                    src={post.image} 
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <Badge className="absolute top-3 left-3 bg-primary text-white font-heading">
-                    {post.category}
-                  </Badge>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-3 font-body">
-                    <Calendar className="h-4 w-4" />
-                    <span>{new Date(post.date).toLocaleDateString('pl-PL')}</span>
-                  </div>
-                  <h3 className="text-xl font-heading uppercase mb-3 leading-tight">{post.title}</h3>
-                  <p className="text-muted-foreground font-body text-sm leading-relaxed mb-4">{post.excerpt}</p>
-                  <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80 font-heading uppercase text-sm">
-                    Czytaj dalej <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className={`text-center mt-12 transition-all duration-700 delay-600 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <Button asChild variant="outline" className="cta-outline">
-              <Link to="/blog">
-                Wszystkie artykuły
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* Recent Projects Section */}
       <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="curve" color="secondary" />
@@ -380,9 +326,15 @@ const Index = () => {
               <p className="text-lead mb-6">
                 Universal Audio Apollo, mikrofony Neumann i Shure, monitory KRK - każdy element studia został wybrany z myślą o najwyższej jakości nagrań.
               </p>
-              <Button asChild variant="outline" className="cta-outline">
+              <Button asChild variant="outline" className="cta-outline mb-4">
                 <Link to="/studio">
                   Zobacz pełne wyposażenie
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="default" className="cta-primary graffiti-border">
+                <Link to="/studio">
+                  Zobacz jak pracuję //
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -428,6 +380,60 @@ const Index = () => {
             <Button asChild variant="outline" className="cta-outline">
               <Link to="/realizacje">
                 Zobacz nasze realizacje
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Posts Section */}
+      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+        <SectionShape position="top" variant="wave" color="background" />
+        <BackgroundWaves variant="subtle" color="red" />
+        <StreetGraphics variant="sticker" position="bottom-left" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            // WIEDZA
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Praktyczne porady i wiedza o produkcji muzycznej
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {blogPosts.map((post, index) => (
+              <article 
+                key={index}
+                className={`service-card overflow-hidden transition-all duration-700 hover:-translate-y-2 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={post.image} 
+                    alt={post.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <Badge className="absolute top-3 left-3 bg-primary text-white font-heading">
+                    {post.category}
+                  </Badge>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-3 font-body">
+                    <Calendar className="h-4 w-4" />
+                    <span>{new Date(post.date).toLocaleDateString('pl-PL')}</span>
+                  </div>
+                  <h3 className="text-xl font-heading uppercase mb-3 leading-tight">{post.title}</h3>
+                  <p className="text-muted-foreground font-body text-sm leading-relaxed mb-4">{post.excerpt}</p>
+                  <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80 font-heading uppercase text-sm">
+                    Czytaj dalej <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className={`text-center mt-12 transition-all duration-700 delay-600 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="outline" className="cta-outline">
+              <Link to="/blog">
+                Wszystkie artykuły
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
