@@ -26,9 +26,9 @@
     --primary: 353 89% 47%;           /* PhietRec red */
     --primary-foreground: 0 0% 100%;  /* white on red */
 
-    /* Secondary = Light gray for subtle backgrounds */
-    --secondary: 0 0% 97%;
-    --secondary-foreground: 0 0% 0%;
+    /* Secondary = Dark gray for subtle backgrounds */
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 100%;
 
     /* Muted elements */
     --muted: 0 0% 95%;

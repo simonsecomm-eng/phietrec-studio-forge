@@ -190,7 +190,7 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
+      <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="wave" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <StreetGraphics variant="sticker" position="top-right" />
@@ -230,7 +230,7 @@ const Index = () => {
       </section>
 
       {/* Why Choose Us Section */}
-      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+      <section ref={whyUsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
         <SectionShape position="bottom" variant="diagonal" color="background" flip />
         <BackgroundWaves variant="subtle" color="red" />
         <StreetGraphics variant="palm" position="bottom-left" />
@@ -271,7 +271,7 @@ const Index = () => {
       </section>
 
       {/* Recent Projects Section */}
-      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
+      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
         <SectionShape position="top" variant="curve" color="secondary" />
         <BackgroundWaves variant="subtle" color="black" />
         <StreetGraphics variant="palm" position="top-right" />
