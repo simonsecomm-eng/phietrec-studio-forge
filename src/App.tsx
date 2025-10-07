@@ -16,6 +16,9 @@ import Kontakt from "./pages/Kontakt";
 import Regulamin from "./pages/Regulamin";
 import PolitykaPrywatnosci from "./pages/PolitykaPrywatnosci";
 import NotFound from "./pages/NotFound";
+import Auth from "./pages/Auth";
+import Admin from "./pages/Admin";
+import AdminSetup from "./pages/AdminSetup";
 
 const queryClient = new QueryClient();
 
@@ -25,8 +28,14 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Layout>
-          <Routes>
+        <Routes>
+          {/* Auth routes without layout */}
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/admin-setup" element={<AdminSetup />} />
+          
+          {/* Main routes with layout */}
+          <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
             <Route path="/oferta" element={<Oferta />} />
             <Route path="/cennik" element={<Cennik />} />
@@ -40,8 +49,8 @@ const App = () => (
             <Route path="/polityka-prywatnosci" element={<PolitykaPrywatnosci />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Layout>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
