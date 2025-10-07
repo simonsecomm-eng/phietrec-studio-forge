@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Mic, Users, Headphones, Video, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp } from "lucide-react";
+import { Mic, Users, Headphones, Video, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import SectionShape from "@/components/Graphics/SectionShape";
@@ -9,12 +10,20 @@ import BookingCalendar from "@/components/Forms/BookingCalendar";
 import ContactForm from "@/components/Forms/ContactForm";
 import studioMain from "@/assets/studio-main.jpg";
 import heroImage from "@/assets/hero-studio.jpg";
+import blogRecording from "@/assets/blog-recording-basics.jpg";
+import blogMixing from "@/assets/blog-mixing-tips.jpg";
+import blogVocal from "@/assets/blog-vocal-recording.jpg";
+import projectRap from "@/assets/project-rap-album.jpg";
+import projectPodcast from "@/assets/project-podcast.jpg";
+import projectPop from "@/assets/project-pop-single.jpg";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
   const [heroRef, heroInView] = useInView({ threshold: 0.1 });
   const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
   const [whyUsRef, whyUsInView] = useInView({ threshold: 0.1 });
+  const [blogRef, blogInView] = useInView({ threshold: 0.1 });
+  const [projectsRef, projectsInView] = useInView({ threshold: 0.1 });
   const [contactRef, contactInView] = useInView({ threshold: 0.1 });
 
   const services = [
@@ -56,6 +65,54 @@ const Index = () => {
       description: "Od nagrania przez miks, master po okładkę",
       icon: TrendingUp,
     },
+  ];
+
+  const blogPosts = [
+    {
+      title: "Podstawy nagrywania rapowanych wokali",
+      excerpt: "Jak ustawić mikrofon, kontrolować oddech i uzyskać czyste nagranie rapowanych wokali w studio.",
+      image: blogRecording,
+      date: "2024-03-15",
+      category: "Poradnik"
+    },
+    {
+      title: "5 błędów w miksie, które psują twój track",
+      excerpt: "Najczęstsze problemy w miksowaniu i jak ich unikać - praktyczne wskazówki od realizatora.",
+      image: blogMixing,
+      date: "2024-03-10",
+      category: "Mixing"
+    },
+    {
+      title: "Jak przygotować się do pierwszej sesji nagraniowej",
+      excerpt: "Co zabrać, jak się przygotować i czego oczekiwać podczas pierwszej wizyty w studio nagraniowym.",
+      image: blogVocal,
+      date: "2024-03-05",
+      category: "Dla początkujących"
+    }
+  ];
+
+  const recentProjects = [
+    {
+      title: "Album 'Uliczne Historie'",
+      artist: "MC Flow",
+      description: "Pełny album rapowy - 12 tracków z miksem, masterem i okładką",
+      image: projectRap,
+      type: "Album Rap"
+    },
+    {
+      title: "Podcast 'Głosy Miasta'",
+      artist: "Urban Stories",
+      description: "20 odcinków podcastu z pełną produkcją audio i post-produkcją",
+      image: projectPodcast,
+      type: "Podcast"
+    },
+    {
+      title: "Singiel 'Nowy Dzień'",
+      artist: "Ania Kowalska",
+      description: "Popowy singiel z produkcją, wokalami i masterem",
+      image: projectPop,
+      type: "Pop Single"
+    }
   ];
 
   const testimonials = [
@@ -170,7 +227,7 @@ const Index = () => {
         <StreetGraphics variant="spray" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            // DLACZEGO PHIETREC
+            // DLACZEGO WARTO U NAS
           </h2>
           <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Studio nagraniowe w Venlo z profesjonalnym podejściem
@@ -196,6 +253,114 @@ const Index = () => {
             <Button asChild variant="outline" className="cta-outline">
               <Link to="/o-nas">
                 Poznaj historię studia
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Posts Section */}
+      <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics section-shaped relative distressed">
+        <SectionShape position="top" variant="wave" color="background" />
+        <BackgroundWaves variant="subtle" color="red" />
+        <StreetGraphics variant="sticker" position="bottom-left" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            // WIEDZA
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Praktyczne porady i wiedza o produkcji muzycznej
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {blogPosts.map((post, index) => (
+              <article 
+                key={index}
+                className={`service-card overflow-hidden transition-all duration-700 hover:-translate-y-2 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={post.image} 
+                    alt={post.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <Badge className="absolute top-3 left-3 bg-primary text-white font-heading">
+                    {post.category}
+                  </Badge>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center space-x-2 text-sm text-muted-foreground mb-3 font-body">
+                    <Calendar className="h-4 w-4" />
+                    <span>{new Date(post.date).toLocaleDateString('pl-PL')}</span>
+                  </div>
+                  <h3 className="text-xl font-heading uppercase mb-3 leading-tight">{post.title}</h3>
+                  <p className="text-muted-foreground font-body text-sm leading-relaxed mb-4">{post.excerpt}</p>
+                  <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80 font-heading uppercase text-sm">
+                    Czytaj dalej <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className={`text-center mt-12 transition-all duration-700 delay-600 ${blogInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="outline" className="cta-outline">
+              <Link to="/blog">
+                Wszystkie artykuły
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Projects Section */}
+      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics section-shaped relative distressed">
+        <SectionShape position="top" variant="curve" color="secondary" />
+        <BackgroundWaves variant="subtle" color="black" />
+        <StreetGraphics variant="palm" position="top-right" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            // OSTATNIE REALIZACJE
+          </h2>
+          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            Zobacz co ostatnio powstało w PhietRec
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {recentProjects.map((project, index) => (
+              <div 
+                key={index}
+                className={`service-card overflow-hidden group transition-all duration-700 hover:-translate-y-2 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
+              >
+                <div className="relative h-64 overflow-hidden">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <Badge className="absolute top-3 right-3 bg-primary text-white font-heading">
+                    {project.type}
+                  </Badge>
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <h3 className="text-xl font-heading uppercase text-white mb-2">{project.title}</h3>
+                    <p className="text-sm text-white/80 font-body mb-1">{project.artist}</p>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <p className="text-muted-foreground font-body text-sm mb-4">{project.description}</p>
+                  <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80 font-heading uppercase text-sm">
+                    Zobacz więcej <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className={`text-center mt-12 transition-all duration-700 delay-600 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <Button asChild variant="outline" className="cta-outline">
+              <Link to="/realizacje">
+                Wszystkie realizacje
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
