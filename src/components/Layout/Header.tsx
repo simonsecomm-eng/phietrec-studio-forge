@@ -9,15 +9,11 @@ const Header = () => {
   const location = useLocation();
 
   const navigation = [
-    { name: "Strona główna", href: "/" },
+    { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
-    { name: "Cennik", href: "/cennik" },
-    { name: "Studio i sprzęt", href: "/studio" },
+    { name: "Studio", href: "/studio" },
     { name: "Realizacje", href: "/realizacje" },
     { name: "O nas", href: "/o-nas" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Blog", href: "/blog" },
-    { name: "Kontakt", href: "/kontakt" },
   ];
 
   const isActiveRoute = (href: string) => {
@@ -25,7 +21,7 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-background border-b border-border sticky top-0 z-50">
+    <header className="bg-background border-b-2 border-foreground sticky top-0 z-50 backdrop-blur-md bg-background/95">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
@@ -38,14 +34,14 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-8">
+          <nav className="hidden lg:flex items-center space-x-6">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
+                className={`text-base font-heading uppercase tracking-wider transition-all hover:text-primary hover:scale-105 ${
                   isActiveRoute(item.href)
-                    ? "text-primary border-b-2 border-primary pb-1"
+                    ? "text-primary font-bold"
                     : "text-foreground"
                 }`}
               >
@@ -56,12 +52,12 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center space-x-4">
-            <a href="tel:+31658935803" className="flex items-center space-x-2 text-sm">
+            <a href="tel:+31658935803" className="flex items-center space-x-2 text-sm font-body hover:text-primary transition-colors">
               <Phone className="h-4 w-4" />
-              <span>065 893 5803</span>
+              <span className="font-semibold">065 893 5803</span>
             </a>
-            <Button asChild variant="default" className="cta-primary">
-              <Link to="/kontakt">Zarezerwuj termin</Link>
+            <Button asChild variant="default" className="cta-primary graffiti-border font-heading uppercase tracking-wider">
+              <Link to="/kontakt">Rezerwuj //</Link>
             </Button>
           </div>
 
@@ -80,23 +76,27 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t border-border py-4">
+          <div className="lg:hidden border-t-2 border-foreground py-4 bg-background">
             <nav className="flex flex-col space-y-4">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-base font-medium transition-colors hover:text-primary ${
-                    isActiveRoute(item.href) ? "text-primary" : "text-foreground"
+                  className={`text-lg font-heading uppercase tracking-wider transition-colors hover:text-primary ${
+                    isActiveRoute(item.href) ? "text-primary font-bold" : "text-foreground"
                   }`}
                 >
                   {item.name}
                 </Link>
               ))}
-              <div className="pt-4 border-t border-border">
-                <Button asChild variant="default" className="w-full cta-primary">
-                  <Link to="/kontakt">Zarezerwuj termin</Link>
+              <div className="pt-4 border-t-2 border-foreground">
+                <a href="tel:+31658935803" className="flex items-center space-x-2 text-base font-body mb-4 hover:text-primary">
+                  <Phone className="h-5 w-5" />
+                  <span className="font-semibold">065 893 5803</span>
+                </a>
+                <Button asChild variant="default" className="w-full cta-primary graffiti-border font-heading uppercase">
+                  <Link to="/kontakt" onClick={() => setIsMenuOpen(false)}>Rezerwuj //</Link>
                 </Button>
               </div>
             </nav>
