@@ -56,6 +56,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Bebas Neue', 'Arial', 'sans-serif'],
+        heading: ['Barlow Condensed', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-red': 'var(--gradient-red)',
