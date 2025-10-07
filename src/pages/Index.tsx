@@ -30,22 +30,30 @@ const Index = () => {
     {
       title: "Nagrania rap i wokale",
       description: "Profesjonalne nagrania rapowe i wokalne z pełnym wsparciem realizatora.",
+      fullDescription: "Oferujemy profesjonalne nagrania rapowych wokali i śpiewu w najwyższej jakości. Dysponujemy mikrofonami Neumann U87, Shure SM7B oraz interfejsem Universal Audio Apollo. Podczas sesji otrzymasz pełne wsparcie realizatora, który pomoże Ci osiągnąć najlepsze brzmienie. Nagrywamy wielościeżkowo, co pozwala na pełną kontrolę w miksie. Idealne zarówno dla początkujących, jak i doświadczonych artystów.",
       icon: Mic,
+      link: "/oferta",
     },
     {
       title: "Podcasty i wywiady", 
       description: "Kompleksowa produkcja podcastów i wywiadów audio/wideo.",
+      fullDescription: "Kompleksowa realizacja podcastów i wywiadów - zarówno audio jak i wideo. Zapewniamy profesjonalną akustykę, wysokiej klasy mikrofony (dla każdego uczestnika osobno) oraz możliwość nagrania obrazu w full HD. Post-produkcja obejmuje montaż, korekcję barw głosu, usuwanie szumów i masterowanie. Możliwość nagrania intro/outro oraz dodania efektów dźwiękowych. Oferujemy również pomoc w dystrybucji na platformach podcastowych.",
       icon: Headphones,
+      link: "/oferta",
     },
     {
       title: "Lektorzy i audiobooki",
       description: "Nagrania lektorskie i audiobooki w studyjnej jakości.",
+      fullDescription: "Specjalizujemy się w nagraniach lektorskich, audiobookach, reklam radiowych i materiałów voice-over. Studio wyposażone w kabinę akustyczną zapewnia idealne warunki do nagrań głosowych - brak pogłosu, szumów i niepożądanych dźwięków. Oferujemy kierowanie sesją, profesjonalny montaż, korekcję błędów oraz mastering dostosowany do standardów platform streamingowych. Dostępne różne formaty plików i techniczne przygotowanie do emisji.",
       icon: Users,
+      link: "/oferta",
     },
     {
       title: "Miks i mastering",
       description: "Profesjonalna obróbka dźwięku - od surowych nagrań po master.",
+      fullDescription: "Profesjonalny miks i mastering w pełni cyfrowym środowisku na monitorach studyjnych KRK. Oferujemy balans wszystkich ścieżek, equalizację, kompresję, efekty przestrzenne (reverb, delay), podniesienie głośności oraz finalne mastering zgodny ze standardami platform streamingowych (Spotify, Apple Music, YouTube). Możliwość revision i konsultacji na każdym etapie. Pracujemy na projektach od 1 ścieżki (mastering) po pełne albumy wielościeżkowe. Dostępny również stem mastering.",
       icon: Video,
+      link: "/oferta",
     },
   ];
 
@@ -161,8 +169,8 @@ const Index = () => {
                 <Button asChild variant="default" size="lg" className="cta-primary shadow-2xl">
                   <Link to="/oferta">Zobacz ofertę</Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-foreground">
-                  <Link to="/o-nas">O nas</Link>
+                <Button asChild variant="outline" size="lg" className="border-2 border-white text-black bg-white hover:bg-white/90">
+                  <Link to="/studio">Zobacz studio</Link>
                 </Button>
               </div>
               
@@ -203,7 +211,9 @@ const Index = () => {
                 <ServiceCard
                   title={service.title}
                   description={service.description}
+                  fullDescription={service.fullDescription}
                   icon={service.icon}
+                  link={service.link}
                 />
               </div>
             ))}
