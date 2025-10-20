@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ContactFormProps {
   type?: "contact" | "reservation";
@@ -53,8 +54,18 @@ const ContactForm = ({ type = "contact", onSuccess }: ContactFormProps) => {
     setIsSubmitting(true);
 
     try {
-      // Simulated form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const { data, error } = await supabase.functions.invoke('send-contact-email', {
+        body: {
+          ...formData,
+          type
+        }
+      });
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error(data?.error || "Failed to send email");
+      }
       
       toast({
         title: "Formularz wysłany!",
@@ -78,6 +89,7 @@ const ContactForm = ({ type = "contact", onSuccess }: ContactFormProps) => {
 
       onSuccess?.();
     } catch (error) {
+      console.error("Contact form error:", error);
       toast({
         title: "Błąd",
         description: "Wystąpił błąd podczas wysyłania formularza. Spróbuj ponownie.",
