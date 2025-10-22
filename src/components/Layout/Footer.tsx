@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import phietrecLogo from "@/assets/phietrec-logo.jpg";
+import phietrecLogo from "@/assets/phietrec-logo-footer.png";
 
 const Footer = () => {
   const mainLinks = [
