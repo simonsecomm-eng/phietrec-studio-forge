@@ -61,7 +61,7 @@ const Cennik = () => {
         "1 godzina nagrania z realizatorem",
         "Podstawowa obróbka dźwięku",
         "Wskazówki techniczne", 
-        "Plik finalny MP3",
+        "Pliki finalne WAV i MP3",
         "Konsultacje podczas sesji"
       ],
       isPopular: false,
@@ -176,6 +176,11 @@ const Cennik = () => {
           <div className="mt-8 p-4 bg-muted rounded-lg animate-fade-up stagger-delay-4">
             <p className="text-sm text-muted-foreground text-center">
               <strong>Ważne:</strong> Miks i master dostępne wyłącznie dla nagrań zrealizowanych w PhietRec
+            </p>
+          </div>
+          <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/20 animate-fade-up stagger-delay-5">
+            <p className="text-sm text-foreground text-center">
+              💡 <strong>Typowe sesje trwają 2-4 godziny</strong> - tak prawie nikt nie przychodzi na godzinę. Rozważ pakiety oszczędnościowe!
             </p>
           </div>
         </div>

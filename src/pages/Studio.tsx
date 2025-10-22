@@ -91,7 +91,7 @@ const Studio = () => {
       {/* Acoustics */}
       <section className="section-padding bg-secondary">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Akustyka pomieszczenia</h2>
+          <h2 className="heading-lg text-center mb-12 text-foreground">Akustyka pomieszczenia</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {acousticsFeatures.map((feature, index) => (
               <div key={index} className="bg-card p-6 rounded-lg border border-border">
@@ -153,7 +153,7 @@ const Studio = () => {
       {/* Workflow & Security */}
       <section className="section-padding bg-secondary">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Sposób pracy</h2>
+          <h2 className="heading-lg text-center mb-12 text-foreground">Sposób pracy</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {workflow.map((item, index) => (
               <div key={index} className="text-center">
@@ -198,7 +198,7 @@ const Studio = () => {
       {/* CTA Section */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6">Gotowy na profesjonalne nagranie?</h2>
+          <h2 className="heading-md mb-6 text-foreground">Gotowy na profesjonalne nagranie?</h2>
           <p className="text-lead mb-8">
             Przyjedź, posłuchaj jak brzmi studio i przekonaj się, że to miejsce, gdzie Twój pomysł stanie się rzeczywistością. Zarezerwuj sesję i zacznijmy tworzyć.
           </p>

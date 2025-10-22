@@ -390,7 +390,7 @@ const Index = () => {
           <div className="text-center mt-12">
             <Button asChild variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-black">
               <Link to="/realizacje">
-                Zobacz nasze realizacje
+                Zobacz moje realizacje
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>

@@ -79,9 +79,9 @@ const Realizacje = () => {
       <section className="section-padding bg-background section-with-graphics relative">
         <BackgroundWaves variant="subtle" color="red" />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="heading-xl mb-6">Co już zrobiliśmy</h1>
+          <h1 className="heading-xl mb-6">Co już zrobiłem</h1>
           <p className="text-lead mb-8">
-            Każdy projekt to historia. Każdy artysta miał swoje wyzwanie, swój cel, swoją wizję. Tutaj kilka przykładów tego, co udało nam się wspólnie stworzyć - od pojedynczych tracków po kompletne albumy.
+            Każdy projekt to historia. Każdy artysta miał swoje wyzwanie, swój cel, swoją wizję. Tutaj kilka przykładów tego, co udało mi się wspólnie z artystami stworzyć - od pojedynczych tracków po kompletne albumy.
           </p>
         </div>
       </section>
@@ -172,7 +172,7 @@ const Realizacje = () => {
       {/* CTA Section */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6">Twój projekt może być następny</h2>
+          <h2 className="heading-md mb-6 text-foreground">Twój projekt może być następny</h2>
           <p className="text-lead mb-8">
             Każda z tych realizacji zaczynała się od rozmowy. Może czas na Twoją? Skontaktuj się, opowiedz mi o swoim pomyśle - zobaczmy co możemy razem stworzyć.
           </p>

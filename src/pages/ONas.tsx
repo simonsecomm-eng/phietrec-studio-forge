@@ -154,33 +154,33 @@ const ONas = () => {
       {/* Philosophy */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Nasza filozofia</h2>
+          <h2 className="heading-lg text-center mb-12 text-foreground">Moja filozofia</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="service-card">
-              <h3 className="text-xl font-semibold text-foreground mb-4">Kończymy to co zaczynamy</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-4">Kończę to co zaczynam</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Każdy projekt traktujemy jak własny. Nie oddajemy niedokończonych nagrań. 
-                Pracujemy dopóki nie jesteśmy zadowoleni z rezultatu.
+                Każdy projekt traktuję jak własny. Nie oddaję niedokończonych nagrań. 
+                Pracuję dopóki nie jestem zadowolony z rezultatu.
               </p>
             </div>
             <div className="service-card">
-              <h3 className="text-xl font-semibold text-foreground mb-4">Wspieramy rozwój</h3>
+              <h3 className="text-xl font-semibold text-foreground mb-4">Wspieram rozwój</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Szczególnie początkującym poświęcamy dużo uwagi. Pokazujemy techniki, 
-                doradzamy i pomagamy w rozwoju umiejętności.
+                Szczególnie początkującym poświęcam dużo uwagi. Pokazuję techniki, 
+                doradzam i pomagam w rozwoju umiejętności.
               </p>
             </div>
             <div className="service-card">
               <h3 className="text-xl font-semibold text-foreground mb-4">Jakość bez kompromisów</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Nie idziemy na skróty jeśli chodzi o jakość. Profesjonalny sprzęt i 
-                doświadczenie to podstawa naszej pracy.
+                Nie idę na skróty jeśli chodzi o jakość. Profesjonalny sprzęt i 
+                doświadczenie to podstawa mojej pracy.
               </p>
             </div>
             <div className="service-card">
               <h3 className="text-xl font-semibold text-foreground mb-4">Elastyczność godzin</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Rozumiemy, że twórcy często pracują po godzinach. Dlatego oferujemy 
+                Rozumiem, że twórcy często pracują po godzinach. Dlatego oferuję 
                 sesje wieczorne i weekendowe.
               </p>
             </div>
@@ -193,7 +193,7 @@ const ONas = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="heading-md mb-6">Poznajmy się osobiście</h2>
           <p className="text-lead mb-8">
-            Zapraszamy na rozmowę o Twoim projekcie. Pokażemy studio i omówimy możliwości współpracy.
+            Zapraszam na rozmowę o Twoim projekcie. Pokażę studio i omówimy możliwości współpracy.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="default" className="cta-primary">
