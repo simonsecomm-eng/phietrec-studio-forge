@@ -36,8 +36,8 @@ const CookieBanner = () => {
           <div className="flex items-start gap-3 flex-1">
             <Cookie className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
             <div className="flex-1">
-              <p className="text-sm text-foreground font-body leading-relaxed">
-                Ta strona używa plików cookie, aby zapewnić najlepsze doświadczenia. Kontynuując przeglądanie, zgadzasz się na naszą{" "}
+              <p className="text-sm text-white font-body leading-relaxed">
+                Ta strona używa plików cookie, aby zapewnić najlepsze doświadczenia. Kontynuując przeglądanie, zgadzasz się na moją{" "}
                 <Link to="/polityka-prywatnosci" className="text-primary hover:underline font-semibold">
                   Politykę Prywatności
                 </Link>

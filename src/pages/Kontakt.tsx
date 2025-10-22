@@ -39,7 +39,7 @@ const Kontakt = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="heading-xl mb-6">Kontakt i rezerwacje</h1>
           <p className="text-lead mb-8">
-            Skontaktuj się z nami, aby omówić Twój projekt lub zarezerwować termin sesji nagraniowej.
+            Skontaktuj się ze mną, aby omówić Twój projekt lub zarezerwować termin sesji nagraniowej.
           </p>
         </div>
       </section>
@@ -97,7 +97,7 @@ const Kontakt = () => {
               <div className="bg-card border border-border rounded-lg p-8">
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Zarezerwuj sesję nagraniową</h2>
                 <p className="text-muted-foreground mb-6">
-                  Wypełnij formularz, aby zarezerwować termin sesji. Skontaktujemy się z Tobą w ciągu 24 godzin 
+                  Wypełnij formularz, aby zarezerwować termin sesji. Skontaktuję się z Tobą w ciągu 24 godzin 
                   w celu potwierdzenia terminu i omówienia szczegółów.
                 </p>
                 <ContactForm type="reservation" />
@@ -108,8 +108,8 @@ const Kontakt = () => {
               <div className="bg-card border border-border rounded-lg p-8">
                 <h2 className="text-2xl font-semibold text-foreground mb-4">Kontakt ogólny</h2>
                 <p className="text-muted-foreground mb-6">
-                  Masz pytania o nasze usługi? Chcesz poznać szczegóły cennika? 
-                  Napisz do nas - odpowiemy na wszystkie Twoje pytania.
+                  Masz pytania o moje usługi? Chcesz poznać szczegóły cennika? 
+                  Napisz do mnie - odpowiem na wszystkie Twoje pytania.
                 </p>
                 <ContactForm type="contact" />
               </div>
@@ -126,8 +126,8 @@ const Kontakt = () => {
               <h2 className="heading-md mb-6">Lokalizacja studia</h2>
               <div className="space-y-4 mb-6">
                 <p className="text-muted-foreground leading-relaxed">
-                  Nasze studio znajduje się w Venlo, w łatwo dostępnej lokalizacji. 
-                  Oferujemy miejsca parkingowe dla klientów.
+                  Moje studio znajduje się w Venlo, w łatwo dostępnej lokalizacji. 
+                  Oferuję miejsca parkingowe dla klientów.
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-start space-x-3">

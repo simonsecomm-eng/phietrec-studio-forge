@@ -95,7 +95,7 @@ const Blog = () => {
               <Calendar className="h-16 w-16 text-muted-foreground mx-auto mb-6" />
               <h2 className="text-2xl font-semibold text-foreground mb-4">Blog w przygotowaniu</h2>
               <p className="text-muted-foreground mb-8">
-                Pracujemy nad wartościowymi artykułami dla naszych czytelników. 
+                Pracuję nad wartościowymi artykułami. 
                 Wkrótce znajdziesz tutaj praktyczne porady dotyczące nagrań i produkcji muzycznej.
               </p>
               <Button asChild variant="outline" className="cta-outline">
