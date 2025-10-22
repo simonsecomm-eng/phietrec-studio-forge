@@ -55,10 +55,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Permanent Marker', 'cursive'],
-        heading: ['Bebas Neue', 'Impact', 'sans-serif'],
-        body: ['Oswald', 'sans-serif'],
+        sans: ['Roboto', 'system-ui', 'sans-serif'],
+        display: ['Montserrat', 'sans-serif'],
+        heading: ['Montserrat', 'sans-serif'],
+        body: ['Open Sans', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-red': 'var(--gradient-red)',
