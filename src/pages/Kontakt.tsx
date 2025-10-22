@@ -123,9 +123,9 @@ const Kontakt = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div>
-              <h2 className="heading-md mb-6">Lokalizacja studia</h2>
+              <h2 className="heading-md mb-6 text-white">Lokalizacja studia</h2>
               <div className="space-y-4 mb-6">
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-white/80 leading-relaxed">
                   Moje studio znajduje się w Venlo, w łatwo dostępnej lokalizacji. 
                   Oferuję miejsca parkingowe dla klientów.
                 </p>
@@ -133,8 +133,8 @@ const Kontakt = () => {
                   <div className="flex items-start space-x-3">
                     <MapPin className="h-5 w-5 text-primary mt-0.5" />
                     <div>
-                      <div className="font-medium text-foreground">Adres studia</div>
-                      <div className="text-muted-foreground text-sm">
+                      <div className="font-medium text-white">Adres studia</div>
+                      <div className="text-white/70 text-sm">
                         Laurens Janszoon Costerstraat 16<br />
                         5916 PS Venlo, Holandia
                       </div>
@@ -144,8 +144,8 @@ const Kontakt = () => {
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-foreground">Informacje dodatkowe</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <h3 className="text-lg font-semibold text-white">Informacje dodatkowe</h3>
+                <ul className="space-y-2 text-sm text-white/70">
                   <li>• Parking dostępny na miejscu</li>
                   <li>• Łatwy dojazd komunikacją publiczną</li>
                   <li>• Studio na parterze - bez barier architektonicznych</li>
