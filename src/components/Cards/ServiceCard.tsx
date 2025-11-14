@@ -17,15 +17,15 @@ const ServiceCard = ({ title, description, fullDescription, icon: Icon, link, cl
 
   return (
     <div 
-      className={`service-card graffiti-border relative overflow-hidden transition-all duration-500 ${isExpanded ? 'scale-105 shadow-2xl z-10' : ''} ${className}`}
+      className={`service-card graffiti-border relative overflow-hidden transition-all duration-500 hover:-translate-y-2 ${isExpanded ? 'scale-105 shadow-2xl z-10' : 'hover:shadow-elegant'} ${className}`}
       onMouseEnter={() => fullDescription && setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
       <div className="flex items-center space-x-3 mb-4">
-        <div className="p-2 bg-primary/10 rounded-lg graffiti-border">
-          <Icon className="h-6 w-6 text-primary" />
+        <div className="p-2 bg-primary/10 rounded-lg graffiti-border transition-all duration-300 group-hover:bg-primary/20">
+          <Icon className="h-6 w-6 text-primary transition-transform duration-300 group-hover:scale-110" />
         </div>
-        <h3 className="text-xl font-heading uppercase text-foreground tracking-wider">{title}</h3>
+        <h3 className="text-xl font-heading uppercase text-foreground tracking-wider transition-colors duration-300">{title}</h3>
       </div>
       
       <div className={`transition-all duration-500 ${isExpanded ? 'opacity-0 h-0' : 'opacity-100'}`}>
