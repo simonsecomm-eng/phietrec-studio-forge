@@ -87,10 +87,10 @@ const Oferta = () => {
       <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">
         <BackgroundWaves variant="subtle" color="black" />
         <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 text-foreground transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Dla kogo pracuję
           </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-white/80 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Każdy projekt jest inny. Każdy artysta ma swoje potrzeby. Dlatego podchodzę indywidualnie do każdego klienta.
           </p>
           <div className="grid-services">
@@ -142,8 +142,8 @@ const Oferta = () => {
       {/* CTA Section */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6 text-foreground">Gotowy na profesjonalne nagranie?</h2>
-          <p className="text-lead mb-8">
+          <h2 className="heading-md mb-6 text-white">Gotowy na profesjonalne nagranie?</h2>
+          <p className="text-lead mb-8 text-white/90">
             Skontaktuj się ze mną, aby omówić Twój projekt i zarezerwować termin sesji nagraniowej.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

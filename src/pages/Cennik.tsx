@@ -163,7 +163,7 @@ const Cennik = () => {
       {/* Session Prices */}
       <section ref={sessionsRef} className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Sesje nagraniowe</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Sesje nagraniowe</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {sessionPrices.map((item, index) => (
               <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
@@ -211,7 +211,7 @@ const Cennik = () => {
       {/* Subscriptions */}
       <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Abonamenty</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Abonamenty</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {subscriptions.map((sub, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
@@ -251,8 +251,8 @@ const Cennik = () => {
       {/* CTA Section */}
       <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6 animate-fade-up">Masz pytania o cennik?</h2>
-          <p className="text-lead mb-8 animate-fade-up stagger-delay-1">
+          <h2 className="heading-md mb-6 animate-fade-up text-white">Masz pytania o cennik?</h2>
+          <p className="text-lead mb-8 animate-fade-up stagger-delay-1 text-white/90">
             Skontaktuj się z nami, aby omówić indywidualne potrzeby i dopasować ofertę do Twojego budżetu.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up stagger-delay-2">
