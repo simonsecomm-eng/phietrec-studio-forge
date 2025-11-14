@@ -172,8 +172,8 @@ const Realizacje = () => {
       {/* CTA Section */}
       <section className="section-padding bg-secondary">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6 text-foreground">Twój projekt może być następny</h2>
-          <p className="text-lead mb-8">
+          <h2 className="heading-md mb-6 text-white">Twój projekt może być następny</h2>
+          <p className="text-lead mb-8 text-white/90">
             Każda z tych realizacji zaczynała się od rozmowy. Może czas na Twoją? Skontaktuj się, opowiedz mi o swoim pomyśle - zobaczmy co możemy razem stworzyć.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
