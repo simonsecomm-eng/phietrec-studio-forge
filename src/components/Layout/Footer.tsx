@@ -24,11 +24,13 @@ const Footer = () => {
           {/* Logo and Description */}
           <div>
             <Link to="/" className="flex items-center space-x-2 mb-4 hover-scale">
-              <img 
-                src={phietrecLogo} 
-                alt="PhietRec Studio" 
-                className="h-10 w-auto object-contain"
-              />
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-2 border border-white/20">
+                <img 
+                  src={phietrecLogo} 
+                  alt="PhietRec Studio" 
+                  className="h-10 w-auto object-contain brightness-0 invert"
+                />
+              </div>
             </Link>
             <p className="text-sm text-white mb-4 font-body">
               Studio nagraniowe w Venlo. Od pomysłu do gotowego materiału.
