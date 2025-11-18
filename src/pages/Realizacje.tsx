@@ -58,15 +58,6 @@ const Realizacje = () => {
       year: 2023,
       services: ["Nagranie", "Miks", "Master", "Okładka", "Tłocznia"]
     },
-    {
-      title: "Wywiad z Burmistrzem",
-      artist: "Radio Venlo",
-      type: "Wywiad",
-      description: "Nagranie wywiadu z opcją wideo. Materiał dla stacji lokalnej.",
-      duration: "28:45",
-      year: 2024,
-      services: ["Nagranie", "Obróbka audio", "Wideo"]
-    }
   ];
 
   const filteredProjects = selectedFilter === "Wszystkie" 

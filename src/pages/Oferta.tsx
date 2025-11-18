@@ -1,4 +1,4 @@
-import { Mic, Headphones, Users, Video, Settings, Palette } from "lucide-react";
+import { Mic, Headphones, Users, Settings, Palette } from "lucide-react";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -24,11 +24,6 @@ const Oferta = () => {
       title: "Lektor i audiobook",
       description: "Nagrania lektorskie to maraton, nie sprint. Wiem to z doświadczenia. Dlatego tworzymy komfortowe warunki, robimy przerwy gdy trzeba, a obróbka gwarantuje że Twój głos brzmi spójnie przez całe godziny nagrania. Niezależnie czy to materiał dla firmy, czy wielogodzinny audiobook.",
       icon: Users,
-    },
-    {
-      title: "Wywiady audio i wideo",
-      description: "Studio można przekształcić w przestrzeń do wywiadów - zarówno tylko audio, jak i z obrazem. Mamy profesjonalne oświetlenie i możliwość nagrania wideo. Świetne rozwiązanie dla twórców treści, którzy publikują w wielu formatach.",
-      icon: Video,
     },
     {
       title: "Mix i master",
