@@ -41,7 +41,6 @@ const Header = () => {
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
-    { name: "Realizacje", href: "/realizacje" },
     { name: "O nas", href: "/o-nas" },
   ];
 

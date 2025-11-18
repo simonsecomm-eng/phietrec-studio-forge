@@ -7,7 +7,6 @@ const Footer = () => {
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
-    { name: "Realizacje", href: "/realizacje" },
     { name: "O nas", href: "/o-nas" },
     { name: "Kontakt", href: "/kontakt" },
   ];
@@ -19,7 +18,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative border-t-2 border-foreground distressed overflow-hidden" style={{ background: 'linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--muted)) 100%)' }}>
+    <footer className="relative border-t-2 border-foreground distressed overflow-hidden" style={{ background: 'linear-gradient(135deg, hsl(240 5% 18%) 0%, hsl(240 5% 22%) 100%)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Logo and Description */}
@@ -105,17 +104,27 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t-2 border-foreground pt-6 mt-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="text-xs text-white/70 font-body">
               © {new Date().getFullYear()} PhietRec // Wszystkie prawa zastrzeżone
             </div>
-            <div className="flex space-x-4 mt-4 sm:mt-0">
-              <Link to="/regulamin" className="text-xs font-body text-white/70 hover:text-primary transition-colors">
-                Regulamin
-              </Link>
-              <Link to="/polityka-prywatnosci" className="text-xs font-body text-white/70 hover:text-primary transition-colors">
-                Polityka prywatności
-              </Link>
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <div className="flex space-x-4">
+                <Link to="/regulamin" className="text-xs font-body text-white/70 hover:text-primary transition-colors">
+                  Regulamin
+                </Link>
+                <Link to="/polityka-prywatnosci" className="text-xs font-body text-white/70 hover:text-primary transition-colors">
+                  Polityka prywatności
+                </Link>
+              </div>
+              <a 
+                href="https://simonszymczak.nl" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-xs font-body text-white/50 hover:text-primary transition-colors"
+              >
+                Simonszymczak.nl Strony internetowe | Marketing | Holandia
+              </a>
             </div>
           </div>
         </div>
