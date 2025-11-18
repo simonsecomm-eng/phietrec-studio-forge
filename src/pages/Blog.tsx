@@ -110,8 +110,8 @@ const Blog = () => {
                     <Badge variant="secondary">{post.category}</Badge>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-foreground mb-3 hover:text-primary transition-colors cursor-pointer">
-                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                  <h2 className="text-2xl font-bold text-foreground mb-3">
+                    {post.title}
                   </h2>
 
                   <p className="text-muted-foreground leading-relaxed mb-4">
@@ -134,10 +134,9 @@ const Blog = () => {
                       </div>
                     </div>
 
-                    <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
-                      <span className="mr-2">Czytaj więcej</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
+                    <Badge variant="outline" className="text-xs">
+                      Wkrótce
+                    </Badge>
                   </div>
                 </article>
               ))}

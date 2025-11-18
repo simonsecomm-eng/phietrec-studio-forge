@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Mic, Users, Headphones, Video, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar } from "lucide-react";
+import { Mic, Users, Headphones, Settings, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
@@ -35,8 +35,8 @@ const Index = () => {
     },
     {
       title: "Podcasty i wywiady", 
-      description: "Kompleksowa produkcja podcastów i wywiadów audio/wideo.",
-      fullDescription: "Kompleksowa realizacja podcastów i wywiadów - zarówno audio jak i wideo. Zapewniam profesjonalną akustykę, wysokiej klasy mikrofony (dla każdego uczestnika osobno) oraz możliwość nagrania obrazu w full HD. Post-produkcja obejmuje montaż, korekcję barw głosu, usuwanie szumów i masterowanie. Możliwość nagrania intro/outro oraz dodania efektów dźwiękowych. Oferuję również pomoc w dystrybucji na platformach podcastowych.",
+      description: "Kompleksowa produkcja podcastów i wywiadów audio.",
+      fullDescription: "Kompleksowa realizacja podcastów i wywiadów audio. Zapewniam profesjonalną akustykę, wysokiej klasy mikrofony (dla każdego uczestnika osobno). Post-produkcja obejmuje montaż, korekcję barw głosu, usuwanie szumów i masterowanie. Możliwość nagrania intro/outro oraz dodania efektów dźwiękowych. Oferuję również pomoc w dystrybucji na platformach podcastowych.",
       icon: Headphones,
       link: "/oferta",
     },
@@ -51,7 +51,7 @@ const Index = () => {
       title: "Miks i mastering",
       description: "Profesjonalna obróbka dźwięku - od surowych nagrań po master.",
       fullDescription: "Profesjonalny miks i mastering w pełni cyfrowym środowisku na monitorach studyjnych KRK. Oferuję balans wszystkich ścieżek, equalizację, kompresję, efekty przestrzenne (reverb, delay), podniesienie głośności oraz finalne mastering zgodny ze standardami platform streamingowych (Spotify, Apple Music, YouTube). Możliwość revision i konsultacji na każdym etapie. Pracuję na projektach od 1 ścieżki (mastering) po pełne albumy wielościeżkowe. Dostępny również stem mastering.",
-      icon: Video,
+      icon: Settings,
       link: "/oferta",
     },
   ];
