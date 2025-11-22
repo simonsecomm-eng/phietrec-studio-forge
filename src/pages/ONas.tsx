@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { useInView } from "@/hooks/useInView";
-import studioMain from "@/assets/studio-main.jpg";
+import piotrPhoto from "@/assets/piotr-photo.jpg";
 
 const ONas = () => {
   const [heroRef, heroInView] = useInView({ threshold: 0.1 });
@@ -86,7 +86,7 @@ const ONas = () => {
             <div className={`transition-all duration-1000 delay-300 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
               <div className="bg-muted rounded-lg overflow-hidden shadow-elegant">
                 <img 
-                  src={studioMain}
+                  src={piotrPhoto}
                   alt="Piotr Szymczak w studiu PhietRec"
                   className="w-full h-[500px] object-cover"
                 />
