@@ -8,6 +8,7 @@ import StreetGraphics from "@/components/Graphics/StreetGraphics";
 import BookingCalendar from "@/components/Forms/BookingCalendar";
 import ContactForm from "@/components/Forms/ContactForm";
 import studioMain from "@/assets/studio-main.jpg";
+import studioEquipment from "@/assets/studio-equipment.jpg";
 import heroImage from "@/assets/hero-studio-new.jpg";
 import blogRecording from "@/assets/blog-recording-basics.jpg";
 import blogMixing from "@/assets/blog-mixing-tips.jpg";
@@ -348,7 +349,7 @@ const Index = () => {
             </div>
             <div className="relative h-64 md:h-96">
               <img 
-                src={studioMain} 
+                src={studioEquipment} 
                 alt="Sprzęt w studio PhietRec" 
                 className="w-full h-full object-cover rounded-lg shadow-elegant graffiti-border"
               />
