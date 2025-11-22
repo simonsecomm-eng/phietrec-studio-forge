@@ -8,7 +8,7 @@ import StreetGraphics from "@/components/Graphics/StreetGraphics";
 import BookingCalendar from "@/components/Forms/BookingCalendar";
 import ContactForm from "@/components/Forms/ContactForm";
 import studioMain from "@/assets/studio-main.jpg";
-import heroImage from "@/assets/hero-studio.jpg";
+import heroImage from "@/assets/hero-studio-new.jpg";
 import blogRecording from "@/assets/blog-recording-basics.jpg";
 import blogMixing from "@/assets/blog-mixing-tips.jpg";
 import blogVocal from "@/assets/blog-vocal-recording.jpg";
