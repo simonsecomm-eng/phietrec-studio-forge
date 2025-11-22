@@ -7,69 +7,56 @@ import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
 import studioDetail4 from "@/assets/studio-detail-4.jpg";
 import studioDetail5 from "@/assets/studio-detail-5.jpg";
-
 const Oferta = () => {
-  const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
-  const [workflowRef, workflowInView] = useInView({ threshold: 0.1 });
-
-  const services = [
-    {
-      title: "Raperzy i wokaliści",
-      description: "To ta część, którą kocham najbardziej. Widzieć jak ktoś pierwszy raz słyszy swój profesjonalnie nagrany głos - to jest coś wyjątkowego. Pomagam Ci przejść całą drogę: od ustawienia przed mikrofonem, przez kontrolę oddechu, aż po wydobycie emocji z tekstu. Nie zostawiam Cię samego - prowadzę tak, żebyś poczuł pewność siebie.",
-      icon: Mic,
-    },
-    {
-      title: "Podcasty",
-      description: "Podcasting to nie tylko włączenie mikrofonu i gadanie. Pokazuję jak zbudować odcinek, jak prowadzić rozmowę, żeby słuchacz nie odpadł po 5 minutach. Dbam o czystość dźwięku i przygotowuję pliki dokładnie w formacie, jakiego potrzebuje Twoja platforma - Spotify, Apple Podcasts, gdzie chcesz.",
-      icon: Headphones,
-    },
-    {
-      title: "Lektor i audiobook",
-      description: "Nagrania lektorskie to maraton, nie sprint. Wiem to z doświadczenia. Dlatego tworzymy komfortowe warunki, robimy przerwy gdy trzeba, a obróbka gwarantuje że Twój głos brzmi spójnie przez całe godziny nagrania. Niezależnie czy to materiał dla firmy, czy wielogodzinny audiobook.",
-      icon: Users,
-    },
-    {
-      title: "Mix i master",
-      description: "Nie biorę projektów do obróbki z zewnątrz - skupiam się wyłącznie na tym, co nagrywamy w PhietRec. Dzięki temu znam każdy szczegół nagrania i mogę dopracować je idealnie. Dostosowuję głośność pod Spotify, Apple Music, YouTube - zgodnie ze standardami LUFS dla każdej platformy.",
-      icon: Settings,
-    },
-    {
-      title: "Grafika i przygotowanie do wydania",
-      description: "Możesz u mnie załatwić wszystko - od nagrania po okładkę i wysyłkę materiałów do tłoczni. Pracuję z grafikami, którzy tworzą profesjonalne okładki, przygotowuję pliki do druku i koordynuję produkcję fizyczną - CD, winyle. Jedna osoba, jeden punkt kontaktu, zero stresu.",
-      icon: Palette,
-    },
-  ];
-
-  const workflowSteps = [
-    {
-      step: "1",
-      title: "Konsultacja celu",
-      description: "Rozmawiamy o Twoim projekcie, ustalamy cele i oczekiwania"
-    },
-    {
-      step: "2", 
-      title: "Nagranie z prowadzeniem",
-      description: "Sesja nagraniowa z profesjonalnym prowadzeniem i doradztwem"
-    },
-    {
-      step: "3",
-      title: "Obróbka i miks",
-      description: "Profesjonalna obróbka nagrań i przygotowanie miksu"
-    },
-    {
-      step: "4",
-      title: "Finalizacja i przekazanie plików",
-      description: "Master i dostarczenie gotowych plików we wszystkich formatach"
-    },
-    {
-      step: "5",
-      title: "Opcjonalnie grafika i tłocznia",
-      description: "Projekt okładki i przygotowanie materiałów do produkcji fizycznej"
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
+  const [servicesRef, servicesInView] = useInView({
+    threshold: 0.1
+  });
+  const [workflowRef, workflowInView] = useInView({
+    threshold: 0.1
+  });
+  const services = [{
+    title: "Raperzy i wokaliści",
+    description: "To ta część, którą kocham najbardziej. Widzieć jak ktoś pierwszy raz słyszy swój profesjonalnie nagrany głos - to jest coś wyjątkowego. Pomagam Ci przejść całą drogę: od ustawienia przed mikrofonem, przez kontrolę oddechu, aż po wydobycie emocji z tekstu. Nie zostawiam Cię samego - prowadzę tak, żebyś poczuł pewność siebie.",
+    icon: Mic
+  }, {
+    title: "Podcasty",
+    description: "Podcasting to nie tylko włączenie mikrofonu i gadanie. Pokazuję jak zbudować odcinek, jak prowadzić rozmowę, żeby słuchacz nie odpadł po 5 minutach. Dbam o czystość dźwięku i przygotowuję pliki dokładnie w formacie, jakiego potrzebuje Twoja platforma - Spotify, Apple Podcasts, gdzie chcesz.",
+    icon: Headphones
+  }, {
+    title: "Lektor i audiobook",
+    description: "Nagrania lektorskie to maraton, nie sprint. Wiem to z doświadczenia. Dlatego tworzymy komfortowe warunki, robimy przerwy gdy trzeba, a obróbka gwarantuje że Twój głos brzmi spójnie przez całe godziny nagrania. Niezależnie czy to materiał dla firmy, czy wielogodzinny audiobook.",
+    icon: Users
+  }, {
+    title: "Mix i master",
+    description: "Nie biorę projektów do obróbki z zewnątrz - skupiam się wyłącznie na tym, co nagrywamy w PhietRec. Dzięki temu znam każdy szczegół nagrania i mogę dopracować je idealnie. Dostosowuję głośność pod Spotify, Apple Music, YouTube - zgodnie ze standardami LUFS dla każdej platformy.",
+    icon: Settings
+  }, {
+    title: "Grafika i przygotowanie do wydania",
+    description: "Możesz u mnie załatwić wszystko - od nagrania po okładkę i wysyłkę materiałów do tłoczni. Pracuję z grafikami, którzy tworzą profesjonalne okładki, przygotowuję pliki do druku i koordynuję produkcję fizyczną - CD, winyle. Jedna osoba, jeden punkt kontaktu, zero stresu.",
+    icon: Palette
+  }];
+  const workflowSteps = [{
+    step: "1",
+    title: "Konsultacja celu",
+    description: "Rozmawiamy o Twoim projekcie, ustalamy cele i oczekiwania"
+  }, {
+    step: "2",
+    title: "Nagranie z prowadzeniem",
+    description: "Sesja nagraniowa z profesjonalnym prowadzeniem i doradztwem"
+  }, {
+    step: "3",
+    title: "Obróbka i miks",
+    description: "Profesjonalna obróbka nagrań i przygotowanie miksu"
+  }, {
+    step: "4",
+    title: "Finalizacja i przekazanie plików",
+    description: "Master i dostarczenie gotowych plików we wszystkich formatach"
+  }, {
+    step: "5",
+    title: "Opcjonalnie grafika i tłocznia",
+    description: "Projekt okładki i przygotowanie materiałów do produkcji fizycznej"
+  }];
+  return <div className="min-h-screen">
       {/* Hero Section */}
       <section className="section-padding bg-background section-with-graphics relative">
         <BackgroundWaves variant="subtle" color="red" />
@@ -92,19 +79,11 @@ const Oferta = () => {
             Każdy projekt jest inny. Każdy artysta ma swoje potrzeby. Dlatego podchodzę indywidualnie do każdego klienta.
           </p>
           <div className="grid-services">
-            {services.map((service, index) => (
-              <div 
-                key={index}
-                className={`transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
-              >
-                <ServiceCard
-                  title={service.title}
-                  description={service.description}
-                  icon={service.icon}
-                />
-              </div>
-            ))}
+            {services.map((service, index) => <div key={index} className={`transition-all duration-700 ${servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{
+            transitionDelay: `${(index + 2) * 100}ms`
+          }}>
+                <ServiceCard title={service.title} description={service.description} icon={service.icon} />
+              </div>)}
           </div>
         </div>
       </section>
@@ -112,28 +91,26 @@ const Oferta = () => {
       {/* Studio Photos */}
       <section className="section-padding bg-background">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">Tak wygląda PhietRec</h2>
+          <h2 className="heading-lg text-center mb-12">TAK TO WYGLĄDA...
+
+
+
+
+
+
+
+
+
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="relative h-80 overflow-hidden rounded-lg">
-              <img 
-                src={studioDetail1}
-                alt="Sprzęt studyjny PhietRec"
-                className="w-full h-full object-cover"
-              />
+              <img src={studioDetail1} alt="Sprzęt studyjny PhietRec" className="w-full h-full object-cover" />
             </div>
             <div className="relative h-80 overflow-hidden rounded-lg">
-              <img 
-                src={studioDetail4}
-                alt="Sesja nagraniowa w PhietRec"
-                className="w-full h-full object-cover"
-              />
+              <img src={studioDetail4} alt="Sesja nagraniowa w PhietRec" className="w-full h-full object-cover" />
             </div>
             <div className="relative h-80 overflow-hidden rounded-lg">
-              <img 
-                src={studioDetail5}
-                alt="Kabina nagraniowa PhietRec"
-                className="w-full h-full object-cover"
-              />
+              <img src={studioDetail5} alt="Kabina nagraniowa PhietRec" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -150,19 +127,15 @@ const Oferta = () => {
             Od pierwszego kontaktu do gotowego materiału - krok po kroku. Bez niespodzianek, bez ukrytych kosztów.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {workflowSteps.map((step, index) => (
-              <div 
-                key={index} 
-                className={`text-center transition-all duration-700 ${workflowInView ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}
-                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
-              >
+            {workflowSteps.map((step, index) => <div key={index} className={`text-center transition-all duration-700 ${workflowInView ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`} style={{
+            transitionDelay: `${(index + 2) * 100}ms`
+          }}>
                 <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-red">
                   {step.step}
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-3">{step.title}</h3>
                 <p className="text-sm text-white/80 leading-relaxed">{step.description}</p>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -184,8 +157,6 @@ const Oferta = () => {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 };
-
 export default Oferta;
