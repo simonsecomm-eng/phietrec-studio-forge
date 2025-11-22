@@ -41,7 +41,7 @@ const Header = () => {
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
-    { name: "O nas", href: "/o-nas" },
+    { name: "O mnie", href: "/o-nas" },
   ];
 
   const isActiveRoute = (href: string) => {
