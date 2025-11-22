@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { useInView } from "@/hooks/useInView";
+import studioDetail1 from "@/assets/studio-detail-1.jpg";
+import studioDetail4 from "@/assets/studio-detail-4.jpg";
+import studioDetail5 from "@/assets/studio-detail-5.jpg";
 
 const Oferta = () => {
   const [servicesRef, servicesInView] = useInView({ threshold: 0.1 });
@@ -106,14 +109,44 @@ const Oferta = () => {
         </div>
       </section>
 
+      {/* Studio Photos */}
+      <section className="section-padding bg-background">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="heading-lg text-center mb-12">Tak wygląda PhietRec</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="relative h-80 overflow-hidden rounded-lg">
+              <img 
+                src={studioDetail1}
+                alt="Sprzęt studyjny PhietRec"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative h-80 overflow-hidden rounded-lg">
+              <img 
+                src={studioDetail4}
+                alt="Sesja nagraniowa w PhietRec"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative h-80 overflow-hidden rounded-lg">
+              <img 
+                src={studioDetail5}
+                alt="Kabina nagraniowa PhietRec"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How We Work */}
-      <section ref={workflowRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative">
-        <BackgroundWaves variant="subtle" color="red" />
+      <section ref={workflowRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">
+        <BackgroundWaves variant="subtle" color="black" />
         <div className="max-w-6xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${workflowInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${workflowInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Jak wygląda współpraca
           </h2>
-          <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${workflowInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <p className={`text-center text-white/80 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${workflowInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Od pierwszego kontaktu do gotowego materiału - krok po kroku. Bez niespodzianek, bez ukrytych kosztów.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
@@ -126,8 +159,8 @@ const Oferta = () => {
                 <div className="w-16 h-16 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-red">
                   {step.step}
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-3">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                <h3 className="text-lg font-semibold text-white mb-3">{step.title}</h3>
+                <p className="text-sm text-white/80 leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -135,10 +168,10 @@ const Oferta = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="section-padding bg-secondary">
+      <section className="section-padding bg-background">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="heading-md mb-6 text-white">Gotowy na profesjonalne nagranie?</h2>
-          <p className="text-lead mb-8 text-white/90">
+          <h2 className="heading-md mb-6">Gotowy na profesjonalne nagranie?</h2>
+          <p className="text-lead mb-8">
             Skontaktuj się ze mną, aby omówić Twój projekt i zarezerwować termin sesji nagraniowej.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

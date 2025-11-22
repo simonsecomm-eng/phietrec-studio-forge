@@ -4,6 +4,12 @@ import { Link } from "react-router-dom";
 import studioMain from "@/assets/studio-main.jpg";
 import studioControl from "@/assets/studio-control.jpg";
 import studioWide from "@/assets/studio-wide.jpg";
+import studioDetail1 from "@/assets/studio-detail-1.jpg";
+import studioDetail2 from "@/assets/studio-detail-2.jpg";
+import studioDetail3 from "@/assets/studio-detail-3.jpg";
+import studioDetail4 from "@/assets/studio-detail-4.jpg";
+import studioDetail5 from "@/assets/studio-detail-5.jpg";
+import studioDetail6 from "@/assets/studio-detail-6.jpg";
 
 const Studio = () => {
   const acousticsFeatures = [
@@ -102,22 +108,54 @@ const Studio = () => {
           </div>
           
           {/* Studio Images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
-                src={studioControl}
-                alt="Stanowisko realizatora z interfejsem Apollo i monitorami KRK"
+                src={studioDetail1}
+                alt="Sprzęt studyjny - detale produkcji muzycznej"
                 className="w-full h-64 object-cover rounded-lg mb-4"
               />
-              <p className="text-sm text-muted-foreground">Stanowisko z interfejsem Apollo i monitorami KRK</p>
+              <p className="text-sm text-muted-foreground">Profesjonalny sprzęt produkcyjny</p>
             </div>
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
-                src={studioWide}
-                alt="Widok na mikrofon i stanowisko nagraniowe w PhietRec"
+                src={studioDetail2}
+                alt="Stanowisko producenckie z kolorowymi akcentami"
                 className="w-full h-64 object-cover rounded-lg mb-4"
               />
-              <p className="text-sm text-muted-foreground">Obszar nagraniowy z mikrofonem AKG C314 i panelami akustycznymi</p>
+              <p className="text-sm text-muted-foreground">Stanowisko produkcyjne</p>
+            </div>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioDetail3}
+                alt="Słuchawki Audio-Technica i sprzęt nagraniowy"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Słuchawki i interfejs audio</p>
+            </div>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioDetail4}
+                alt="Praca w studiu - sesja nagraniowa"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Sesja nagraniowa w trakcie</p>
+            </div>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioDetail5}
+                alt="Kabina nagraniowa z panelami akustycznymi"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Kabina nagraniowa z pełnym wyposażeniem</p>
+            </div>
+            <div className="bg-muted rounded-lg p-4 text-center">
+              <img 
+                src={studioDetail6}
+                alt="Stanowisko realizatora z monitorami KRK"
+                className="w-full h-64 object-cover rounded-lg mb-4"
+              />
+              <p className="text-sm text-muted-foreground">Stanowisko realizatora z monitorami KRK</p>
             </div>
           </div>
         </div>
