@@ -16,6 +16,7 @@ import blogVocal from "@/assets/blog-vocal-recording.jpg";
 import projectRap from "@/assets/project-rap-album.jpg";
 import projectPodcast from "@/assets/project-podcast.jpg";
 import projectPop from "@/assets/project-pop-single.jpg";
+import simonLogo from "@/assets/simon-logo.png";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
@@ -235,7 +236,7 @@ const Index = () => {
         <StreetGraphics variant="spray" position="top-right" />
         <div className="max-w-7xl mx-auto relative z-10">
           <h2 className={`heading-lg text-center mb-4 transition-all duration-700 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            // DLACZEGO WARTO U NAS
+            // DLACZEGO WARTO U MNIE
           </h2>
           <p className={`text-center text-muted-foreground mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${whyUsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             Studio nagraniowe w Venlo z profesjonalnym podejściem
@@ -447,6 +448,29 @@ const Index = () => {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Partner Section */}
+      <section className="section-padding bg-secondary">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-sm text-white/60 mb-6 font-body uppercase tracking-wider">
+            Wsparcie techniczne
+          </p>
+          <div className="flex justify-center items-center">
+            <a 
+              href="https://simonszymczak.nl" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="transition-all duration-300 hover:scale-105 opacity-70 hover:opacity-100"
+            >
+              <img 
+                src={simonLogo} 
+                alt="Simon Szymczak - strony, reklamy, marketing" 
+                className="h-16 w-auto"
+              />
+            </a>
           </div>
         </div>
       </section>
