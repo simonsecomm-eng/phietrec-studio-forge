@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { LogOut, Users, Calendar, DollarSign, Plus, Edit } from "lucide-react";
 import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
+import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -309,6 +310,9 @@ const Admin = () => {
         sessionId={selectedSessionId}
         onSuccess={loadData}
       />
+
+      {/* PWA Install Prompt */}
+      <PWAInstallPrompt />
     </div>
   );
 };
