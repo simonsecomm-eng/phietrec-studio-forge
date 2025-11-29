@@ -1,10 +1,26 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Phone, Mail, MapPin, Clock, Calendar } from "lucide-react";
 import ContactForm from "@/components/Forms/ContactForm";
 
 const Kontakt = () => {
+  const [searchParams] = useSearchParams();
+  const formSectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hasBookingParams = searchParams.get('date') && searchParams.get('time');
+    if (hasBookingParams && formSectionRef.current) {
+      setTimeout(() => {
+        formSectionRef.current?.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }, 100);
+    }
+  }, [searchParams]);
+
   const contactInfo = [
     {
       icon: MapPin,
@@ -79,7 +95,7 @@ const Kontakt = () => {
       </section>
 
       {/* Contact Forms */}
-      <section className="section-padding bg-background">
+      <section ref={formSectionRef} className="section-padding bg-background">
         <div className="max-w-4xl mx-auto">
           <Tabs defaultValue="reservation" className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-8">
