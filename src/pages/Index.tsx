@@ -452,28 +452,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Partner Section */}
-      <section className="section-padding bg-secondary">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm text-white/60 mb-6 font-body uppercase tracking-wider">
-            Wsparcie techniczne
-          </p>
-          <div className="flex justify-center items-center">
-            <a 
-              href="https://simonszymczak.nl" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="transition-all duration-300 hover:scale-105 opacity-70 hover:opacity-100"
-            >
-              <img 
-                src={simonLogo} 
-                alt="Simon Szymczak - strony, reklamy, marketing" 
-                className="h-16 w-auto"
-              />
-            </a>
-          </div>
-        </div>
-      </section>
 
       {/* Contact Form Section */}
       <section ref={contactRef as React.RefObject<HTMLElement>} className="section-padding bg-background distressed relative">

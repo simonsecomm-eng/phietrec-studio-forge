@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from "lucide-react";
 import phietrecLogo from "@/assets/phietrec-logo-footer.png";
 
 const Footer = () => {
@@ -100,6 +100,28 @@ const Footer = () => {
             </div>
             <div className="mt-4 text-xs text-white font-body">
               <div>KVK: 86582488</div>
+            </div>
+            
+            {/* Social Media */}
+            <div className="flex items-center space-x-4 mt-4">
+              <a 
+                href="https://www.facebook.com/people/Phietrec-Studio/61582519446649/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-primary transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a 
+                href="https://www.instagram.com/phietrec_studio/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-primary transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
             </div>
           </div>
         </div>
