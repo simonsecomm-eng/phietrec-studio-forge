@@ -108,19 +108,19 @@ const Footer = () => {
                 href="https://www.facebook.com/people/Phietrec-Studio/61582519446649/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-white/80 hover:text-primary transition-colors"
+                className="transition-transform hover:scale-110"
                 aria-label="Facebook"
               >
-                <Facebook className="h-5 w-5" />
+                <Facebook className="h-6 w-6 text-[#1877F2] hover:text-[#1877F2]/80 transition-colors" />
               </a>
               <a 
                 href="https://www.instagram.com/phietrec_studio/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-white/80 hover:text-primary transition-colors"
+                className="transition-transform hover:scale-110"
                 aria-label="Instagram"
               >
-                <Instagram className="h-5 w-5" />
+                <Instagram className="h-6 w-6 text-[#E4405F] hover:text-[#E4405F]/80 transition-colors" />
               </a>
             </div>
           </div>

@@ -16,7 +16,6 @@ import blogVocal from "@/assets/blog-vocal-recording.jpg";
 import projectRap from "@/assets/project-rap-album.jpg";
 import projectPodcast from "@/assets/project-podcast.jpg";
 import projectPop from "@/assets/project-pop-single.jpg";
-import simonLogo from "@/assets/simon-logo.png";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
