@@ -21,6 +21,8 @@ import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import AdminSetup from "./pages/AdminSetup";
+import Voucher from "./pages/Voucher";
+import VoucherSuccess from "./pages/VoucherSuccess";
 
 const queryClient = new QueryClient();
 
@@ -51,6 +53,8 @@ const App = () => (
             <Route path="/kontakt" element={<Kontakt />} />
             <Route path="/regulamin" element={<Regulamin />} />
             <Route path="/polityka-prywatnosci" element={<PolitykaPrywatnosci />} />
+            <Route path="/voucher" element={<Voucher />} />
+            <Route path="/voucher/sukces" element={<VoucherSuccess />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Route>
