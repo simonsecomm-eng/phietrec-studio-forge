@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import phietrecLogo from "@/assets/phietrec-logo-header.png";
@@ -42,6 +42,7 @@ const Header = () => {
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
     { name: "O mnie", href: "/o-nas" },
+    { name: "Voucher", href: "/voucher", icon: Gift },
   ];
 
   const isActiveRoute = (href: string) => {
@@ -67,12 +68,13 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className={`text-base font-heading uppercase tracking-wider transition-all hover:text-primary hover:scale-105 ${
+                className={`text-base font-heading uppercase tracking-wider transition-all hover:text-primary hover:scale-105 flex items-center gap-1.5 ${
                   isActiveRoute(item.href)
                     ? "text-primary font-bold"
                     : "text-foreground"
                 }`}
               >
+                {item.icon && <item.icon className="h-4 w-4" />}
                 {item.name}
               </Link>
             ))}
@@ -111,10 +113,11 @@ const Header = () => {
                   key={item.name}
                   to={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`text-lg font-heading uppercase tracking-wider transition-colors hover:text-primary ${
+                  className={`text-lg font-heading uppercase tracking-wider transition-colors hover:text-primary flex items-center gap-2 ${
                     isActiveRoute(item.href) ? "text-primary font-bold" : "text-foreground"
                   }`}
                 >
+                  {item.icon && <item.icon className="h-5 w-5" />}
                   {item.name}
                 </Link>
               ))}

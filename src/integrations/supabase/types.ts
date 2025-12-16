@@ -180,6 +180,57 @@ export type Database = {
         }
         Relationships: []
       }
+      vouchers: {
+        Row: {
+          amount: number
+          code: string | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          message: string | null
+          purchaser_email: string
+          purchaser_name: string
+          recipient_email: string | null
+          recipient_name: string
+          redeemed_at: string | null
+          status: string
+          stripe_session_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          code?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          purchaser_email: string
+          purchaser_name: string
+          recipient_email?: string | null
+          recipient_name: string
+          redeemed_at?: string | null
+          status?: string
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          code?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          message?: string | null
+          purchaser_email?: string
+          purchaser_name?: string
+          recipient_email?: string | null
+          recipient_name?: string
+          redeemed_at?: string | null
+          status?: string
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -13,6 +13,7 @@ const Footer = () => {
 
   const additionalLinks = [
     { name: "Cennik", href: "/cennik" },
+    { name: "Voucher 🎁", href: "/voucher" },
     { name: "Blog", href: "/blog" },
     { name: "FAQ", href: "/faq" },
   ];
