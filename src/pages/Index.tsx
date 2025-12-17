@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Mic, Users, Headphones, Settings, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar } from "lucide-react";
+import { Mic, Users, Headphones, Settings, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar, Gift } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
@@ -267,6 +267,67 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Gift Voucher Section */}
+      <section className="section-padding section-with-graphics relative distressed" style={{ background: 'var(--gradient-dark)' }}>
+        <BackgroundWaves variant="subtle" color="red" />
+        <StreetGraphics variant="sticker" position="top-left" />
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 rounded-full px-4 py-2 mb-6">
+                <Gift className="h-4 w-4 text-primary" />
+                <span className="text-sm text-primary font-medium">Voucher Podarunkowy</span>
+              </div>
+              <h2 className="heading-lg mb-6 text-white">
+                // PODARUJ MUZYCZNY PREZENT
+              </h2>
+              <p className="text-lead mb-6 text-white/80">
+                Szukasz wyjątkowego prezentu dla kogoś, kto marzy o nagraniu własnej muzyki? 
+                Voucher do studia nagrań to idealny pomysł na urodziny, święta czy każdą inną okazję.
+              </p>
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Wybierz dowolną kwotę od 50€ do 1000€",
+                  "Voucher ważny przez 12 miesięcy",
+                  "Wysyłka natychmiast na email",
+                  "Personalizowana dedykacja"
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center gap-3 text-white/70">
+                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="default" size="lg" className="cta-primary">
+                <Link to="/voucher">
+                  <Gift className="mr-2 h-5 w-5" />
+                  Kup voucher podarunkowy
+                </Link>
+              </Button>
+            </div>
+            <div className="relative">
+              <div className="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-8 text-white transform rotate-2 hover:rotate-0 transition-transform duration-300">
+                <div className="absolute top-4 right-4 opacity-30">
+                  <Gift className="h-16 w-16" />
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Gift className="h-6 w-6" />
+                    <span className="font-semibold text-lg">Phietrec Studio</span>
+                  </div>
+                  <div className="text-6xl font-bold">100€</div>
+                  <p className="text-white/80">Voucher podarunkowy do studia nagrań</p>
+                  <div className="pt-4 border-t border-white/20">
+                    <p className="text-sm text-white/60">Przykładowa wartość vouchera</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       {/* Recent Projects Section - TEMPORARILY HIDDEN */}
       {false && (
