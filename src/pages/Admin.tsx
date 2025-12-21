@@ -5,10 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { LogOut, Users, Calendar, DollarSign, Plus, Edit } from "lucide-react";
+import { LogOut, Users, Calendar, DollarSign, Plus, Edit, Gift, Check, Copy } from "lucide-react";
 import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
 import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
+import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -19,6 +21,8 @@ const Admin = () => {
   const [clients, setClients] = useState<any[]>([]);
   const [sessions, setSessions] = useState<any[]>([]);
   const [payments, setPayments] = useState<any[]>([]);
+  const [vouchers, setVouchers] = useState<any[]>([]);
+  const [voucherFilter, setVoucherFilter] = useState<string>("all");
   const [clientDialogOpen, setClientDialogOpen] = useState(false);
   const [sessionDialogOpen, setSessionDialogOpen] = useState(false);
   const [selectedClientId, setSelectedClientId] = useState<string | undefined>();
@@ -88,7 +92,41 @@ const Admin = () => {
       .select('*, sessions(*, clients(*))')
       .order('created_at', { ascending: false });
     if (paymentsData) setPayments(paymentsData);
+
+    // Load vouchers
+    const { data: vouchersData } = await supabase
+      .from('vouchers')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (vouchersData) setVouchers(vouchersData);
   };
+
+  const updateVoucherStatus = async (id: string, status: string) => {
+    const updateData: any = { status };
+    if (status === 'redeemed') {
+      updateData.redeemed_at = new Date().toISOString();
+    }
+    
+    const { error } = await supabase
+      .from('vouchers')
+      .update(updateData)
+      .eq('id', id);
+
+    if (!error) {
+      toast({ title: `Voucher oznaczony jako ${status}` });
+      loadData();
+    }
+  };
+
+  const copyVoucherCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    toast({ title: "Skopiowano kod do schowka" });
+  };
+
+  const filteredVouchers = vouchers.filter(v => {
+    if (voucherFilter === "all") return true;
+    return v.status === voucherFilter;
+  });
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -155,7 +193,7 @@ const Admin = () => {
         <h1 className="text-4xl font-display mb-8">Panel Zarządzania</h1>
 
         <Tabs defaultValue="clients" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 max-w-md">
+          <TabsList className="grid w-full grid-cols-4 max-w-lg">
             <TabsTrigger value="clients" className="font-heading">
               <Users className="mr-2 h-4 w-4" />
               Klienci
@@ -167,6 +205,10 @@ const Admin = () => {
             <TabsTrigger value="payments" className="font-heading">
               <DollarSign className="mr-2 h-4 w-4" />
               Płatności
+            </TabsTrigger>
+            <TabsTrigger value="vouchers" className="font-heading">
+              <Gift className="mr-2 h-4 w-4" />
+              Vouchery
             </TabsTrigger>
           </TabsList>
 
@@ -292,6 +334,111 @@ const Admin = () => {
                   </div>
                 </Card>
               ))}
+            </div>
+          </TabsContent>
+
+          {/* Vouchers Tab */}
+          <TabsContent value="vouchers" className="space-y-4">
+            <div className="flex justify-between items-center flex-wrap gap-4">
+              <h2 className="text-2xl font-heading">Vouchery ({filteredVouchers.length})</h2>
+              <Select value={voucherFilter} onValueChange={setVoucherFilter}>
+                <SelectTrigger className="w-48 font-heading">
+                  <SelectValue placeholder="Filtruj status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Wszystkie</SelectItem>
+                  <SelectItem value="pending">Oczekujące</SelectItem>
+                  <SelectItem value="paid">Opłacone</SelectItem>
+                  <SelectItem value="redeemed">Zrealizowane</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-4">
+              {filteredVouchers.map((voucher: any) => (
+                <Card key={voucher.id} className="p-4">
+                  <div className="flex justify-between items-start flex-wrap gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <h3 className="font-heading text-xl">{voucher.amount}€</h3>
+                        <Badge 
+                          variant={
+                            voucher.status === 'paid' ? 'default' : 
+                            voucher.status === 'redeemed' ? 'secondary' : 
+                            'outline'
+                          }
+                          className={
+                            voucher.status === 'paid' ? 'bg-green-600' : 
+                            voucher.status === 'redeemed' ? 'bg-blue-600' : 
+                            ''
+                          }
+                        >
+                          {voucher.status === 'paid' ? 'Opłacony' : 
+                           voucher.status === 'redeemed' ? 'Zrealizowany' : 
+                           'Oczekujący'}
+                        </Badge>
+                        {voucher.code && (
+                          <div className="flex items-center gap-2">
+                            <code className="bg-muted px-2 py-1 rounded text-sm font-mono">
+                              {voucher.code}
+                            </code>
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              onClick={() => copyVoucherCode(voucher.code)}
+                            >
+                              <Copy className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                      <div className="text-muted-foreground font-body space-y-1">
+                        <p><strong>Od:</strong> {voucher.purchaser_name} ({voucher.purchaser_email})</p>
+                        <p><strong>Dla:</strong> {voucher.recipient_name} {voucher.recipient_email && `(${voucher.recipient_email})`}</p>
+                        {voucher.message && (
+                          <p className="text-sm italic">"{voucher.message}"</p>
+                        )}
+                        <p className="text-sm">
+                          Utworzono: {new Date(voucher.created_at).toLocaleDateString('pl-PL')}
+                          {voucher.expires_at && ` • Ważny do: ${new Date(voucher.expires_at).toLocaleDateString('pl-PL')}`}
+                        </p>
+                        {voucher.redeemed_at && (
+                          <p className="text-sm text-green-600">
+                            Zrealizowano: {new Date(voucher.redeemed_at).toLocaleDateString('pl-PL')}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      {voucher.status === 'paid' && (
+                        <Button 
+                          variant="default" 
+                          size="sm" 
+                          onClick={() => updateVoucherStatus(voucher.id, 'redeemed')}
+                          className="font-heading bg-green-600 hover:bg-green-700"
+                        >
+                          <Check className="h-4 w-4 mr-1" />
+                          Oznacz jako zrealizowany
+                        </Button>
+                      )}
+                      {voucher.status === 'redeemed' && (
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          onClick={() => updateVoucherStatus(voucher.id, 'paid')}
+                          className="font-heading"
+                        >
+                          Cofnij realizację
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              ))}
+              {filteredVouchers.length === 0 && (
+                <p className="text-muted-foreground text-center py-8 font-body">
+                  Brak voucherów do wyświetlenia
+                </p>
+              )}
             </div>
           </TabsContent>
         </Tabs>
