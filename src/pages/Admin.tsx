@@ -9,6 +9,7 @@ import { LogOut, Users, Calendar, DollarSign, Plus, Edit, Gift, Check, Copy } fr
 import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
 import SessionsTab from "@/components/Admin/SessionsTab";
+import AdminStats from "@/components/Admin/AdminStats";
 import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -191,7 +192,15 @@ const Admin = () => {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <h1 className="text-4xl font-display mb-8">Panel Zarządzania</h1>
+        <h1 className="text-4xl font-display mb-6">Panel Zarządzania</h1>
+
+        {/* Statistics Dashboard */}
+        <AdminStats 
+          sessions={sessions}
+          payments={payments}
+          clients={clients}
+          vouchers={vouchers}
+        />
 
         <Tabs defaultValue="clients" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 max-w-lg">
