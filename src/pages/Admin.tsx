@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { LogOut, Users, Calendar, DollarSign, Plus, Edit, Gift, Check, Copy } from "lucide-react";
 import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
+import SessionsTab from "@/components/Admin/SessionsTab";
 import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -256,51 +257,13 @@ const Admin = () => {
           </TabsContent>
 
           {/* Sessions Tab */}
-          <TabsContent value="sessions" className="space-y-4">
-            <div className="flex justify-between items-center">
-              <h2 className="text-2xl font-heading">Sesje ({sessions.length})</h2>
-              <Button onClick={() => openSessionDialog()} className="cta-primary graffiti-border font-heading">
-                <Plus className="mr-2 h-4 w-4" />
-                Dodaj sesję
-              </Button>
-            </div>
-            <div className="grid gap-4">
-              {sessions.map((session: any) => (
-                <Card key={session.id} className="p-4">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="font-heading text-xl">{session.clients?.full_name}</h3>
-                      <p className="text-muted-foreground font-body">
-                        {new Date(session.session_date).toLocaleString('pl-PL')}
-                      </p>
-                      <p className="text-muted-foreground font-body">
-                        {session.service_type} • {session.duration_hours}h
-                      </p>
-                      <p className="text-sm font-body">
-                        Status: <span className="font-semibold">{session.status}</span>
-                      </p>
-                      {session.notes && (
-                        <p className="text-sm text-muted-foreground mt-2 font-body">{session.notes}</p>
-                      )}
-                    </div>
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm" onClick={() => openSessionDialog(session.id)} className="font-heading">
-                        <Edit className="h-4 w-4 mr-1" />
-                        Edytuj
-                      </Button>
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        onClick={() => deleteSession(session.id)}
-                        className="font-heading"
-                      >
-                        Usuń
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
+          <TabsContent value="sessions">
+            <SessionsTab
+              sessions={sessions}
+              onEdit={openSessionDialog}
+              onDelete={deleteSession}
+              onAdd={() => openSessionDialog()}
+            />
           </TabsContent>
 
           {/* Payments Tab */}
