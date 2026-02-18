@@ -27,6 +27,7 @@ const SessionDialog = ({ open, onOpenChange, sessionId, onSuccess }: SessionDial
     service_type: "nagranie",
     status: "scheduled",
     notes: "",
+    price: "",
   });
 
   useEffect(() => {
@@ -61,6 +62,7 @@ const SessionDialog = ({ open, onOpenChange, sessionId, onSuccess }: SessionDial
         ...data,
         session_date: new Date(data.session_date).toISOString().slice(0, 16),
         duration_hours: data.duration_hours.toString(),
+        price: data.price != null ? data.price.toString() : "",
       });
     }
   };
@@ -73,6 +75,7 @@ const SessionDialog = ({ open, onOpenChange, sessionId, onSuccess }: SessionDial
       service_type: "nagranie",
       status: "scheduled",
       notes: "",
+      price: "",
     });
   };
 
@@ -85,6 +88,7 @@ const SessionDialog = ({ open, onOpenChange, sessionId, onSuccess }: SessionDial
         ...formData,
         session_date: new Date(formData.session_date).toISOString(),
         duration_hours: parseFloat(formData.duration_hours),
+        price: formData.price ? parseFloat(formData.price) : null,
       };
 
       if (sessionId) {
@@ -211,6 +215,19 @@ const SessionDialog = ({ open, onOpenChange, sessionId, onSuccess }: SessionDial
                 <SelectItem value="cancelled">Anulowana</SelectItem>
               </SelectContent>
             </Select>
+          </div>
+
+          <div>
+            <Label htmlFor="price" className="font-heading">Cena (€)</Label>
+            <Input
+              id="price"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="np. 150"
+              value={formData.price}
+              onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+            />
           </div>
 
           <div>

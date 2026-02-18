@@ -122,6 +122,7 @@ export type Database = {
           duration_hours: number
           id: string
           notes: string | null
+          price: number | null
           service_type: string
           session_date: string
           status: string
@@ -133,6 +134,7 @@ export type Database = {
           duration_hours?: number
           id?: string
           notes?: string | null
+          price?: number | null
           service_type: string
           session_date: string
           status?: string
@@ -144,6 +146,7 @@ export type Database = {
           duration_hours?: number
           id?: string
           notes?: string | null
+          price?: number | null
           service_type?: string
           session_date?: string
           status?: string

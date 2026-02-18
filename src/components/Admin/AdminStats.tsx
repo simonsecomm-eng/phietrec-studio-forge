@@ -19,6 +19,7 @@ interface Session {
   duration_hours: number;
   service_type: string;
   status: string;
+  price: number | null;
   clients: {
     full_name: string;
   } | null;
@@ -74,8 +75,13 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
       .sort((a, b) => new Date(a.session_date).getTime() - new Date(b.session_date).getTime())
       .slice(0, 5);
 
-    // Przychody w tym miesiącu (opłacone)
-    const revenueThisMonth = payments
+    // Przychody z sesji w tym miesiącu (z kolumny price)
+    const sessionRevenueThisMonth = sessionsThisMonth
+      .filter((s) => s.status !== "cancelled" && s.price != null)
+      .reduce((sum, s) => sum + Number(s.price), 0);
+
+    // Przychody z płatności w tym miesiącu (opłacone)
+    const paymentRevenueThisMonth = payments
       .filter((p) => {
         if (p.status !== "paid") return false;
         const date = p.payment_date ? new Date(p.payment_date) : null;
@@ -111,13 +117,19 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
     // Aktywne vouchery
     const activeVouchers = vouchers.filter((v) => v.status === "paid").length;
 
+    // Łączny przychód z sesji (wszystkie)
+    const totalSessionRevenue = sessions
+      .filter((s) => s.status !== "cancelled" && s.price != null)
+      .reduce((sum, s) => sum + Number(s.price), 0);
+
     return {
       totalClients: clients.length,
       sessionsThisMonth: sessionsThisMonth.length,
       hoursThisMonth,
-      revenueThisMonth,
+      sessionRevenueThisMonth,
       voucherRevenueThisMonth,
-      totalRevenue: revenueThisMonth + voucherRevenueThisMonth,
+      totalRevenueThisMonth: sessionRevenueThisMonth + voucherRevenueThisMonth,
+      totalSessionRevenue,
       upcomingSessions,
       topServices,
       activeVouchers,
@@ -135,7 +147,8 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Przychód (miesiąc)</p>
-              <p className="text-2xl font-display">{stats.totalRevenue}€</p>
+              <p className="text-2xl font-display">{stats.totalRevenueThisMonth}€</p>
+              <p className="text-xs text-muted-foreground">Łącznie: {stats.totalSessionRevenue}€</p>
             </div>
           </div>
         </Card>

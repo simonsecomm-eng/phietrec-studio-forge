@@ -14,6 +14,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -26,6 +27,7 @@ interface Session {
   service_type: string;
   status: string;
   notes: string | null;
+  price: number | null;
   clients: {
     full_name: string;
     email: string;
@@ -99,6 +101,18 @@ const SessionsTab = ({ sessions, onEdit, onDelete, onAdd }: SessionsTabProps) =>
   };
 
   const hasActiveFilters = searchQuery || statusFilter !== "all" || dateFrom || dateTo;
+
+  const totalPrice = useMemo(() => {
+    return filteredSessions
+      .filter((s) => s.price != null)
+      .reduce((sum, s) => sum + Number(s.price), 0);
+  }, [filteredSessions]);
+
+  const totalHours = useMemo(() => {
+    return filteredSessions
+      .filter((s) => s.status !== "cancelled")
+      .reduce((sum, s) => sum + Number(s.duration_hours), 0);
+  }, [filteredSessions]);
 
   return (
     <div className="space-y-4">
@@ -235,6 +249,7 @@ const SessionsTab = ({ sessions, onEdit, onDelete, onAdd }: SessionsTabProps) =>
               <TableHead>Usługa</TableHead>
               <TableHead>Czas</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Cena</TableHead>
               <TableHead>Notatki</TableHead>
               <TableHead className="text-right">Akcje</TableHead>
             </TableRow>
@@ -260,6 +275,9 @@ const SessionsTab = ({ sessions, onEdit, onDelete, onAdd }: SessionsTabProps) =>
                 <TableCell>{session.service_type}</TableCell>
                 <TableCell>{session.duration_hours}h</TableCell>
                 <TableCell>{getStatusBadge(session.status)}</TableCell>
+                <TableCell className="font-medium">
+                  {session.price != null ? `${session.price}€` : "-"}
+                </TableCell>
                 <TableCell className="max-w-[200px] truncate">
                   {session.notes || "-"}
                 </TableCell>
@@ -277,12 +295,23 @@ const SessionsTab = ({ sessions, onEdit, onDelete, onAdd }: SessionsTabProps) =>
             ))}
             {filteredSessions.length === 0 && (
               <TableRow>
-                <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
                   Brak sesji do wyświetlenia
                 </TableCell>
               </TableRow>
             )}
           </TableBody>
+          {filteredSessions.length > 0 && (
+            <TableFooter>
+              <TableRow>
+                <TableCell colSpan={3} className="font-heading">Podsumowanie</TableCell>
+                <TableCell className="font-heading">{totalHours}h</TableCell>
+                <TableCell></TableCell>
+                <TableCell className="font-heading text-lg">{totalPrice}€</TableCell>
+                <TableCell colSpan={2}></TableCell>
+              </TableRow>
+            </TableFooter>
+          )}
         </Table>
       </Card>
     </div>
