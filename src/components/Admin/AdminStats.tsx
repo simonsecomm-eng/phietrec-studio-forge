@@ -2,13 +2,16 @@ import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { 
   Users, 
-  Calendar, 
   TrendingUp, 
+  TrendingDown,
   Clock, 
   Music, 
   Euro,
   CalendarCheck,
-  Mic2
+  Mic2,
+  Home,
+  ArrowUpRight,
+  ArrowDownRight
 } from "lucide-react";
 import { format, startOfMonth, endOfMonth, isWithinInterval, addDays } from "date-fns";
 import { pl } from "date-fns/locale";
@@ -122,14 +125,43 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
       .filter((s) => s.status !== "cancelled" && s.price != null)
       .reduce((sum, s) => sum + Number(s.price), 0);
 
+    // Łączny przychód z voucherów (wszystkie)
+    const totalVoucherRevenue = vouchers
+      .filter((v) => v.status === "paid" || v.status === "redeemed")
+      .reduce((sum, v) => sum + Number(v.amount), 0);
+
+    // Koszty stałe
+    const monthlyRent = 200;
+
+    // Zysk/strata miesiąc
+    const totalRevenueThisMonth = sessionRevenueThisMonth + voucherRevenueThisMonth;
+    const profitThisMonth = totalRevenueThisMonth - monthlyRent;
+
+    // Ile miesięcy działalności (od pierwszej sesji)
+    const allDates = sessions.map((s) => new Date(s.session_date).getTime());
+    const firstSessionDate = allDates.length > 0 ? new Date(Math.min(...allDates)) : now;
+    const monthsActive = Math.max(1, Math.ceil(
+      (now.getTime() - firstSessionDate.getTime()) / (1000 * 60 * 60 * 24 * 30)
+    ));
+
+    const totalRevenue = totalSessionRevenue + totalVoucherRevenue;
+    const totalCosts = monthlyRent * monthsActive;
+    const totalProfit = totalRevenue - totalCosts;
+
     return {
       totalClients: clients.length,
       sessionsThisMonth: sessionsThisMonth.length,
       hoursThisMonth,
       sessionRevenueThisMonth,
       voucherRevenueThisMonth,
-      totalRevenueThisMonth: sessionRevenueThisMonth + voucherRevenueThisMonth,
+      totalRevenueThisMonth,
       totalSessionRevenue,
+      totalRevenue,
+      profitThisMonth,
+      monthlyRent,
+      totalCosts,
+      totalProfit,
+      monthsActive,
       upcomingSessions,
       topServices,
       activeVouchers,
@@ -148,7 +180,6 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
             <div>
               <p className="text-sm text-muted-foreground">Przychód (miesiąc)</p>
               <p className="text-2xl font-display">{stats.totalRevenueThisMonth}€</p>
-              <p className="text-xs text-muted-foreground">Łącznie: {stats.totalSessionRevenue}€</p>
             </div>
           </div>
         </Card>
@@ -189,6 +220,41 @@ const AdminStats = ({ sessions, payments, clients, vouchers }: AdminStatsProps) 
           </div>
         </Card>
       </div>
+
+      {/* Profitability Card */}
+      <Card className={`p-4 ${stats.profitThisMonth >= 0 ? 'bg-gradient-to-br from-green-900/20 to-green-900/5 border-green-700/30' : 'bg-gradient-to-br from-red-900/20 to-red-900/5 border-red-700/30'}`}>
+        <div className="flex items-center gap-2 mb-3">
+          {stats.profitThisMonth >= 0 ? (
+            <TrendingUp className="h-5 w-5 text-green-400" />
+          ) : (
+            <TrendingDown className="h-5 w-5 text-red-400" />
+          )}
+          <h3 className="font-heading text-lg">Rentowność studia</h3>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <p className="text-xs text-muted-foreground">Przychód (miesiąc)</p>
+            <p className="text-lg font-display">{stats.totalRevenueThisMonth}€</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground flex items-center gap-1"><Home className="h-3 w-3" />Czynsz</p>
+            <p className="text-lg font-display text-red-400">-{stats.monthlyRent}€</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Zysk/Strata (miesiąc)</p>
+            <p className={`text-xl font-display font-bold ${stats.profitThisMonth >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+              {stats.profitThisMonth >= 0 ? '+' : ''}{stats.profitThisMonth}€
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Bilans całkowity ({stats.monthsActive} mies.)</p>
+            <p className={`text-xl font-display font-bold ${stats.totalProfit >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+              {stats.totalProfit >= 0 ? '+' : ''}{stats.totalProfit}€
+            </p>
+            <p className="text-xs text-muted-foreground">Przychód: {stats.totalRevenue}€ | Koszty: {stats.totalCosts}€</p>
+          </div>
+        </div>
+      </Card>
 
       {/* Secondary Stats */}
       <div className="grid md:grid-cols-3 gap-4">
