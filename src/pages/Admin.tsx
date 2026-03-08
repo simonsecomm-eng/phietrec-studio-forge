@@ -203,6 +203,8 @@ const Admin = () => {
           vouchers={vouchers}
         />
 
+        <MonthlyBreakdown sessions={sessions} vouchers={vouchers} />
+
         <Tabs defaultValue="clients" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 max-w-lg">
             <TabsTrigger value="clients" className="font-heading">
