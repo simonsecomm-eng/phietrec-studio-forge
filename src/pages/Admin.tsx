@@ -10,6 +10,7 @@ import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
 import SessionsTab from "@/components/Admin/SessionsTab";
 import AdminStats from "@/components/Admin/AdminStats";
+import MonthlyBreakdown from "@/components/Admin/MonthlyBreakdown";
 import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -201,6 +202,8 @@ const Admin = () => {
           clients={clients}
           vouchers={vouchers}
         />
+
+        <MonthlyBreakdown sessions={sessions} vouchers={vouchers} />
 
         <Tabs defaultValue="clients" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4 max-w-lg">
