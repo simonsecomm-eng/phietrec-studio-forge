@@ -6,9 +6,7 @@ import studioControl from "@/assets/studio-control.jpg";
 import studioWide from "@/assets/studio-wide.jpg";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
 import studioDetail2 from "@/assets/studio-detail-2.jpg";
-import studioDetail3 from "@/assets/studio-detail-3.jpg";
 import studioDetail4 from "@/assets/studio-detail-4.jpg";
-import studioDetail5 from "@/assets/studio-detail-5.jpg";
 import studioDetail6 from "@/assets/studio-detail-6.jpg";
 
 const Studio = () => {
