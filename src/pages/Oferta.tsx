@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
+import studioDetail3 from "@/assets/studio-detail-3.jpg";
 import studioDetail4 from "@/assets/studio-detail-4.jpg";
 import studioDetail5 from "@/assets/studio-detail-5.jpg";
 const Oferta = () => {
