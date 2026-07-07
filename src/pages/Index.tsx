@@ -16,6 +16,7 @@ import blogVocal from "@/assets/blog-vocal-recording.jpg";
 import projectRap from "@/assets/project-rap-album.jpg";
 import projectPodcast from "@/assets/project-podcast.jpg";
 import projectPop from "@/assets/project-pop-single.jpg";
+import piotrPhoto from "@/assets/piotr-photo.jpg";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
