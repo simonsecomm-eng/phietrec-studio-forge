@@ -125,27 +125,11 @@ const Studio = () => {
             </div>
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
-                src={studioDetail3}
-                alt="Słuchawki Audio-Technica i sprzęt nagraniowy"
-                className="w-full h-64 object-cover rounded-lg mb-4"
-              />
-              <p className="text-sm text-muted-foreground">Słuchawki i interfejs audio</p>
-            </div>
-            <div className="bg-muted rounded-lg p-4 text-center">
-              <img 
                 src={studioDetail4}
                 alt="Praca w studiu - sesja nagraniowa"
                 className="w-full h-64 object-cover rounded-lg mb-4"
               />
               <p className="text-sm text-muted-foreground">Sesja nagraniowa w trakcie</p>
-            </div>
-            <div className="bg-muted rounded-lg p-4 text-center">
-              <img 
-                src={studioDetail5}
-                alt="Kabina nagraniowa z panelami akustycznymi"
-                className="w-full h-64 object-cover rounded-lg mb-4"
-              />
-              <p className="text-sm text-muted-foreground">Kabina nagraniowa z pełnym wyposażeniem</p>
             </div>
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
