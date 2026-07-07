@@ -59,11 +59,18 @@ const Oferta = () => {
   }];
   return <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding bg-background section-with-graphics relative">
+      <section
+        className="section-padding section-with-graphics relative"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.8)), url(${studioDetail3})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}
+      >
         <BackgroundWaves variant="subtle" color="red" />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="heading-xl mb-6">Co mogę dla Ciebie zrobić</h1>
-          <p className="text-lead mb-8">
+          <h1 className="heading-xl mb-6 text-white drop-shadow-2xl">Co mogę dla Ciebie zrobić</h1>
+          <p className="text-lead mb-8 text-white/90 drop-shadow-lg">
             Od pierwszego kroku przed mikrofonem do momentu, gdy Twoja muzyka trafia na Spotify. Zajmuję się wszystkim - nagraniem, obróbką, masteringiem, grafiką. Nie musisz szukać pięciu różnych osób. To wszystko robię tutaj, w PhietRec.
           </p>
         </div>
