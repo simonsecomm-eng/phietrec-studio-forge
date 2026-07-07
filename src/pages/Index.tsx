@@ -16,6 +16,7 @@ import blogVocal from "@/assets/blog-vocal-recording.jpg";
 import projectRap from "@/assets/project-rap-album.jpg";
 import projectPodcast from "@/assets/project-podcast.jpg";
 import projectPop from "@/assets/project-pop-single.jpg";
+import piotrPhoto from "@/assets/piotr-photo.jpg";
 import { useInView } from "@/hooks/useInView";
 
 const Index = () => {
@@ -264,6 +265,34 @@ const Index = () => {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Piotr Section */}
+      <section className="section-padding bg-background section-with-graphics relative distressed">
+        <BackgroundWaves variant="subtle" color="black" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="rounded-2xl overflow-hidden shadow-elegant">
+              <img
+                src={piotrPhoto}
+                alt="Piotr Szymczak - realizator dźwięku w studiu PhietRec"
+                className="w-full h-[500px] object-cover"
+              />
+            </div>
+            <div>
+              <h2 className="heading-lg mb-6">// POZNAJ PIOTRA</h2>
+              <p className="text-lead mb-6 text-muted-foreground">
+                Cześć, jestem Piotr - założyciel i realizator dźwięku w PhietRec. Prowadzę Cię przez cały proces nagrania od pierwszego pomysłu aż po gotowy master. Robię to, co kocham i wiem, że to słychać w każdym projekcie.
+              </p>
+              <Button asChild variant="default" className="cta-primary">
+                <Link to="/o-nas">
+                  Poznaj moją historię
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
