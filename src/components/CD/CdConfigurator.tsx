@@ -143,7 +143,7 @@ const CdConfigurator = ({ product }: CdConfiguratorProps) => {
 
         <div className="bg-card border border-border rounded-xl p-6 space-y-4">
           <h3 className="text-lg font-heading uppercase tracking-wider">
-            <span className="text-primary mr-2">3.</span> Twoje dane
+            <span className="text-primary mr-2">2.</span> Twoje dane
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
