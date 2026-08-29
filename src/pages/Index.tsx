@@ -357,6 +357,48 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Produkcja CD Section */}
+      <section className="section-padding bg-background relative overflow-hidden">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center mb-10">
+            <Badge className="mb-4 bg-primary text-primary-foreground uppercase tracking-widest">
+              Nowość
+            </Badge>
+            <h2 className="heading-lg mb-4">Wydaj muzykę na płycie</h2>
+            <p className="text-lead max-w-2xl mx-auto">
+              Poza nagraniem i masteringiem zamówisz u mnie fizyczne wydawnictwo:
+              tłoczenie i nagrywanie płyt CD, DigiPaki, koperty, booklety,
+              opakowania winylowe oraz pendrivy z Twoim albumem.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {[
+              { title: "Płyty CD", desc: "Nagrywane lub tłoczone, z nadrukiem w pełnym kolorze." },
+              { title: "DigiPaki i UniPaki", desc: "Kartonowe opakowania na 1-3 płyty, z bookletem." },
+              { title: "Winyl i koperty", desc: "Koperty 7\", 10\", 12\" oraz labele na płyty." },
+              { title: "Pendrive", desc: "Album na nośniku USB w Penpaku lub futerale." },
+            ].map((item) => (
+              <div key={item.title} className="service-card text-left hover-lift">
+                <h3 className="text-lg font-heading uppercase tracking-wider mb-2 text-foreground">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            <Button asChild className="cta-primary">
+              <Link to="/produkcja-cd">
+                Sprawdź produkcję płyt <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+
+
 
       {/* Recent Projects Section - TEMPORARILY HIDDEN */}
       {false && (
