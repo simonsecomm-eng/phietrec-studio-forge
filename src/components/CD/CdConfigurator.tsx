@@ -1,39 +1,23 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ShoppingCart, Loader2 } from "lucide-react";
-import {
-  CD_PRODUCTS,
-  CD_CATEGORIES,
-  unitPriceFor,
-  totalFor,
-} from "@/data/cdPricing";
+import { CdProduct, unitPriceFor, totalFor } from "@/data/cdPricing";
 
 const eur = (v: number) =>
   new Intl.NumberFormat("pl-PL", { style: "currency", currency: "EUR" }).format(v);
 
-const CdConfigurator = () => {
+interface CdConfiguratorProps {
+  product: CdProduct;
+}
+
+const CdConfigurator = ({ product }: CdConfiguratorProps) => {
   const { toast } = useToast();
-  const [category, setCategory] = useState(CD_CATEGORIES[0]);
-  const productsInCategory = useMemo(
-    () => CD_PRODUCTS.filter((p) => p.category === category),
-    [category]
-  );
-  const [productId, setProductId] = useState(productsInCategory[0].id);
-  const product =
-    CD_PRODUCTS.find((p) => p.id === productId) ?? productsInCategory[0];
   const [quantity, setQuantity] = useState<number>(product.tiers[0].from);
 
   const [form, setForm] = useState({
@@ -50,18 +34,6 @@ const CdConfigurator = () => {
   const total = totalFor(product, quantity);
   const minQty = product.tiers[0].from;
 
-  const handleCategory = (value: string) => {
-    setCategory(value);
-    const first = CD_PRODUCTS.find((p) => p.category === value)!;
-    setProductId(first.id);
-    setQuantity(first.tiers[0].from);
-  };
-
-  const handleProduct = (value: string) => {
-    setProductId(value);
-    const p = CD_PRODUCTS.find((x) => x.id === value)!;
-    setQuantity(p.tiers[0].from);
-  };
 
   const handleOrder = async () => {
     if (!total || !unit) return;
@@ -123,46 +95,9 @@ const CdConfigurator = () => {
       <div className="lg:col-span-2 space-y-8">
         <div className="bg-card border border-border rounded-xl p-6">
           <h3 className="text-lg font-heading uppercase tracking-wider mb-4">
-            <span className="text-primary mr-2">1.</span> Parametry
+            <span className="text-primary mr-2">1.</span> Nakład
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label>Kategoria</Label>
-              <Select value={category} onValueChange={handleCategory}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CD_CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {c}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Produkt</Label>
-              <Select value={productId} onValueChange={handleProduct}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {productsInCategory.map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </div>
 
-        <div className="bg-card border border-border rounded-xl p-6">
-          <h3 className="text-lg font-heading uppercase tracking-wider mb-4">
-            <span className="text-primary mr-2">2.</span> Nakład
-          </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
             {product.tiers.map((t) => {
               const active = quantity >= t.from && quantity <= t.to;
@@ -208,7 +143,7 @@ const CdConfigurator = () => {
 
         <div className="bg-card border border-border rounded-xl p-6 space-y-4">
           <h3 className="text-lg font-heading uppercase tracking-wider">
-            <span className="text-primary mr-2">3.</span> Twoje dane
+            <span className="text-primary mr-2">2.</span> Twoje dane
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>

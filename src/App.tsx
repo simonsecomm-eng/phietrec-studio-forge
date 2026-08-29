@@ -24,6 +24,7 @@ import AdminSetup from "./pages/AdminSetup";
 import Voucher from "./pages/Voucher";
 import ProdukcjaCD from "./pages/ProdukcjaCD";
 import ProdukcjaCDSukces from "./pages/ProdukcjaCDSukces";
+import ProduktCD from "./pages/ProduktCD";
 import VoucherSuccess from "./pages/VoucherSuccess";
 
 const queryClient = new QueryClient();
@@ -57,6 +58,7 @@ const App = () => (
             <Route path="/polityka-prywatnosci" element={<PolitykaPrywatnosci />} />
             <Route path="/produkcja-cd" element={<ProdukcjaCD />} />
             <Route path="/produkcja-cd/sukces" element={<ProdukcjaCDSukces />} />
+            <Route path="/produkcja-cd/:productId" element={<ProduktCD />} />
 
             <Route path="/voucher" element={<Voucher />} />
             <Route path="/voucher/sukces" element={<VoucherSuccess />} />
