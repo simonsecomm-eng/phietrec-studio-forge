@@ -23,6 +23,7 @@ import Admin from "./pages/Admin";
 import AdminSetup from "./pages/AdminSetup";
 import Voucher from "./pages/Voucher";
 import ProdukcjaCD from "./pages/ProdukcjaCD";
+import ProdukcjaCDSukces from "./pages/ProdukcjaCDSukces";
 import VoucherSuccess from "./pages/VoucherSuccess";
 
 const queryClient = new QueryClient();
