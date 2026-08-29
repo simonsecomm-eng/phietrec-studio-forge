@@ -12,7 +12,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
-import CdConfigurator from "@/components/CD/CdConfigurator";
+import { CD_PRODUCTS, CD_CATEGORIES } from "@/data/cdPricing";
+import { getCategoryMeta } from "@/data/cdProductMeta";
 import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
 
