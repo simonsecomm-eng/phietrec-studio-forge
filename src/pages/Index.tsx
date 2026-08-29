@@ -182,13 +182,26 @@ const Index = () => {
               </div>
             </div>
 
-            {/* Right side - Booking Calendar */}
-            <div className={`transition-all duration-1000 delay-800 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+            {/* Right side - Booking Calendar (desktop only) */}
+            <div className={`hidden lg:block transition-all duration-1000 delay-800 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
               <BookingCalendar />
             </div>
           </div>
         </div>
       </section>
+
+      {/* Booking Calendar - mobile / tablet */}
+      <section className="lg:hidden section-padding bg-secondary">
+        <div className="max-w-xl mx-auto">
+          <h2 className="heading-md text-white text-center">Zarezerwuj termin</h2>
+          <p className="text-lead mx-auto text-center text-white/70 mb-8">
+            Wybierz dzień i godzinę - resztę ustalimy w formularzu.
+          </p>
+          <BookingCalendar />
+        </div>
+      </section>
+
+
 
       {/* Services Section */}
       <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics relative distressed" style={{ background: 'var(--gradient-dark)' }}>
