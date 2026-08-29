@@ -124,31 +124,36 @@
 @layer components {
   /* Hero section with background image */
   .hero-section {
-    @apply bg-gradient-to-br from-background to-secondary min-h-screen flex items-center relative overflow-hidden;
+    @apply bg-gradient-to-br from-background to-secondary min-h-[100dvh] flex items-center relative overflow-hidden py-24;
+  }
+
+  /* Subpage hero */
+  .page-hero {
+    @apply relative overflow-hidden px-4 md:px-8 lg:px-16 py-20 md:py-28;
   }
 
   /* Service cards */
   .service-card {
-    @apply bg-card border border-border rounded-md p-6 transition-all duration-300 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1;
+    @apply bg-card border border-border rounded-md p-6 transition-[transform,box-shadow,border-color] duration-300 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1;
   }
 
   /* Price tiles */
   .price-tile {
-    @apply bg-card border-2 border-border rounded-lg p-8 text-center transition-all duration-300 hover:border-primary hover:shadow-[var(--shadow-red)];
+    @apply bg-card border-2 border-border rounded-lg p-8 text-center transition-[transform,box-shadow,border-color] duration-300 hover:border-primary hover:shadow-[var(--shadow-red)];
   }
 
   /* CTA buttons */
   .cta-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-md font-semibold transition-all duration-200 shadow-[var(--shadow-red)];
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-md font-semibold transition-[background-color,transform,box-shadow] duration-200 shadow-[var(--shadow-red)] active:scale-[0.97];
   }
 
   .cta-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 rounded-md font-semibold transition-all duration-200;
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 rounded-md font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.97];
   }
 
   /* Section spacing */
   .section-padding {
-    @apply py-16 px-4 md:px-8 lg:px-16;
+    @apply py-20 md:py-28 px-4 md:px-8 lg:px-16;
   }
 
   /* Grid layouts */
@@ -162,23 +167,44 @@
 
   /* Typography - Street Style */
   .heading-xl {
-    @apply text-5xl md:text-6xl lg:text-7xl font-display text-foreground leading-none tracking-wide;
-    text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
-    transform: rotate(-2deg);
+    @apply text-4xl md:text-5xl lg:text-6xl font-display text-foreground tracking-wide;
+    line-height: 1.08;
+    padding-bottom: 0.12em;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+    transform: rotate(-1.5deg);
+    text-wrap: balance;
   }
 
   .heading-lg {
-    @apply text-4xl md:text-5xl font-heading uppercase text-foreground mb-4 tracking-widest;
-    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+    @apply text-3xl md:text-4xl lg:text-5xl font-heading uppercase text-foreground mb-4 tracking-widest;
+    line-height: 1.15;
+    padding-bottom: 0.08em;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    text-wrap: balance;
   }
 
   .heading-md {
-    @apply text-3xl md:text-4xl font-heading uppercase text-foreground mb-3 tracking-wider;
+    @apply text-2xl md:text-3xl lg:text-4xl font-heading uppercase text-foreground mb-3 tracking-wider;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .text-lead {
     @apply text-base md:text-lg font-body text-muted-foreground leading-relaxed tracking-wide;
+    max-width: 68ch;
+    text-wrap: pretty;
   }
+
+  .text-lead.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Numeric data */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
 
   /* Street Style Effects */
   .distressed {

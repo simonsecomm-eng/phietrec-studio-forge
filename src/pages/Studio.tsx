@@ -83,14 +83,15 @@ const Studio = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="section-padding bg-background">
+      <section className="page-hero bg-secondary">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="heading-xl mb-6">Studio i sprzęt</h1>
-          <p className="text-lead mb-8">
-            To tu powstają Twoje nagrania. Każdy element studia - od mikrofonów po akustykę - wybrałem z myślą o tym, żeby Twój głos brzmiał najlepiej jak to możliwe. Przygotowałem przestrzeń, w której czujesz się swobodnie i możesz skupić się na tym, co najważniejsze - na muzyce.
+          <h1 className="heading-xl mb-6 text-white">Studio i sprzęt</h1>
+          <p className="text-lead mx-auto text-white/80">
+            To tu powstają Twoje nagrania. Każdy element studia - od mikrofonów po akustykę - wybrałem z myślą o tym, żeby Twój głos brzmiał najlepiej jak to możliwe.
           </p>
         </div>
       </section>
+
 
       {/* Acoustics */}
       <section className="section-padding bg-secondary">
@@ -106,7 +107,7 @@ const Studio = () => {
           </div>
           
           {/* Studio Images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
                 src={studioDetail1}

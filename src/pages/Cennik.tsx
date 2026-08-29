@@ -151,24 +151,24 @@ const Cennik = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section ref={heroRef} className="section-padding bg-background overflow-hidden">
+      <section ref={heroRef} className="page-hero bg-secondary overflow-hidden">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="heading-xl mb-6 animate-fade-up">Cennik</h1>
-          <p className="text-lead mb-8 animate-fade-up stagger-delay-1">
+          <h1 className="heading-xl mb-6 text-white animate-fade-up">Cennik</h1>
+          <p className="text-lead mx-auto text-white/80 animate-fade-up stagger-delay-1">
             Przejrzyste ceny bez ukrytych kosztów. Wszystkie kwoty w euro brutto.
           </p>
         </div>
       </section>
 
       {/* Session Prices */}
-      <section ref={sessionsRef} className="section-padding bg-secondary overflow-hidden">
+      <section ref={sessionsRef} className="section-padding bg-background overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Sesje nagraniowe</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Sesje nagraniowe</h2>
+          <div className="flex flex-wrap justify-center gap-6">
             {sessionPrices.map((item, index) => (
-              <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
+              <div key={index} className={`w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
                 <h3 className="text-xl font-semibold text-foreground mb-2">{item.name}</h3>
-                <div className="text-2xl font-bold text-primary mb-3">{item.price}</div>
+                <div className="text-2xl font-bold text-primary mb-3 num">{item.price}</div>
                 <p className="text-sm text-muted-foreground">{item.description}</p>
               </div>
             ))}
@@ -180,16 +180,18 @@ const Cennik = () => {
           </div>
           <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/20 animate-fade-up stagger-delay-5">
             <p className="text-sm text-foreground text-center">
-              💡 <strong>Typowe sesje trwają 2-4 godziny</strong> - tak prawie nikt nie przychodzi na godzinę. Rozważ pakiety oszczędnościowe!
+              <strong>Typowe sesje trwają 2-4 godziny</strong> - prawie nikt nie przychodzi na jedną godzinę. Rozważ pakiety oszczędnościowe.
             </p>
           </div>
         </div>
       </section>
 
+
       {/* Packages */}
-      <section ref={packagesRef} className="section-padding bg-background overflow-hidden">
+      <section ref={packagesRef} className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Pakiety</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Pakiety</h2>
+
           <div className="grid-pricing">
             {packages.map((pkg, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
@@ -209,9 +211,10 @@ const Cennik = () => {
       </section>
 
       {/* Subscriptions */}
-      <section className="section-padding bg-secondary overflow-hidden">
+      <section className="section-padding bg-background overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Abonamenty</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Abonamenty</h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {subscriptions.map((sub, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
@@ -231,15 +234,16 @@ const Cennik = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="section-padding bg-background overflow-hidden">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Usługi dodatkowe</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Usługi dodatkowe</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {additionalServices.map((service, index) => (
               <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-semibold text-foreground">{service.service}</h3>
-                  <span className="text-xl font-bold text-primary">{service.price}</span>
+                  <span className="text-xl font-bold text-primary num">{service.price}</span>
+
                 </div>
                 <p className="text-muted-foreground text-sm">{service.description}</p>
               </div>
