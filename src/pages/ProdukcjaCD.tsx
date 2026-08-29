@@ -8,67 +8,6 @@ import { getCategoryMeta } from "@/data/cdProductMeta";
 import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
 
-const categories = [
-  {
-    icon: Disc3,
-    title: "Płyty CD, DVD i Blu-ray",
-    description:
-      "Nagrywanie płyt z nadrukiem (od pojedynczych sztuk) oraz tłoczenie przy większych nakładach. Nadruk w pełnym kolorze bezpośrednio na płycie.",
-    items: [
-      "Płyty nagrywane z nadrukiem",
-      "Płyty tłoczone z nadrukiem",
-      "Zestawy: płyta + koperta",
-    ],
-  },
-  {
-    icon: Package,
-    title: "DigiPaki i UniPaki",
-    description:
-      "Kartonowe opakowania jedno- i dwułamowe na 1, 2 lub 3 płyty. Z kieszeniami, nacięciem na booklet, w wersji CD i DVD.",
-    items: [
-      "DigiPaki CD4P / CD6P",
-      "UniPaki CD4P / CD6P",
-      "DigiPaki i UniPaki DVD4P / DVD6P",
-    ],
-  },
-  {
-    icon: Layers,
-    title: "Koperty i opakowania winylowe",
-    description:
-      "Koperty kartonowe na CD (standard, z klapką, na 2 płyty) oraz komplet opakowań i labeli do winyli 7\", 10\" i 12\".",
-    items: [
-      "Koperty CD standard i z klapką",
-      "Koperty winyl 7\" / 10\" / 12\"",
-      "Labele (etykiety) na winyl",
-    ],
-  },
-  {
-    icon: BookOpen,
-    title: "Poligrafia i książeczki",
-    description:
-      "Booklety, książeczki do opakowań kartonowych, poligrafia do pudełek plastikowych oraz DigiBooki w twardej oprawie.",
-    items: [
-      "Książeczki i booklety",
-      "Poligrafia do pudełek jewel case",
-      "DigiBooki",
-    ],
-  },
-  {
-    icon: Usb,
-    title: "Muzyka na pendrive",
-    description:
-      "Album na nośniku USB - pendrive z Twoim nagraniem, w opakowaniu Penpack, Woodpack lub futerale.",
-    items: ["Pendrivy z nadrukiem", "Penpaki i Woodpaki", "Gniazda piankowe"],
-  },
-  {
-    icon: Sparkles,
-    title: "Wersje ekologiczne i premium",
-    description:
-      "EcoDigiPaki z kartonu z recyklingu, futerały Music Box oraz uszlachetnienia: folia mat, soft touch, lakier UV, hot-stamping.",
-    items: ["EcoDigiPaki", "Futerały Music Box", "Uszlachetnienia druku"],
-  },
-];
-
 const steps = [
   {
     step: "1",
