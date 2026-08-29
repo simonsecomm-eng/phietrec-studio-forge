@@ -7,6 +7,7 @@ const Footer = () => {
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
+    { name: "Produkcja CD", href: "/produkcja-cd" },
     { name: "O nas", href: "/o-nas" },
     { name: "Kontakt", href: "/kontakt" },
   ];
