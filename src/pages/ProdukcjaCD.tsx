@@ -158,7 +158,7 @@ const ProdukcjaCD = () => {
             {categories.map((cat, index) => (
               <div
                 key={cat.title}
-                className={`service-card graffiti-border transition-all duration-700 hover:-translate-y-2 ${
+                className={`service-card graffiti-border text-left transition-all duration-700 hover:-translate-y-2 ${
                   catInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{ transitionDelay: `${index * 80}ms` }}
