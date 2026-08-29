@@ -99,17 +99,8 @@ const Oferta = () => {
       {/* Studio Photos */}
       <section className="section-padding bg-background">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">TAK TO WYGLĄDA...
+          <h2 className="heading-lg text-center mb-12">Tak to wygląda</h2>
 
-
-
-
-
-
-
-
-
-          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="relative h-80 overflow-hidden rounded-lg">
               <img src={studioDetail1} alt="Sprzęt studyjny PhietRec" className="w-full h-full object-cover" />
@@ -123,6 +114,33 @@ const Oferta = () => {
           </div>
         </div>
       </section>
+
+      {/* Produkcja CD */}
+      <section className="section-padding bg-secondary relative overflow-hidden">
+        <BackgroundWaves variant="subtle" color="red" />
+        <div className="max-w-5xl mx-auto relative z-10 text-center">
+          <span className="inline-block mb-4 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-heading uppercase tracking-widest">
+            Nowość
+          </span>
+          <h2 className="heading-lg mb-4 text-white">Wydaj swoją muzykę fizycznie</h2>
+          <p className="text-lead text-white/80 mb-8 max-w-2xl mx-auto">
+            Nagranie to nie koniec. Zamówisz u mnie tłoczenie i nagrywanie płyt CD,
+            DigiPaki, koperty, booklety, opakowania winylowe i pendrivy z Twoim albumem.
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 text-left">
+            {["Płyty CD z nadrukiem", "DigiPaki i UniPaki", "Koperty i winyle", "Muzyka na pendrive"].map((item) => (
+              <div key={item} className="bg-background/10 border border-white/20 rounded-lg p-4 text-sm text-white">
+                {item}
+              </div>
+            ))}
+          </div>
+          <Button asChild className="cta-primary">
+            <Link to="/produkcja-cd">Zobacz produkcję płyt</Link>
+          </Button>
+        </div>
+      </section>
+
+
 
       {/* How We Work */}
       <section ref={workflowRef as React.RefObject<HTMLElement>} className="section-padding bg-secondary section-with-graphics relative">

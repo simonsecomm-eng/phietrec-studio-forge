@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Gift } from "lucide-react";
+import { Menu, X, Phone, Gift, Disc3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import phietrecLogo from "@/assets/phietrec-logo-header.png";
@@ -41,6 +41,7 @@ const Header = () => {
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
     { name: "Studio", href: "/studio" },
+    { name: "Produkcja CD", href: "/produkcja-cd", icon: Disc3 },
     { name: "O mnie", href: "/o-nas" },
     { name: "Voucher", href: "/voucher", icon: Gift },
   ];
