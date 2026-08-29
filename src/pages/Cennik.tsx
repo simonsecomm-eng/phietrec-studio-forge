@@ -211,9 +211,10 @@ const Cennik = () => {
       </section>
 
       {/* Subscriptions */}
-      <section className="section-padding bg-secondary overflow-hidden">
+      <section className="section-padding bg-background overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Abonamenty</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Abonamenty</h2>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {subscriptions.map((sub, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
