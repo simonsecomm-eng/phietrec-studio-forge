@@ -1,39 +1,23 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ShoppingCart, Loader2 } from "lucide-react";
-import {
-  CD_PRODUCTS,
-  CD_CATEGORIES,
-  unitPriceFor,
-  totalFor,
-} from "@/data/cdPricing";
+import { CdProduct, unitPriceFor, totalFor } from "@/data/cdPricing";
 
 const eur = (v: number) =>
   new Intl.NumberFormat("pl-PL", { style: "currency", currency: "EUR" }).format(v);
 
-const CdConfigurator = () => {
+interface CdConfiguratorProps {
+  product: CdProduct;
+}
+
+const CdConfigurator = ({ product }: CdConfiguratorProps) => {
   const { toast } = useToast();
-  const [category, setCategory] = useState(CD_CATEGORIES[0]);
-  const productsInCategory = useMemo(
-    () => CD_PRODUCTS.filter((p) => p.category === category),
-    [category]
-  );
-  const [productId, setProductId] = useState(productsInCategory[0].id);
-  const product =
-    CD_PRODUCTS.find((p) => p.id === productId) ?? productsInCategory[0];
   const [quantity, setQuantity] = useState<number>(product.tiers[0].from);
 
   const [form, setForm] = useState({
@@ -50,18 +34,6 @@ const CdConfigurator = () => {
   const total = totalFor(product, quantity);
   const minQty = product.tiers[0].from;
 
-  const handleCategory = (value: string) => {
-    setCategory(value);
-    const first = CD_PRODUCTS.find((p) => p.category === value)!;
-    setProductId(first.id);
-    setQuantity(first.tiers[0].from);
-  };
-
-  const handleProduct = (value: string) => {
-    setProductId(value);
-    const p = CD_PRODUCTS.find((x) => x.id === value)!;
-    setQuantity(p.tiers[0].from);
-  };
 
   const handleOrder = async () => {
     if (!total || !unit) return;
