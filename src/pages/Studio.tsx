@@ -107,7 +107,7 @@ const Studio = () => {
           </div>
           
           {/* Studio Images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-muted rounded-lg p-4 text-center">
               <img 
                 src={studioDetail1}
