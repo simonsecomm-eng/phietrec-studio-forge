@@ -1,16 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Disc3,
-  Package,
-  BookOpen,
-  Usb,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { CD_PRODUCTS, CD_CATEGORIES } from "@/data/cdPricing";
 import { getCategoryMeta } from "@/data/cdProductMeta";
