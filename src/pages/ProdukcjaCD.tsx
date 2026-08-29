@@ -146,51 +146,6 @@ const ProdukcjaCD = () => {
         </div>
       </section>
 
-      {/* Categories */}
-      <section
-        ref={catRef as React.RefObject<HTMLElement>}
-        className="section-padding bg-background"
-      >
-        <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-4">Co mogę dla Ciebie wyprodukować</h2>
-          <p className="text-lead text-center max-w-2xl mx-auto mb-12">
-            Od pojedynczej płyty demo po pełny nakład albumu w DigiPaku.
-            Nakłady już od kilku sztuk.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map((cat, index) => (
-              <div
-                key={cat.title}
-                className={`service-card graffiti-border text-left transition-all duration-700 hover:-translate-y-2 ${
-                  catInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="p-2 bg-primary/10 rounded-lg graffiti-border">
-                    <cat.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-heading uppercase tracking-wider text-foreground">
-                    {cat.title}
-                  </h3>
-                </div>
-                <p className="text-muted-foreground font-body leading-relaxed mb-4">
-                  {cat.description}
-                </p>
-                <ul className="space-y-2">
-                  {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Katalog produktów */}
       <section id="kalkulator" className="section-padding bg-muted/30">
         <div className="max-w-7xl mx-auto">
