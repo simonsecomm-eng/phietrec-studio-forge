@@ -188,9 +188,10 @@ const Cennik = () => {
 
 
       {/* Packages */}
-      <section ref={packagesRef} className="section-padding bg-background overflow-hidden">
+      <section ref={packagesRef} className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Pakiety</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Pakiety</h2>
+
           <div className="grid-pricing">
             {packages.map((pkg, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
