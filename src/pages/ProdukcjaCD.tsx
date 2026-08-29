@@ -190,17 +190,72 @@ const ProdukcjaCD = () => {
         </div>
       </section>
 
-      {/* Konfigurator / kalkulator */}
+      {/* Katalog produktów */}
       <section id="kalkulator" className="section-padding bg-muted/30">
         <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-4">Wyceń i zamów online</h2>
+          <h2 className="heading-lg text-center mb-4">Wybierz produkt i zamów</h2>
           <p className="text-lead text-center max-w-2xl mx-auto mb-12">
-            Wybierz produkt i nakład - cena wyliczy się automatycznie. Zamówienie
-            opłacisz od razu kartą, a ja zajmę się resztą.
+            Kliknij produkt, żeby zobaczyć opis, ceny przy różnych nakładach i
+            zamówić online.
           </p>
-          <CdConfigurator />
+          {CD_CATEGORIES.map((cat) => {
+            const meta = getCategoryMeta(cat);
+            const items = CD_PRODUCTS.filter((p) => p.category === cat);
+            return (
+              <div key={cat} className="mb-14 last:mb-0">
+                <h3 className="text-xl font-heading uppercase tracking-wider mb-6">
+                  {cat}
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((p) => {
+                    const from = Math.min(...p.tiers.map((t) => t.unit));
+                    return (
+                      <Link
+                        key={p.id}
+                        to={`/produkcja-cd/${p.id}`}
+                        className="group bg-card border border-border rounded-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-xl active:scale-[0.98]"
+                      >
+                        <img
+                          src={meta.image}
+                          alt={p.name}
+                          width={1024}
+                          height={768}
+                          loading="lazy"
+                          className="w-full h-40 object-cover"
+                        />
+                        <div className="p-5 flex flex-col flex-1">
+                          <h4 className="font-semibold mb-2 text-balance group-hover:text-primary transition-colors">
+                            {p.name}
+                          </h4>
+                          <p className="text-sm text-muted-foreground mb-4">
+                            Od {p.tiers[0].from} szt.
+                          </p>
+                          <div className="mt-auto flex items-baseline justify-between">
+                            <span className="text-xs text-muted-foreground">
+                              już od
+                            </span>
+                            <span className="text-xl font-bold text-primary tabular-nums">
+                              {new Intl.NumberFormat("pl-PL", {
+                                style: "currency",
+                                currency: "EUR",
+                              }).format(from)}
+                              <span className="text-xs text-muted-foreground font-normal">
+                                {" "}
+                                / szt.
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
+
 
 
 
