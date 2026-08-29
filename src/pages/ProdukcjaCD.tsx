@@ -1,82 +1,12 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Disc3,
-  Package,
-  BookOpen,
-  Usb,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { CD_PRODUCTS, CD_CATEGORIES } from "@/data/cdPricing";
 import { getCategoryMeta } from "@/data/cdProductMeta";
 import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
-
-const categories = [
-  {
-    icon: Disc3,
-    title: "Płyty CD, DVD i Blu-ray",
-    description:
-      "Nagrywanie płyt z nadrukiem (od pojedynczych sztuk) oraz tłoczenie przy większych nakładach. Nadruk w pełnym kolorze bezpośrednio na płycie.",
-    items: [
-      "Płyty nagrywane z nadrukiem",
-      "Płyty tłoczone z nadrukiem",
-      "Zestawy: płyta + koperta",
-    ],
-  },
-  {
-    icon: Package,
-    title: "DigiPaki i UniPaki",
-    description:
-      "Kartonowe opakowania jedno- i dwułamowe na 1, 2 lub 3 płyty. Z kieszeniami, nacięciem na booklet, w wersji CD i DVD.",
-    items: [
-      "DigiPaki CD4P / CD6P",
-      "UniPaki CD4P / CD6P",
-      "DigiPaki i UniPaki DVD4P / DVD6P",
-    ],
-  },
-  {
-    icon: Layers,
-    title: "Koperty i opakowania winylowe",
-    description:
-      "Koperty kartonowe na CD (standard, z klapką, na 2 płyty) oraz komplet opakowań i labeli do winyli 7\", 10\" i 12\".",
-    items: [
-      "Koperty CD standard i z klapką",
-      "Koperty winyl 7\" / 10\" / 12\"",
-      "Labele (etykiety) na winyl",
-    ],
-  },
-  {
-    icon: BookOpen,
-    title: "Poligrafia i książeczki",
-    description:
-      "Booklety, książeczki do opakowań kartonowych, poligrafia do pudełek plastikowych oraz DigiBooki w twardej oprawie.",
-    items: [
-      "Książeczki i booklety",
-      "Poligrafia do pudełek jewel case",
-      "DigiBooki",
-    ],
-  },
-  {
-    icon: Usb,
-    title: "Muzyka na pendrive",
-    description:
-      "Album na nośniku USB - pendrive z Twoim nagraniem, w opakowaniu Penpack, Woodpack lub futerale.",
-    items: ["Pendrivy z nadrukiem", "Penpaki i Woodpaki", "Gniazda piankowe"],
-  },
-  {
-    icon: Sparkles,
-    title: "Wersje ekologiczne i premium",
-    description:
-      "EcoDigiPaki z kartonu z recyklingu, futerały Music Box oraz uszlachetnienia: folia mat, soft touch, lakier UV, hot-stamping.",
-    items: ["EcoDigiPaki", "Futerały Music Box", "Uszlachetnienia druku"],
-  },
-];
 
 const steps = [
   {
@@ -106,7 +36,6 @@ const steps = [
 ];
 
 const ProdukcjaCD = () => {
-  const [catRef, catInView] = useInView({ threshold: 0.1 });
   const [stepRef, stepInView] = useInView({ threshold: 0.1 });
 
   return (
@@ -142,51 +71,6 @@ const ProdukcjaCD = () => {
             <Button asChild variant="outline" className="cta-outline">
               <Link to="/oferta">Zobacz pełną ofertę</Link>
             </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section
-        ref={catRef as React.RefObject<HTMLElement>}
-        className="section-padding bg-background"
-      >
-        <div className="max-w-7xl mx-auto">
-          <h2 className="heading-lg text-center mb-4">Co mogę dla Ciebie wyprodukować</h2>
-          <p className="text-lead text-center max-w-2xl mx-auto mb-12">
-            Od pojedynczej płyty demo po pełny nakład albumu w DigiPaku.
-            Nakłady już od kilku sztuk.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map((cat, index) => (
-              <div
-                key={cat.title}
-                className={`service-card graffiti-border text-left transition-all duration-700 hover:-translate-y-2 ${
-                  catInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: `${index * 80}ms` }}
-              >
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="p-2 bg-primary/10 rounded-lg graffiti-border">
-                    <cat.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-heading uppercase tracking-wider text-foreground">
-                    {cat.title}
-                  </h3>
-                </div>
-                <p className="text-muted-foreground font-body leading-relaxed mb-4">
-                  {cat.description}
-                </p>
-                <ul className="space-y-2">
-                  {cat.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
         </div>
       </section>
