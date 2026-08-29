@@ -36,7 +36,6 @@ const steps = [
 ];
 
 const ProdukcjaCD = () => {
-  const [catRef, catInView] = useInView({ threshold: 0.1 });
   const [stepRef, stepInView] = useInView({ threshold: 0.1 });
 
   return (
