@@ -135,8 +135,9 @@ const ProdukcjaCD = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild className="cta-primary">
-              <Link to="/kontakt">Wyceń swoje wydawnictwo</Link>
+              <a href="#kalkulator">Wyceń i zamów online</a>
             </Button>
+
             <Button asChild variant="outline" className="cta-outline">
               <Link to="/oferta">Zobacz pełną ofertę</Link>
             </Button>
