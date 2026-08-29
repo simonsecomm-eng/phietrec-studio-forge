@@ -57,6 +57,7 @@ const App = () => (
             <Route path="/polityka-prywatnosci" element={<PolitykaPrywatnosci />} />
             <Route path="/produkcja-cd" element={<ProdukcjaCD />} />
             <Route path="/produkcja-cd/sukces" element={<ProdukcjaCDSukces />} />
+            <Route path="/produkcja-cd/:productId" element={<ProduktCD />} />
 
             <Route path="/voucher" element={<Voucher />} />
             <Route path="/voucher/sukces" element={<VoucherSuccess />} />
