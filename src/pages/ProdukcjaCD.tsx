@@ -188,6 +188,20 @@ const ProdukcjaCD = () => {
         </div>
       </section>
 
+      {/* Konfigurator / kalkulator */}
+      <section id="kalkulator" className="section-padding bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="heading-lg text-center mb-4">Wyceń i zamów online</h2>
+          <p className="text-lead text-center max-w-2xl mx-auto mb-12">
+            Wybierz produkt i nakład - cena wyliczy się automatycznie. Zamówienie
+            opłacisz od razu kartą, a ja zajmę się resztą.
+          </p>
+          <CdConfigurator />
+        </div>
+      </section>
+
+
+
       {/* Process */}
       <section
         ref={stepRef as React.RefObject<HTMLElement>}
