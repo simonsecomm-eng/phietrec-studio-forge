@@ -234,15 +234,16 @@ const Cennik = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="section-padding bg-background overflow-hidden">
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Usługi dodatkowe</h2>
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Usługi dodatkowe</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {additionalServices.map((service, index) => (
               <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-lg font-semibold text-foreground">{service.service}</h3>
-                  <span className="text-xl font-bold text-primary">{service.price}</span>
+                  <span className="text-xl font-bold text-primary num">{service.price}</span>
+
                 </div>
                 <p className="text-muted-foreground text-sm">{service.description}</p>
               </div>
