@@ -24,6 +24,7 @@ import AdminSetup from "./pages/AdminSetup";
 import Voucher from "./pages/Voucher";
 import ProdukcjaCD from "./pages/ProdukcjaCD";
 import ProdukcjaCDSukces from "./pages/ProdukcjaCDSukces";
+import ProduktCD from "./pages/ProduktCD";
 import VoucherSuccess from "./pages/VoucherSuccess";
 
 const queryClient = new QueryClient();
