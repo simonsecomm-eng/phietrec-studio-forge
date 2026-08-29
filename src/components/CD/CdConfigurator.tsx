@@ -95,46 +95,9 @@ const CdConfigurator = ({ product }: CdConfiguratorProps) => {
       <div className="lg:col-span-2 space-y-8">
         <div className="bg-card border border-border rounded-xl p-6">
           <h3 className="text-lg font-heading uppercase tracking-wider mb-4">
-            <span className="text-primary mr-2">1.</span> Parametry
+            <span className="text-primary mr-2">1.</span> Nakład
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <Label>Kategoria</Label>
-              <Select value={category} onValueChange={handleCategory}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CD_CATEGORIES.map((c) => (
-                    <SelectItem key={c} value={c}>
-                      {c}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Produkt</Label>
-              <Select value={productId} onValueChange={handleProduct}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {productsInCategory.map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </div>
 
-        <div className="bg-card border border-border rounded-xl p-6">
-          <h3 className="text-lg font-heading uppercase tracking-wider mb-4">
-            <span className="text-primary mr-2">2.</span> Nakład
-          </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
             {product.tiers.map((t) => {
               const active = quantity >= t.from && quantity <= t.to;
