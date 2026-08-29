@@ -1,13 +1,1 @@
-project_id = "rghfyqshssyyxnhccrws"
-
-[functions.send-contact-email]
-verify_jwt = false
-
-[functions.create-voucher-checkout]
-verify_jwt = false
-
-[functions.stripe-voucher-webhook]
-verify_jwt = false
-
-[functions.send-voucher-email]
-verify_jwt = false
+project_id = "zgtlhxlnuyqpvfehxdgt"
