@@ -59,12 +59,66 @@ serve(async (req) => {
 
     if (event.type === "checkout.session.completed") {
       const session = event.data.object as Stripe.Checkout.Session;
+      const cdOrderId = session.metadata?.cd_order_id;
+
+      if (cdOrderId) {
+        logStep("Processing CD order payment", { cdOrderId, sessionId: session.id });
+
+        const { data: order, error: orderError } = await supabaseClient
+          .from("cd_orders")
+          .update({ status: "paid" })
+          .eq("id", cdOrderId)
+          .select()
+          .single();
+
+        if (orderError) {
+          logStep("Error updating cd order", orderError);
+          throw orderError;
+        }
+
+        const orderHtml = `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #1a1a1a; color: #fff; padding: 40px;">
+            <h1 style="color: #f97316; margin: 0 0 20px 0;">Phietrec Studio</h1>
+            <h2 style="color: #fff;">Zamówienie przyjęte</h2>
+            <div style="background: #2a2a2a; border-radius: 8px; padding: 20px; margin: 20px 0;">
+              <p style="margin: 0 0 8px 0;"><strong>Produkt:</strong> ${order.product_name}</p>
+              <p style="margin: 0 0 8px 0;"><strong>Nakład:</strong> ${order.quantity} szt.</p>
+              <p style="margin: 0 0 8px 0;"><strong>Cena za szt.:</strong> ${order.unit_price} €</p>
+              <p style="margin: 0;"><strong>Razem:</strong> ${order.total_amount} €</p>
+            </div>
+            <p style="color: #ccc;">Odezwę się w ciągu 24 godzin, żeby potwierdzić pliki graficzne, termin i adres wysyłki.</p>
+            <p style="color: #888; font-size: 12px;">Phietrec Studio | <a href="mailto:info@phietrec.nl" style="color: #f97316;">info@phietrec.nl</a></p>
+          </div>`;
+
+        await resend.emails.send({
+          from: "Phietrec Studio <info@phietrec.nl>",
+          to: [order.customer_email],
+          subject: `Potwierdzenie zamówienia - ${order.product_name}`,
+          html: orderHtml,
+        });
+
+        await resend.emails.send({
+          from: "Phietrec Studio <info@phietrec.nl>",
+          to: ["info@phietrec.nl"],
+          subject: `NOWE ZAMÓWIENIE CD: ${order.product_name} (${order.quantity} szt.)`,
+          html: `${orderHtml}<div style="font-family: Arial; padding: 20px;">
+            <p><strong>Klient:</strong> ${order.customer_name} (${order.customer_email}, ${order.customer_phone ?? "-"})</p>
+            <p><strong>Adres:</strong> ${order.shipping_address ?? "-"}</p>
+            <p><strong>Uwagi:</strong> ${order.notes ?? "-"}</p>
+          </div>`,
+        });
+
+        logStep("CD order emails sent", { cdOrderId });
+        return new Response(JSON.stringify({ received: true }), { status: 200 });
+      }
+
       const voucherId = session.metadata?.voucher_id;
 
       if (!voucherId) {
         logStep("No voucher_id in metadata, skipping");
         return new Response(JSON.stringify({ received: true }), { status: 200 });
       }
+
 
       logStep("Processing voucher payment", { voucherId, sessionId: session.id });
 
