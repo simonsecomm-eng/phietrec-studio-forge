@@ -99,17 +99,8 @@ const Oferta = () => {
       {/* Studio Photos */}
       <section className="section-padding bg-background">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12">TAK TO WYGLĄDA...
+          <h2 className="heading-lg text-center mb-12">Tak to wygląda</h2>
 
-
-
-
-
-
-
-
-
-          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="relative h-80 overflow-hidden rounded-lg">
               <img src={studioDetail1} alt="Sprzęt studyjny PhietRec" className="w-full h-full object-cover" />
