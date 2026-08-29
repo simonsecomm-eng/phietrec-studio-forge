@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
+import CdConfigurator from "@/components/CD/CdConfigurator";
 import { useInView } from "@/hooks/useInView";
 import studioDetail1 from "@/assets/studio-detail-1.jpg";
 
@@ -134,8 +135,9 @@ const ProdukcjaCD = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild className="cta-primary">
-              <Link to="/kontakt">Wyceń swoje wydawnictwo</Link>
+              <a href="#kalkulator">Wyceń i zamów online</a>
             </Button>
+
             <Button asChild variant="outline" className="cta-outline">
               <Link to="/oferta">Zobacz pełną ofertę</Link>
             </Button>
@@ -187,6 +189,20 @@ const ProdukcjaCD = () => {
           </div>
         </div>
       </section>
+
+      {/* Konfigurator / kalkulator */}
+      <section id="kalkulator" className="section-padding bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="heading-lg text-center mb-4">Wyceń i zamów online</h2>
+          <p className="text-lead text-center max-w-2xl mx-auto mb-12">
+            Wybierz produkt i nakład - cena wyliczy się automatycznie. Zamówienie
+            opłacisz od razu kartą, a ja zajmę się resztą.
+          </p>
+          <CdConfigurator />
+        </div>
+      </section>
+
+
 
       {/* Process */}
       <section
