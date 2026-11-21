@@ -9,13 +9,39 @@ const BookingCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
-  const availableTimes = [
+  const WEEKDAY_TIMES = [
     "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"
   ];
+  const SATURDAY_TIMES = [
+    "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
+    "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"
+  ];
+  const SUNDAY_TIMES = [
+    "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"
+  ];
+
+  const getAvailableTimes = (d: Date) => {
+    const day = d.getDay();
+    if (day === 6) return SATURDAY_TIMES;
+    if (day === 0) return SUNDAY_TIMES;
+    return WEEKDAY_TIMES;
+  };
+
+  const availableTimes = date ? getAvailableTimes(date) : WEEKDAY_TIMES;
+
+  const handleDateSelect = (newDate: Date | undefined) => {
+    setDate(newDate);
+    if (newDate && selectedTime && !getAvailableTimes(newDate).includes(selectedTime)) {
+      setSelectedTime(null);
+    }
+  };
 
   const handleBooking = () => {
     if (date && selectedTime) {
-      window.location.href = `/kontakt?date=${date.toISOString()}&time=${selectedTime}`;
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      window.location.href = `/kontakt?date=${y}-${m}-${d}&time=${selectedTime}`;
     }
   };
 
@@ -29,8 +55,8 @@ const BookingCalendar = () => {
       <Calendar
         mode="single"
         selected={date}
-        onSelect={setDate}
-        disabled={(date) => date < new Date() || date.getDay() === 0 || date.getDay() === 6}
+        onSelect={handleDateSelect}
+        disabled={(date) => date < new Date()}
         className={cn("rounded-md border-2 border-white/20 p-3 pointer-events-auto bg-black/20")}
         classNames={{
           months: "text-white",

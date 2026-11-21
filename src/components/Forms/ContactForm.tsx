@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -8,6 +9,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 
 interface ContactFormProps {
   type?: "contact" | "reservation";
@@ -28,6 +35,30 @@ const ContactForm = ({ type = "contact", onSuccess }: ContactFormProps) => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    if (type !== "reservation") return;
+    const dateParam = searchParams.get("date");
+    if (!dateParam) return;
+    const timeParam = searchParams.get("time");
+
+    // Parse in local time so the selected calendar day does not shift
+    let datePart: string;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+      datePart = dateParam;
+    } else {
+      const parsed = new Date(dateParam);
+      if (isNaN(parsed.getTime())) return;
+      const y = parsed.getFullYear();
+      const m = String(parsed.getMonth() + 1).padStart(2, "0");
+      const d = String(parsed.getDate()).padStart(2, "0");
+      datePart = `${y}-${m}-${d}`;
+    }
+
+    const timePart = timeParam && /^\d{2}:\d{2}$/.test(timeParam) ? timeParam : "00:00";
+    setFormData(prev => ({ ...prev, preferredDate: `${datePart}T${timePart}` }));
+  }, [type, searchParams]);
 
   const serviceTypes = [
     "Nagranie rap/wokal",
@@ -66,7 +97,9 @@ const ContactForm = ({ type = "contact", onSuccess }: ContactFormProps) => {
       if (!data?.success) {
         throw new Error(data?.error || "Failed to send email");
       }
-      
+
+      window.gtag?.('event', 'generate_lead', { method: type });
+
       toast({
         title: "Formularz wysłany!",
         description: type === "reservation" 
