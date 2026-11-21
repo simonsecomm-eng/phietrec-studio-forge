@@ -15,11 +15,11 @@ const FAQ = () => {
     },
     {
       question: "Ile trwa nagranie singla?",
-      answer: "Typowy singiel nagrywa się w 2-3 godziny, włącznie z poprawkami i podstawowym miksem. Dla początkujących może to potrwać nieco dłużej - skupiam się na jakości, nie na tempie. Pakiet Standard (150€) obejmuje ten czas."
+      answer: "Typowy singiel nagrywa się w 2-3 godziny, włącznie z poprawkami i podstawowym miksem. Dla początkujących może to potrwać nieco dłużej - skupiam się na jakości, nie na tempie. Pakiet Singiel (169 €) obejmuje ten czas."
     },
     {
       question: "Czy mogę wynająć studio bez realizatora?",
-      answer: "Tak, oferuję wynajem studia za 20€/h w ramach promocji startowej. To opcja dla osób które mają doświadczenie i chcą nagrywać samodzielnie. Sprzęt jest przygotowany i gotowy do pracy."
+      answer: "Tak, oferuję wynajem studia za 30 €/h. To opcja dla osób które mają doświadczenie i chcą nagrywać samodzielnie. Sprzęt jest przygotowany i gotowy do pracy."
     },
     {
       question: "Czy miksujesz nagrania z zewnątrz?",

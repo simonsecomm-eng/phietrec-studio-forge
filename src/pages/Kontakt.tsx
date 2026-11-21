@@ -43,7 +43,7 @@ const Kontakt = () => {
     {
       icon: Clock,
       title: "Godziny pracy",
-      content: ["Poniedziałek - Piątek: 18:00 - 23:00", "Weekendy: na życzenie"],
+      content: ["Poniedziałek - Piątek: 18:00 - 23:00"],
       link: null
     }
   ];

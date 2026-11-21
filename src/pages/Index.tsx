@@ -178,7 +178,7 @@ const Index = () => {
               {/* Hours Info */}
               <div className={`bg-black/40 backdrop-blur-md rounded-lg px-6 py-3 inline-flex items-center space-x-3 border border-white/20 transition-all duration-1000 delay-600 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 <Clock className="h-5 w-5 text-primary" />
-                <span className="text-sm text-white">pn–pt 18:00–23:00, weekendy na życzenie</span>
+                <span className="text-sm text-white">pn–pt 18:00–23:00</span>
               </div>
             </div>
 
@@ -647,8 +647,7 @@ const Index = () => {
                 <div>
                   <div className="font-semibold text-foreground">Godziny</div>
                   <div className="text-muted-foreground">
-                    pn–pt 18:00–23:00<br />
-                    weekendy na życzenie
+                    pn–pt 18:00–23:00
                   </div>
                 </div>
               </div>
