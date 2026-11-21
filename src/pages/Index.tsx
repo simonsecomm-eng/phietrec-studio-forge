@@ -31,7 +31,7 @@ const Index = () => {
     {
       title: "Nagrania rap i wokale",
       description: "Profesjonalne nagrania rapowe i wokalne z pełnym wsparciem realizatora.",
-      fullDescription: "Oferuję profesjonalne nagrania rapowych wokali i śpiewu w najwyższej jakości. Dysponuję mikrofonami Neumann U87, Shure SM7B oraz interfejsem Universal Audio Apollo. Podczas sesji otrzymasz pełne wsparcie - pomogę Ci osiągnąć najlepsze brzmienie. Nagrywam wielościeżkowo, co pozwala na pełną kontrolę w miksie. Idealne zarówno dla początkujących, jak i doświadczonych artystów.",
+      fullDescription: "Oferuję profesjonalne nagrania rapowych wokali i śpiewu w najwyższej jakości. Nagrywam na mikrofonach pojemnościowych AKG C314 przez interfejs Universal Audio Apollo, a odsłuch zapewniają monitory KRK i korektor dbx. Podczas sesji otrzymasz pełne wsparcie - pomogę Ci osiągnąć najlepsze brzmienie. Nagrywam wielościeżkowo, co pozwala na pełną kontrolę w miksie. Idealne zarówno dla początkujących, jak i doświadczonych artystów.",
       icon: Mic,
       link: "/oferta",
     },
@@ -477,7 +477,7 @@ const Index = () => {
             <div>
               <h2 className="heading-lg mb-6">// SPRZĘT</h2>
               <p className="text-lead mb-6">
-                Universal Audio Apollo, mikrofony Neumann i Shure, monitory KRK - każdy element studia został wybrany z myślą o najwyższej jakości nagrań.
+                Universal Audio Apollo, mikrofony AKG C314, monitory KRK, korektor dbx - każdy element studia został wybrany z myślą o najwyższej jakości nagrań.
               </p>
               <Button asChild variant="outline" className="cta-outline mb-4">
                 <Link to="/studio">
