@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Gift, Disc3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import { NL, langFromPath } from "@/i18n/paths";
 import phietrecLogo from "@/assets/phietrec-logo-header.png";
 
 const Header = () => {
@@ -37,14 +39,22 @@ const Header = () => {
     setIsAdmin(!!roles);
   };
 
-  const navigation = [
+  const lang = langFromPath(location.pathname);
+  const homeHref = lang === "nl" ? "/nl" : "/";
+  const bookHref = lang === "nl" ? "/nl/contact?rezerwuj=1" : "/kontakt";
+  const bookText = lang === "nl" ? NL.book : "Rezerwuj //";
+  const bookMobileText = lang === "nl" ? NL.bookMobile : "Rezerwuj";
+  const plNavigation = [
     { name: "Start", href: "/" },
     { name: "Oferta", href: "/oferta" },
+    { name: "Cennik", href: "/cennik" },
     { name: "Studio", href: "/studio" },
     { name: "Produkcja CD", href: "/produkcja-cd", icon: Disc3 },
     { name: "O mnie", href: "/o-nas" },
     { name: "Voucher", href: "/voucher", icon: Gift },
   ];
+
+  const navigation: { name: string; href: string; icon?: typeof Gift }[] = lang === "nl" ? NL.nav : plNavigation;
 
   const isActiveRoute = (href: string) => {
     return location.pathname === href;
@@ -55,7 +65,7 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 hover-scale">
+          <Link to={homeHref} className="flex items-center space-x-2 hover-scale">
             <img 
               src={phietrecLogo} 
               alt="PhietRec Studio" 
@@ -83,22 +93,28 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center space-x-4">
+            <LanguageSwitch />
             <a href="tel:+31658935803" className="flex items-center space-x-2 text-sm font-body hover:text-primary transition-colors">
               <Phone className="h-4 w-4" />
               <span className="font-semibold">065 893 5803</span>
             </a>
             <Button asChild variant="default" className="cta-primary graffiti-border font-heading uppercase tracking-wider">
-              <Link to="/kontakt">Rezerwuj //</Link>
+              <Link to={bookHref}>{bookText}</Link>
             </Button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-2">
+            <LanguageSwitch className="md:hidden" />
+            <Button asChild variant="default" className="cta-primary font-heading uppercase tracking-wider h-11 px-5">
+              <Link to={lang === "nl" ? "/nl/contact?rezerwuj=1" : "/kontakt?rezerwuj=1"} onClick={() => setIsMenuOpen(false)}>{bookMobileText}</Link>
+            </Button>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={lang === "nl" ? "Menu openen" : "Toggle menu"}
+              className="h-11 w-11"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
@@ -128,7 +144,7 @@ const Header = () => {
                   <span className="font-semibold">065 893 5803</span>
                 </a>
                 <Button asChild variant="default" className="w-full cta-primary graffiti-border font-heading uppercase">
-                  <Link to="/kontakt" onClick={() => setIsMenuOpen(false)}>Rezerwuj //</Link>
+                  <Link to={bookHref} onClick={() => setIsMenuOpen(false)}>{bookText}</Link>
                 </Button>
               </div>
             </nav>

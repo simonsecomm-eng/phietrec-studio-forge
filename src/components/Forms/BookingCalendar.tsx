@@ -4,36 +4,37 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Clock, Calendar as CalendarIcon, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { nl as nlLocale } from "date-fns/locale";
+import { langFromPath } from "@/i18n/paths";
+import { getAvailableSlots, isDayBookable, isPastDay, DURATION_OPTIONS, durationFromPackage, canonicalPackage } from "@/lib/openingHours";
 
 const BookingCalendar = () => {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const nl = langFromPath(useLocation().pathname) === "nl";
+  const [searchParams] = useSearchParams();
+  const pakiet = searchParams.get("pakiet");
+  const [duration, setDuration] = useState<number>(() => durationFromPackage(pakiet));
+  const [date, setDate] = useState<Date | undefined>(() => {
+    const d = new Date();
+    for (let i = 0; i < 14 && !isDayBookable(d, new Date(), duration); i++) d.setDate(d.getDate() + 1);
+    return d;
+  });
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
-  const WEEKDAY_TIMES = [
-    "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30"
-  ];
-  const SATURDAY_TIMES = [
-    "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30",
-    "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"
-  ];
-  const SUNDAY_TIMES = [
-    "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00"
-  ];
+  const availableTimes = date ? getAvailableSlots(date, new Date(), duration) : [];
 
-  const getAvailableTimes = (d: Date) => {
-    const day = d.getDay();
-    if (day === 6) return SATURDAY_TIMES;
-    if (day === 0) return SUNDAY_TIMES;
-    return WEEKDAY_TIMES;
+  const keepTimeIfFits = (d: Date | undefined, mins: number) => {
+    if (selectedTime && (!d || !getAvailableSlots(d, new Date(), mins).includes(selectedTime))) setSelectedTime(null);
   };
-
-  const availableTimes = date ? getAvailableTimes(date) : WEEKDAY_TIMES;
 
   const handleDateSelect = (newDate: Date | undefined) => {
     setDate(newDate);
-    if (newDate && selectedTime && !getAvailableTimes(newDate).includes(selectedTime)) {
-      setSelectedTime(null);
-    }
+    keepTimeIfFits(newDate, duration);
+  };
+
+  const handleDuration = (mins: number) => {
+    setDuration(mins);
+    keepTimeIfFits(date, mins);
   };
 
   const handleBooking = () => {
@@ -41,23 +42,44 @@ const BookingCalendar = () => {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const d = String(date.getDate()).padStart(2, "0");
-      window.location.href = `/kontakt?date=${y}-${m}-${d}&time=${selectedTime}`;
+      window.location.href = `${nl ? "/nl/contact" : "/kontakt"}?date=${y}-${m}-${d}&time=${selectedTime}&duration=${duration}${pakiet ? `&pakiet=${encodeURIComponent(canonicalPackage(pakiet))}` : ""}`;
     }
   };
 
   return (
-    <Card className="p-6 bg-white/10 backdrop-blur-md border-white/30 graffiti-border">
+    <Card className="p-4 sm:p-6 bg-white/10 w-full max-w-full overflow-hidden backdrop-blur-md border-white/30 graffiti-border">
       <div className="flex items-center space-x-2 mb-4">
         <CalendarIcon className="h-5 w-5 text-primary" />
-        <h3 className="text-xl font-heading font-semibold text-white">Zarezerwuj sesję</h3>
+        <h3 className="text-xl font-heading font-semibold text-white">{nl ? "Boek een sessie" : "Zarezerwuj sesję"}</h3>
       </div>
+      {nl && <p className="text-sm text-white mb-4 font-body">Kies een dag en tijd. De rest regelen we via het formulier.</p>}
       
+      <div className="mb-4">
+        <span className="block text-sm font-medium text-white font-heading mb-2">{nl ? "Duur van de sessie" : "Długość sesji"}</span>
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          {DURATION_OPTIONS.map((mins) => (
+            <Button
+              key={mins}
+              type="button"
+              size="sm"
+              variant={duration === mins ? "default" : "outline"}
+              aria-pressed={duration === mins}
+              className={cn("text-sm font-body h-9", duration === mins ? "bg-primary text-white border-white" : "bg-white/10 text-white border-white/30 hover:bg-primary/80 hover:text-white")}
+              onClick={() => handleDuration(mins)}
+            >
+              {String(mins / 60).replace(".", ",")} {nl ? "uur" : "h"}
+            </Button>
+          ))}
+        </div>
+      </div>
+
       <Calendar
         mode="single"
+        {...(nl ? { locale: nlLocale, weekStartsOn: 1 as const } : {})}
         selected={date}
         onSelect={handleDateSelect}
-        disabled={(date) => date < new Date()}
-        className={cn("rounded-md border-2 border-white/20 p-3 pointer-events-auto bg-black/20")}
+        disabled={(d) => isPastDay(d) || !isDayBookable(d, new Date(), duration)}
+        className={cn("rounded-md border-2 border-white/20 p-2 sm:p-3 pointer-events-auto bg-black/20 w-full flex justify-center overflow-x-auto")}
         classNames={{
           months: "text-white",
           month: "space-y-4",
@@ -83,16 +105,23 @@ const BookingCalendar = () => {
         <div className="mt-4">
           <div className="flex items-center space-x-2 mb-3">
             <Clock className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-white font-heading">Wybierz godzinę</span>
+            <span className="text-sm font-medium text-white font-heading">{nl ? "Kies een tijd" : "Wybierz godzinę"}</span>
           </div>
-          <div className="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto">
+          {availableTimes.length === 0 && (
+            <p className="text-sm text-white/90 font-body">
+              {nl
+                ? "Een sessie van deze duur past deze dag niet meer vóór sluitingstijd. Kies een andere dag of een kortere sessie."
+                : "Sesja o tej długości nie zmieści się tego dnia przed zamknięciem — wybierz inny dzień lub krótszą sesję."}
+            </p>
+          )}
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto overscroll-contain pr-1">
             {availableTimes.map((time) => (
               <Button
                 key={time}
                 variant={selectedTime === time ? "default" : "outline"}
                 size="sm"
                 className={cn(
-                  "text-xs font-body",
+                  "text-sm font-body h-10",
                   selectedTime === time 
                     ? "bg-primary text-white border-white" 
                     : "bg-white/10 text-white border-white/30 hover:bg-primary/80 hover:text-white hover:border-white"
@@ -111,7 +140,7 @@ const BookingCalendar = () => {
           onClick={handleBooking}
           className="w-full mt-4 bg-primary hover:bg-primary/90 text-white font-semibold graffiti-border font-heading"
         >
-          Potwierdź rezerwację
+          {nl ? "Verder naar je aanvraag" : "Potwierdź rezerwację"}
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
       )}
@@ -120,3 +149,5 @@ const BookingCalendar = () => {
 };
 
 export default BookingCalendar;
+
+
