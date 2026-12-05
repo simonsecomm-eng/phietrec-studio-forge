@@ -26,6 +26,33 @@ import ProdukcjaCD from "./pages/ProdukcjaCD";
 import ProdukcjaCDSukces from "./pages/ProdukcjaCDSukces";
 import ProduktCD from "./pages/ProduktCD";
 import VoucherSuccess from "./pages/VoucherSuccess";
+import NlPlaceholder from "./pages/nl/Placeholder";
+import NlHome from "./pages/nl/Home";
+import NlAanbod from "./pages/nl/Aanbod";
+import NlPrijzen from "./pages/nl/Prijzen";
+import NlStudio from "./pages/nl/Studio";
+import NlOverMij from "./pages/nl/OverMij";
+import NlFaq from "./pages/nl/Faq";
+import NlBlog from "./pages/nl/Blog";
+import NlContact from "./pages/nl/Contact";
+import NlCdProductie, { NlCdProduct } from "./pages/nl/CdProductie";
+import NlVoorwaarden from "./pages/nl/Voorwaarden";
+
+const NL_PAGES: Record<string, JSX.Element> = {
+  "/nl": <NlHome />,
+  "/nl/aanbod": <NlAanbod />,
+  "/nl/prijzen": <NlPrijzen />,
+  "/nl/studio": <NlStudio />,
+  "/nl/projecten": <NlPlaceholder />,
+  "/nl/over-mij": <NlOverMij />,
+  "/nl/veelgestelde-vragen": <NlFaq />,
+  "/nl/blog": <NlBlog />,
+  "/nl/contact": <NlContact />,
+  "/nl/cadeaubon": <Voucher />,
+  "/nl/cd-productie": <NlCdProductie />,
+  "/nl/algemene-voorwaarden": <NlVoorwaarden />,
+  "/nl/privacybeleid": <NlPlaceholder />,
+};
 
 const queryClient = new QueryClient();
 
@@ -63,6 +90,10 @@ const App = () => (
             <Route path="/voucher" element={<Voucher />} />
             <Route path="/voucher/sukces" element={<VoucherSuccess />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            {Object.entries(NL_PAGES).map(([p, el]) => (
+              <Route key={p} path={p} element={el} />
+            ))}
+            <Route path="/nl/cd-productie/:productId" element={<NlCdProduct />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
@@ -72,3 +103,5 @@ const App = () => (
 );
 
 export default App;
+
+
