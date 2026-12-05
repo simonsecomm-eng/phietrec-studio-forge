@@ -1,11 +1,13 @@
+import { sessionPrices, packages, additionalServices, regularClientsNote } from "@/data/cennikPl";
 import PriceTile from "@/components/Cards/PriceTile";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useInView } from "@/hooks/useInView";
 import { useEffect } from "react";
 
 const Cennik = () => {
+  const navigate = useNavigate();
   const [heroRef, heroInView] = useInView();
   const [sessionsRef, sessionsInView] = useInView();
   const [packagesRef, packagesInView] = useInView();
@@ -24,49 +26,6 @@ const Cennik = () => {
     if (sessionsInView) animateElements('.animate-scale-in', true);
     if (packagesInView) animateElements('.animate-slide-in-left, .animate-slide-in-right', true);
   }, [heroInView, sessionsInView, packagesInView]);
-  const packages = [
-    {
-      title: "Pilot wokalu",
-      price: "99 €",
-      description: "Nagrywasz jedną piosenkę i jeszcze tego samego wieczoru wychodzisz z szybkim miksem. Dobre na demo, do sprawdzenia pomysłu albo do wysłania producentowi.",
-      features: ["do 1,5 h w studiu z realizatorem", "szybki mix", "plik WAV/MP3"],
-      isPopular: false,
-    },
-    {
-      title: "Singiel",
-      price: "169 €",
-      description: "Numer gotowy do wrzucenia na Spotify. Nagrywamy, dopracowujemy wokal, robimy pełny mix i master.",
-      features: ["do 3 h nagrania", "realizacja", "pomoc przy wokalu", "pełny mix/master", "plik pod streaming"],
-      isPopular: true,
-    },
-    {
-      title: "EP (3 utwory)",
-      price: "449 €",
-      description: "Trzy numery, które brzmią jak jedna całość. Sesje rozkładamy tak, jak Ci pasuje.",
-      features: ["nagrania", "realizacja", "pełny mix/master trzech utworów", "pliki pod streaming"],
-      isPopular: false,
-    },
-    {
-      title: "Podcast",
-      price: "129 € za odcinek",
-      description: "Nagrywasz na dobrych mikrofonach, a odcinek dostajesz gotowy do publikacji.",
-      features: ["do 2 h nagrania", "czyszczenie dźwięku", "wyrównanie głośności", "plik gotowy na Spotify lub YouTube"],
-      isPopular: false,
-    },
-  ];
-
-  const otherItems = [
-    { name: "Dodatkowa godzina", price: "50 €", description: "Gdy potrzebujesz więcej czasu ponad pakiet albo chcesz po prostu godzinę z realizatorem." },
-    { name: "Mix/master osobno", price: "60–100 € za utwór", description: "Cena zależy od tego, ile jest pracy przy numerze. Wycenę podajemy z góry, zanim zaczniemy." },
-    { name: "Karnet 10 h", price: "420 €", description: "Dla tych, którzy nagrywają regularnie. Wychodzi 42 € za godzinę, a godziny w studiu (nagrania i realizacja) wykorzystujesz wtedy, kiedy chcesz, przez 3 miesiące. Mix/master liczymy osobno, a z karnetem masz na niego 10% zniżki." },
-    { name: "Pierwszy raz u nas?", price: "2 h za 80 €", description: "Pierwsza sesja dla nowych klientów w niższej cenie. Przyjdź, zobacz studio i nagraj coś na próbę." },
-    { name: "Wynajem studia bez realizatora", price: "30 €/h", description: "" },
-    { name: "Doradztwo i nauka", price: "40 €/h", description: "Nauka narzędzi do mixu i masteringu, pomoc w doborze efektów, pomoc w tworzeniu piosenki i pisaniu tekstów." },
-    { name: "Grafika", price: "od 70 €", description: "" },
-    { name: "Vouchery prezentowe", price: "", description: "Pomysł na prezent dla kogoś, kto pisze, rapuje albo śpiewa. Wybierasz dowolną kwotę, na przykład 100 €, a obdarowany wykorzystuje ją na dowolną usługę z oferty. Vouchera nie łączy się z promocjami ani ze zniżką za polecenie." },
-    { name: "Poleć znajomego", price: "10% zniżki", description: "Jeśli ktoś przyjdzie z Twojego polecenia, dostajesz 10% zniżki na kolejną sesję." },
-  ];
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -74,16 +33,45 @@ const Cennik = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="heading-xl mb-6 text-white animate-fade-up">Cennik</h1>
           <p className="text-lead mx-auto text-white/80 animate-fade-up stagger-delay-1">
-            Płacisz za gotowy numer, a nie za tykający zegar. Wszystkie ceny są brutto.
+            Przejrzyste ceny bez ukrytych kosztów. Wszystkie kwoty w euro brutto.
           </p>
         </div>
       </section>
+
+      {/* Session Prices */}
+      <section ref={sessionsRef} className="section-padding bg-background overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="heading-lg text-center mb-12 animate-fade-up">Sesje nagraniowe</h2>
+          <div className="flex flex-wrap justify-center gap-6">
+            {sessionPrices.map((item, index) => (
+              <div key={index} className={`w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
+                <h3 className="text-xl font-semibold text-foreground mb-2">{item.name}</h3>
+                <div className="text-2xl font-bold text-primary mb-3 num">{item.price}</div>
+                <p className="text-sm text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-muted-foreground text-center">{regularClientsNote}</p>
+          <div className="mt-4 p-4 bg-muted rounded-lg animate-fade-up stagger-delay-4">
+            <p className="text-sm text-muted-foreground text-center">
+              <strong>Ważne:</strong> Miks i master dostępne wyłącznie dla nagrań zrealizowanych w PhietRec
+            </p>
+          </div>
+          <div className="mt-4 p-4 bg-primary/10 rounded-lg border border-primary/20 animate-fade-up stagger-delay-5">
+            <p className="text-sm text-foreground text-center">
+              <strong>Typowe sesje trwają 2-4 godziny</strong> - prawie nikt nie przychodzi na jedną godzinę. Rozważ pakiety oszczędnościowe.
+            </p>
+          </div>
+        </div>
+      </section>
+
 
       {/* Packages */}
       <section ref={packagesRef} className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Pakiety</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {packages.map((pkg, index) => (
               <div key={index} className={`animate-slide-in-${index % 2 === 0 ? 'left' : 'right'} stagger-delay-${index + 1}`}>
                 <PriceTile
@@ -93,7 +81,7 @@ const Cennik = () => {
                   features={pkg.features}
                   isPopular={pkg.isPopular}
                   ctaText="Wybierz pakiet"
-                  onCtaClick={() => window.location.href = '/kontakt'}
+                  onCtaClick={() => navigate(`/kontakt?pakiet=${encodeURIComponent(pkg.title)}`)}
                 />
               </div>
             ))}
@@ -101,26 +89,22 @@ const Cennik = () => {
         </div>
       </section>
 
-      {/* Other items */}
-      <section ref={sessionsRef} className="section-padding bg-background overflow-hidden">
+      {/* Additional Services */}
+      <section className="section-padding bg-secondary overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <h2 className="heading-lg text-center mb-12 animate-fade-up">Godziny, karnety i usługi dodatkowe</h2>
-          <div className="flex flex-wrap justify-center gap-6">
-            {otherItems.map((item, index) => (
-              <div key={index} className={`w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${(index % 5) + 1}`}>
-                <h3 className="text-xl font-semibold text-foreground mb-2">{item.name}</h3>
-                {item.price && <div className="text-2xl font-bold text-primary mb-3 num">{item.price}</div>}
-                {item.description && <p className="text-sm text-muted-foreground">{item.description}</p>}
+          <h2 className="heading-lg text-center mb-12 animate-fade-up text-white">Usługi dodatkowe</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {additionalServices.map((service, index) => (
+              <div key={index} className={`bg-card p-6 rounded-lg border border-border hover-lift animate-scale-in stagger-delay-${index + 1}`}>
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="text-lg font-semibold text-foreground">{service.service}</h3>
+                  <span className="text-xl font-bold text-primary num">{service.price}</span>
+
+                </div>
+                <p className="text-muted-foreground text-sm">{service.description}</p>
+                {"link" in service && service.link && <Link to={service.link} className="text-primary text-sm font-semibold underline mt-2 inline-block">Kup voucher</Link>}
               </div>
             ))}
-          </div>
-          <div className="mt-8 p-4 bg-primary/10 rounded-lg border border-primary/20 animate-fade-up space-y-2">
-            <p className="text-sm text-foreground text-center">
-              <strong>Jesteś już naszym stałym klientem?</strong> Dla Ciebie obowiązują dotychczasowe ceny.
-            </p>
-            <p className="text-sm text-foreground text-center">
-              Terminy ustalamy po kontakcie. Napisz, a dobierzemy pakiet pod Twój numer.
-            </p>
           </div>
         </div>
       </section>
@@ -147,3 +131,4 @@ const Cennik = () => {
 };
 
 export default Cennik;
+

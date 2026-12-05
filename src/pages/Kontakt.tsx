@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { HOURS_LINES } from "@/lib/openingHours";
 import { useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,7 +11,7 @@ const Kontakt = () => {
   const formSectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const hasBookingParams = searchParams.get('date') && searchParams.get('time');
+    const hasBookingParams = (searchParams.get('date') && searchParams.get('time')) || searchParams.get('pakiet') || searchParams.get('rezerwuj');
     if (hasBookingParams && formSectionRef.current) {
       setTimeout(() => {
         formSectionRef.current?.scrollIntoView({ 
@@ -31,7 +32,7 @@ const Kontakt = () => {
     {
       icon: Phone,
       title: "Telefon",
-      content: ["+31 658 935 803"],
+      content: ["065 893 5803"],
       link: "tel:+31658935803"
     },
     {
@@ -43,7 +44,7 @@ const Kontakt = () => {
     {
       icon: Clock,
       title: "Godziny pracy",
-      content: ["Poniedziałek - Piątek: 18:00 - 23:00"],
+      content: HOURS_LINES,
       link: null
     }
   ];
@@ -232,3 +233,4 @@ const Kontakt = () => {
 };
 
 export default Kontakt;
+

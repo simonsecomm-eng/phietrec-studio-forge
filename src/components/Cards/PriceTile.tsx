@@ -22,7 +22,7 @@ const PriceTile = ({
   onCtaClick
 }: PriceTileProps) => {
   return (
-    <div className={`price-tile ${isPopular ? 'border-primary border-2' : ''} relative transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl group`}>
+    <div className={`price-tile flex flex-col h-full ${isPopular ? 'border-primary border-2' : ''} relative transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl group`}>
       {isPopular && (
         <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-semibold shadow-red animate-pulse">
           Najpopularniejszy
@@ -31,11 +31,11 @@ const PriceTile = ({
       
       <div className="mb-6">
         <h3 className="text-2xl font-bold text-foreground mb-2 transition-colors duration-300 group-hover:text-primary">{title}</h3>
-        <div className="text-3xl font-bold text-primary mb-2 transition-transform duration-300 group-hover:scale-110">{price}</div>
+        <div className="text-2xl sm:text-3xl font-bold text-primary mb-2 break-words transition-transform duration-300 group-hover:scale-110">{price}</div>
         <p className="text-muted-foreground text-sm">{description}</p>
       </div>
 
-      <ul className="space-y-3 mb-8">
+      <ul className="space-y-3 mb-8 flex-1 text-left">
         {features.map((feature, index) => (
           <li 
             key={index} 
@@ -60,3 +60,4 @@ const PriceTile = ({
 };
 
 export default PriceTile;
+

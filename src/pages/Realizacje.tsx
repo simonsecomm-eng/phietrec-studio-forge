@@ -6,59 +6,27 @@ import { Link } from "react-router-dom";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
 import { useInView } from "@/hooks/useInView";
 
+interface Project {
+  title: string;
+  artist: string;
+  type: "Rap" | "Wokal" | "Podcast" | "Lektor" | "Wywiad";
+  description: string;
+  year: number;
+  services: string[];
+  duration?: string;
+  coverUrl?: string;
+  link?: string;
+}
+
 const Realizacje = () => {
   const [selectedFilter, setSelectedFilter] = useState("Wszystkie");
   const [gridRef, gridInView] = useInView({ threshold: 0.1 });
 
   const filters = ["Wszystkie", "Rap", "Wokal", "Podcast", "Lektor", "Wywiad"];
 
-  const projects = [
-    {
-      title: "Singiel 'Miasto Snów'",
-      artist: "MC Krzysiek",
-      type: "Rap",
-      description: "Nagranie, miks i master singla. Pełne prowadzenie artysty od pomysłu do gotowego utworu.",
-      duration: "3:42",
-      year: 2024,
-      services: ["Nagranie", "Miks", "Master", "Okładka"]
-    },
-    {
-      title: "EP 'Nowe Początki'", 
-      artist: "Anna Kowalska",
-      type: "Wokal",
-      description: "Trzypiosenkowy EP z wokalami pop. Kompletna produkcja od nagrań po mastering.",
-      duration: "11:23",
-      year: 2024,
-      services: ["Nagranie", "Miks", "Master", "Projekt graficzny"]
-    },
-    {
-      title: "Podcast 'Tech Talks PL'",
-      artist: "Marcin Tech",
-      type: "Podcast", 
-      description: "Cykl 12 odcinków podcastu technologicznego. Nagranie i obróbka dla platformy Spotify.",
-      duration: "45:00 avg",
-      year: 2024,
-      services: ["Nagranie", "Obróbka", "Mastering"]
-    },
-    {
-      title: "Audiobook 'Historia Polski'",
-      artist: "Prof. Jan Nowak",
-      type: "Lektor",
-      description: "Nagranie i obróbka 8-godzinnego audiobooka historycznego.",
-      duration: "8:15:00", 
-      year: 2023,
-      services: ["Nagranie", "Obróbka", "Mastering"]
-    },
-    {
-      title: "Album 'Uliczne Opowieści'",
-      artist: "Banda z Venlo",
-      type: "Rap",
-      description: "Pełny album 10 utworów. Kompletna produkcja z przygotowaniem do tłoczni CD.",
-      duration: "42:18",
-      year: 2023,
-      services: ["Nagranie", "Miks", "Master", "Okładka", "Tłocznia"]
-    },
-  ];
+  // Wpisy wolno dodać tylko ze zgodą klienta (albo własną pracę Piotra, gdy ją wskaże).
+  // Nie dodawaj przykładowych ani zmyślonych realizacji.
+  const projects: Project[] = [];
 
   const filteredProjects = selectedFilter === "Wszystkie" 
     ? projects 
@@ -70,9 +38,9 @@ const Realizacje = () => {
       <section className="section-padding bg-background section-with-graphics relative">
         <BackgroundWaves variant="subtle" color="red" />
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="heading-xl mb-6">Co już zrobiłem</h1>
+          <h1 className="heading-xl mb-6">Realizacje</h1>
           <p className="text-lead mb-8">
-            Każdy projekt to historia. Każdy artysta miał swoje wyzwanie, swój cel, swoją wizję. Tutaj kilka przykładów tego, co udało mi się wspólnie z artystami stworzyć - od pojedynczych tracków po kompletne albumy.
+            Każdy projekt to historia. Tutaj znajdziesz prace powstałe w PhietRec — za zgodą artystów.
           </p>
         </div>
       </section>
@@ -109,13 +77,16 @@ const Realizacje = () => {
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
                 {/* Project Image Placeholder */}
-                <div className="w-full h-48 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4 relative group">
-                  {/* [ZDJĘCIE REFERENCYJNE – DO PODMIANY] */}
-                  <span className="text-sm">Okładka projektu</span>
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
-                    <Play className="h-12 w-12 text-white" />
-                  </div>
-                </div>
+{project.coverUrl && (
+                  <a href={project.link || undefined} target="_blank" rel="noopener noreferrer" className="block w-full h-48 rounded-lg overflow-hidden mb-4 relative group">
+                    <img src={project.coverUrl} alt={project.title} className="w-full h-full object-cover" loading="lazy" />
+                    {project.link && (
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <Play className="h-12 w-12 text-white" />
+                      </div>
+                    )}
+                  </a>
+                )}
 
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
@@ -134,9 +105,9 @@ const Realizacje = () => {
                     {project.description}
                   </p>
 
-                  <div className="flex justify-between items-center text-xs text-muted-foreground">
-                    <span>Czas: {project.duration}</span>
-                  </div>
+                  {project.duration && (
+                    <div className="text-xs text-muted-foreground">Czas: {project.duration}</div>
+                  )}
 
                   <div className="flex flex-wrap gap-1">
                     {project.services.map((service, serviceIndex) => (
@@ -150,11 +121,19 @@ const Realizacje = () => {
             ))}
           </div>
 
-          {filteredProjects.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">
-                Brak projektów w wybranej kategorii.
+          {projects.length === 0 ? (
+            <div className="text-center py-12 max-w-xl mx-auto">
+              <h2 className="heading-md mb-4">Wybrane prace</h2>
+              <p className="text-muted-foreground mb-6">
+                Portfolio prawdziwych realizacji jest w przygotowaniu. Wkrótce pokażę tu projekty nagrane w studiu.
               </p>
+              <Button asChild variant="default" className="cta-primary">
+                <Link to="/kontakt">Porozmawiajmy o Twoim projekcie</Link>
+              </Button>
+            </div>
+          ) : filteredProjects.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">Brak projektów w wybranej kategorii.</p>
             </div>
           )}
         </div>
@@ -165,7 +144,7 @@ const Realizacje = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="heading-md mb-6 text-white">Twój projekt może być następny</h2>
           <p className="text-lead mb-8 text-white/90">
-            Każda z tych realizacji zaczynała się od rozmowy. Może czas na Twoją? Skontaktuj się, opowiedz mi o swoim pomyśle - zobaczmy co możemy razem stworzyć.
+            Każda realizacja zaczyna się od rozmowy. Skontaktuj się, opowiedz mi o swoim pomyśle - zobaczmy co możemy razem stworzyć.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild variant="default" className="cta-primary">
@@ -182,3 +161,4 @@ const Realizacje = () => {
 };
 
 export default Realizacje;
+
