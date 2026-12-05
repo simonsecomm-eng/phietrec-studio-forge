@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import { HOURS_LINES, HOURS_SHORT } from "@/lib/openingHours";
 import { Button } from "@/components/ui/button";
-import { Mic, Users, Headphones, Settings, Clock, Star, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar, Gift } from "lucide-react";
+import { Mic, Users, Headphones, Settings, Clock, Phone, Mail, MapPin, ArrowRight, Zap, Award, TrendingUp, Calendar, Gift } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import ServiceCard from "@/components/Cards/ServiceCard";
 import BackgroundWaves from "@/components/Graphics/BackgroundWaves";
@@ -13,11 +14,16 @@ import heroImage from "@/assets/hero-studio-new.jpg";
 import blogRecording from "@/assets/blog-recording-basics.jpg";
 import blogMixing from "@/assets/blog-mixing-tips.jpg";
 import blogVocal from "@/assets/blog-vocal-recording.jpg";
-import projectRap from "@/assets/project-rap-album.jpg";
-import projectPodcast from "@/assets/project-podcast.jpg";
-import projectPop from "@/assets/project-pop-single.jpg";
 import piotrPhoto from "@/assets/piotr-photo.jpg";
 import { useInView } from "@/hooks/useInView";
+import { homeHighlights } from "@/data/cennikPl";
+
+// Scroll to whichever booking calendar is visible (hero on desktop, section below on mobile/tablet).
+const scrollToBooking = (e: React.MouseEvent) => {
+  e.preventDefault();
+  const id = window.matchMedia("(min-width: 1024px)").matches ? "rezerwacja-desktop" : "rezerwacja";
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
 
 const Index = () => {
   const [heroRef, heroInView] = useInView({ threshold: 0.1 });
@@ -100,48 +106,6 @@ const Index = () => {
     }
   ];
 
-  const recentProjects = [
-    {
-      title: "Album 'Uliczne Historie'",
-      artist: "MC Flow",
-      description: "Pełny album rapowy - 12 tracków z miksem, masterem i okładką",
-      image: projectRap,
-      type: "Album Rap"
-    },
-    {
-      title: "Podcast 'Głosy Miasta'",
-      artist: "Urban Stories",
-      description: "20 odcinków podcastu z pełną produkcją audio i post-produkcją",
-      image: projectPodcast,
-      type: "Podcast"
-    },
-    {
-      title: "Singiel 'Nowy Dzień'",
-      artist: "Ania Kowalska",
-      description: "Popowy singiel z produkcją, wokalami i masterem",
-      image: projectPop,
-      type: "Pop Single"
-    }
-  ];
-
-  const testimonials = [
-    {
-      name: "Marcin K.",
-      text: "Profesjonalne podejście i świetny dźwięk. Piotr prowadzi sesję tak, że czujesz się swobodnie.",
-      avatar: "M"
-    },
-    {
-      name: "Anna S.",
-      text: "Mój pierwszy podcast nagrany w PhietRec brzmi fenomenalnie. Polecam wszystkim początkującym.",
-      avatar: "A"
-    },
-    {
-      name: "DJ Rafał",
-      text: "Kompleksowa realizacja albumu. Od nagrań przez miks po okładkę - wszystko na najwyższym poziomie.",
-      avatar: "R"
-    }
-  ];
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -168,22 +132,22 @@ const Index = () => {
               
               <div className={`flex flex-col sm:flex-row gap-4 mb-8 transition-all duration-1000 delay-400 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 <Button asChild variant="default" size="lg" className="cta-primary shadow-2xl">
-                  <Link to="/oferta">Zobacz ofertę</Link>
+                  <a href="#rezerwacja" onClick={scrollToBooking}>Zarezerwuj termin</a>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="border-2 border-white text-black bg-white hover:bg-white/90">
-                  <Link to="/studio">Zobacz studio</Link>
+                  <Link to="/cennik">Sprawdź cennik</Link>
                 </Button>
               </div>
               
               {/* Hours Info */}
               <div className={`bg-black/40 backdrop-blur-md rounded-lg px-6 py-3 inline-flex items-center space-x-3 border border-white/20 transition-all duration-1000 delay-600 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
                 <Clock className="h-5 w-5 text-primary" />
-                <span className="text-sm text-white">pn–pt 18:00–23:00</span>
+                <span className="text-sm text-white">{HOURS_SHORT}</span>
               </div>
             </div>
 
             {/* Right side - Booking Calendar (desktop only) */}
-            <div className={`hidden lg:block transition-all duration-1000 delay-800 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
+            <div id="rezerwacja-desktop" className={`hidden lg:block scroll-mt-24 transition-all duration-1000 delay-800 ${heroInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
               <BookingCalendar />
             </div>
           </div>
@@ -191,7 +155,7 @@ const Index = () => {
       </section>
 
       {/* Booking Calendar - mobile / tablet */}
-      <section className="lg:hidden section-padding bg-secondary">
+      <section id="rezerwacja" className="lg:hidden section-padding bg-secondary scroll-mt-16">
         <div className="max-w-xl mx-auto">
           <h2 className="heading-md text-white text-center">Zarezerwuj termin</h2>
           <p className="text-lead mx-auto text-center text-white/70 mb-8">
@@ -202,6 +166,30 @@ const Index = () => {
       </section>
 
 
+
+      {/* Popular prices — data from src/data/cennikPl.ts */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-background">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {homeHighlights.map((c) => (
+              <div key={c.title} className={`service-card flex flex-col ${c.popular ? "border-primary border-2" : ""}`}>
+                {c.popular && <Badge className="self-start mb-2 bg-primary text-primary-foreground">Najpopularniejsze</Badge>}
+                <h3 className="text-lg font-semibold text-foreground">{c.title}</h3>
+                <div className="text-2xl font-bold text-primary my-3 num break-words">{c.price}</div>
+                <ul className="flex-1 mb-4 space-y-1 text-sm text-muted-foreground list-disc pl-5">
+                  {c.points.map((pt) => <li key={pt}>{pt}</li>)}
+                </ul>
+                <Button asChild variant={c.popular ? "default" : "outline"} className={`${c.popular ? "cta-primary" : "cta-outline"} w-full`}>
+                  <Link to={c.to}>Wybierz</Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-6">
+            <Link to="/cennik" className="text-primary font-semibold underline">Pełny cennik</Link>
+          </div>
+        </div>
+      </section>
 
       {/* Services Section */}
       <section ref={servicesRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics relative distressed" style={{ background: 'var(--gradient-dark)' }}>
@@ -413,60 +401,7 @@ const Index = () => {
 
 
 
-      {/* Recent Projects Section - TEMPORARILY HIDDEN */}
-      {false && (
-      <section ref={projectsRef as React.RefObject<HTMLElement>} className="section-padding section-with-graphics relative distressed" style={{ background: 'var(--gradient-dark)' }}>
-        <BackgroundWaves variant="subtle" color="black" />
-        <StreetGraphics variant="palm" position="top-right" />
-        <div className="max-w-7xl mx-auto relative z-10">
-          <h2 className={`heading-lg text-center mb-4 text-white transition-all duration-700 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            // OSTATNIE REALIZACJE
-          </h2>
-          <p className={`text-center text-white/70 mb-12 max-w-2xl mx-auto transition-all duration-700 delay-100 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            Zobacz co ostatnio powstało w PhietRec
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentProjects.map((project, index) => (
-              <div 
-                key={index}
-                className={`service-card overflow-hidden group transition-all duration-700 hover:-translate-y-2 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-                style={{ transitionDelay: `${(index + 2) * 100}ms` }}
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-                  <Badge className="absolute top-3 right-3 bg-primary text-white font-heading">
-                    {project.type}
-                  </Badge>
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <h3 className="text-xl font-heading uppercase text-white mb-2">{project.title}</h3>
-                    <p className="text-sm text-white/80 font-body mb-1">{project.artist}</p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="text-muted-foreground font-body text-sm mb-4">{project.description}</p>
-                  <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80 font-heading uppercase text-sm">
-                    Zobacz więcej <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className={`text-center mt-12 transition-all duration-700 delay-600 ${projectsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <Button asChild variant="outline" className="cta-outline">
-              <Link to="/realizacje">
-                Wszystkie realizacje
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      )}
+
 
       {/* Studio Equipment Teaser */}
       <section className="section-padding bg-background section-with-graphics relative distressed">
@@ -503,45 +438,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* Testimonials - TEMPORARILY HIDDEN */}
-      {false && (
-      <section className="section-padding distressed relative" style={{ background: 'var(--gradient-dark)' }}>
-        <StreetGraphics variant="palm" position="top-right" />
-        <BackgroundWaves variant="subtle" color="black" />
-        <div className="max-w-6xl mx-auto relative z-10">
-          <h2 className="heading-lg text-center mb-12 text-white">// OPINIE</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-elegant border border-white/10">
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                    <span className="text-white font-semibold">{testimonial.avatar}</span>
-                  </div>
-                  <div>
-                    <div className="font-semibold text-black">{testimonial.name}</div>
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-primary text-primary" />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <p className="text-gray-700 italic">"{testimonial.text}"</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Button asChild variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-black">
-              <Link to="/realizacje">
-                Zobacz moje realizacje
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      )}
 
       {/* Blog Posts Section */}
       <section ref={blogRef as React.RefObject<HTMLElement>} className="section-padding bg-background section-with-graphics relative distressed">
@@ -647,7 +543,8 @@ const Index = () => {
                 <div>
                   <div className="font-semibold text-foreground">Godziny</div>
                   <div className="text-muted-foreground">
-                    pn–pt 18:00–23:00
+                    {HOURS_LINES[0]}<br />
+                    {HOURS_LINES[1]}
                   </div>
                 </div>
               </div>
@@ -664,3 +561,5 @@ const Index = () => {
 };
 
 export default Index;
+
+
