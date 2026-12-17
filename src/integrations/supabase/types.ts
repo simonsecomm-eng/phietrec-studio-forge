@@ -100,6 +100,64 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          email_error: string | null
+          email_status: string
+          first_name: string
+          form_type: string
+          handled: boolean
+          id: string
+          language: string
+          last_name: string
+          marketing_consent: boolean
+          message: string
+          phone: string
+          preferred_date: string | null
+          service_type: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          email_error?: string | null
+          email_status?: string
+          first_name: string
+          form_type?: string
+          handled?: boolean
+          id?: string
+          language?: string
+          last_name: string
+          marketing_consent?: boolean
+          message: string
+          phone: string
+          preferred_date?: string | null
+          service_type?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          email_error?: string | null
+          email_status?: string
+          first_name?: string
+          form_type?: string
+          handled?: boolean
+          id?: string
+          language?: string
+          last_name?: string
+          marketing_consent?: boolean
+          message?: string
+          phone?: string
+          preferred_date?: string | null
+          service_type?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number

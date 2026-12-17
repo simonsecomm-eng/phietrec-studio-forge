@@ -102,7 +102,8 @@ const ContactForm = ({ type = "contact", onSuccess }: ContactFormProps) => {
       const { data, error } = await supabase.functions.invoke('send-contact-email', {
         body: {
           ...formData,
-          type
+          type,
+          language: nl ? "nl" : "pl"
         }
       });
 

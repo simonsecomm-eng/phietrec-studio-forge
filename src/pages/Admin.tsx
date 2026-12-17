@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { LogOut, Users, Calendar, DollarSign, Plus, Edit, Gift, Check, Copy } from "lucide-react";
+import { LogOut, Users, Calendar, DollarSign, Plus, Edit, Gift, Check, Copy, Inbox } from "lucide-react";
 import ClientDialog from "@/components/Admin/ClientDialog";
 import SessionDialog from "@/components/Admin/SessionDialog";
 import SessionsTab from "@/components/Admin/SessionsTab";
+import SubmissionsTab from "@/components/Admin/SubmissionsTab";
 import AdminStats from "@/components/Admin/AdminStats";
 import MonthlyBreakdown from "@/components/Admin/MonthlyBreakdown";
 import PWAInstallPrompt from "@/components/Admin/PWAInstallPrompt";
@@ -205,8 +206,12 @@ const Admin = () => {
 
         <MonthlyBreakdown sessions={sessions} vouchers={vouchers} />
 
-        <Tabs defaultValue="clients" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 max-w-lg">
+        <Tabs defaultValue="submissions" className="space-y-6">
+          <TabsList className="flex h-auto w-full max-w-3xl justify-start overflow-x-auto">
+            <TabsTrigger value="submissions" className="font-heading">
+              <Inbox className="mr-2 h-4 w-4" />
+              Zgłoszenia
+            </TabsTrigger>
             <TabsTrigger value="clients" className="font-heading">
               <Users className="mr-2 h-4 w-4" />
               Klienci
@@ -224,6 +229,11 @@ const Admin = () => {
               Vouchery
             </TabsTrigger>
           </TabsList>
+
+          {/* Submissions Tab */}
+          <TabsContent value="submissions">
+            <SubmissionsTab />
+          </TabsContent>
 
           {/* Clients Tab */}
           <TabsContent value="clients" className="space-y-4">
